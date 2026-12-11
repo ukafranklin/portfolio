@@ -5,9 +5,9 @@ import { site } from '../content.js'
 import { useIsland, useBrief, img, Arrow, SPRING_SOFT } from '../lib/motion.jsx'
 
 const NAV = [
-  { to: '/', label: 'Home', color: '#cdbbff' },
-  { to: '/work', label: 'Works', color: '#ffe36e' },
-  { to: '/about', label: 'About', color: '#ffb3d1' },
+  { to: '/', label: 'Home', color: '#3B5BFF' },
+  { to: '/work', label: 'Works', color: '#8FA2FF' },
+  { to: '/about', label: 'About', color: '#C9D3FF' },
 ]
 
 const swap = {
@@ -68,7 +68,7 @@ export default function Island({ ready }) {
           <button className="isl__id" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="isl-menu" data-cursor="hover">
             <motion.span
               className="isl__avatar"
-              animate={{ backgroundColor: hovLink ? NAV.find((l) => l.to === hovLink).color : '#cdbbff' }}
+              animate={{ backgroundColor: hovLink ? NAV.find((l) => l.to === hovLink).color : '#C9D3FF' }}
               whileHover={{ scale: 1.2, rotate: -12 }}
               transition={{ type: 'spring', stiffness: 400, damping: 15 }}
             ><img src={img('avatar.png')} alt="" /></motion.span>

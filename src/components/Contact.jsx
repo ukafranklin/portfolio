@@ -36,7 +36,7 @@ function Profile() {
         </span>
         <small>{site.role}</small>
       </span>
-      <motion.span className="round" animate={on ? { backgroundColor: '#3e2b8f', color: '#ffffff', rotate: 45 } : { backgroundColor: '#ffffff', color: '#0e0e0e', rotate: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}><Arrow /></motion.span>
+      <motion.span className="round" animate={on ? { backgroundColor: '#3B5BFF', color: '#ffffff', rotate: 45 } : { backgroundColor: '#ffffff', color: '#0e0e0e', rotate: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}><Arrow /></motion.span>
     </Link>
   )
 }
@@ -98,7 +98,7 @@ export function Contact() {
             <Book className="btn btn--white" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} {...bookProps}>Book a call</Book>
           </div>
           <span className="call__bars" aria-hidden="true">
-            {opts.map((_, i) => <motion.i key={i} animate={{ backgroundColor: i <= idx ? '#cdbbff' : '#3a3a3a', scaleX: i <= idx ? 1 : 0.85 }} transition={{ duration: 0.35, ease: EASE }} />)}
+            {opts.map((_, i) => <motion.i key={i} animate={{ backgroundColor: i <= idx ? '#3B5BFF' : '#3a3a3a', scaleX: i <= idx ? 1 : 0.85 }} transition={{ duration: 0.35, ease: EASE }} />)}
           </span>
         </motion.div>
 

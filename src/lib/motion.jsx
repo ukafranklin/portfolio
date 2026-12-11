@@ -278,11 +278,13 @@ export const Icon = ({ name, className = 'ico', size }) =>
 export const pad2 = (n) => String(n).padStart(2, '0')
 
 /* Accent colours (hex so Motion can animate between them) */
+// Brand: one signature accent, electric blue #3B5BFF. Every accent family is a tint of it.
+export const BRAND = { accent: '#3B5BFF', ink: '#0B1A66', deep: '#1B2EA8', mid: '#8FA2FF', soft: '#C9D3FF' }
 export const ACC = {
-  lilac: { bg: '#cdbbff', ink: '#3e2b8f', soft: '#e4daff' },
-  yellow: { bg: '#ffe36e', ink: '#4d3b00', soft: '#fff0af' },
-  pink: { bg: '#ffb3d1', ink: '#6e1d47', soft: '#ffd5e6' },
-  blue: { bg: '#a9d8fd', ink: '#0b3a5e', soft: '#d6ecfe' },
-  green: { bg: '#b9ecc7', ink: '#0f4d22', soft: '#dff7e4' },
+  lilac: { bg: '#C9D3FF', ink: '#1B2EA8', soft: '#E4E9FF' },
+  yellow: { bg: '#DCE3FF', ink: '#1B2EA8', soft: '#EEF1FF' },
+  pink: { bg: '#B6C3FF', ink: '#16248A', soft: '#DDE4FF' },
+  blue: { bg: '#A8B8FF', ink: '#16248A', soft: '#D6DEFF' },
+  green: { bg: '#D2DAFF', ink: '#1B2EA8', soft: '#E9EDFF' },
 }
 export const accentVars = (a) => { const c = ACC[a] || ACC.lilac; return { '--a': c.bg, '--a-ink': c.ink, '--a-soft': c.soft } }
