@@ -1,6 +1,8 @@
 // The five case study templates. Every case study uses the same content structure
 // (see the blank below); the template only changes how the page looks.
-// Set `variant` on a case in src/cases.js to one of these ids.
+// Set `variant` on a case in src/cases.js to one of these ids, and `brand` to the project's
+// brand colour: the template builds its tints, shades and text colours from that one hex
+// (src/lib/brand.js), so every case study is a colour variation of its template.
 
 export const TEMPLATES = {
   split: {
@@ -41,6 +43,7 @@ export const templateFor = (variant) => (TEMPLATES[variant] ? variant : DEFAULT_
 
   'your-slug': {
     variant: 'split',                    // split | dark | bento | poster | ledger
+    brand: '#1A355E',                    // the project's brand colour
     duration: 'Jan 2026 – Jun 2026',
     business: {
       problem: 'What was wrong for the business, in a short paragraph.',
@@ -67,7 +70,8 @@ export const templateFor = (variant) => (TEMPLATES[variant] ? variant : DEFAULT_
       shipped: ['Feature', 'Feature'],
     },
     mockups: [
-      { kind: 'dashboard', caption: 'Coded mockup' },   // map | dashboard | table | phone | landing | sale | records | regions
+      { kind: 'dashboard', caption: 'Coded mockup' },   // map | dashboard | table | phone | landing | sale | records | regions | form | profile | system
+      { pair: [{ kind: 'form', caption: '…' }, { kind: 'profile', caption: '…' }] },   // two side by side
       { image: 'screens/your-screen.jpg', caption: 'Real screenshot in public/img/screens/' },
     ],
   },

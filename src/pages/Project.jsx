@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { projects, getProject } from '../content.js'
 import { getCase } from '../cases.js'
 import { templateFor } from '../case-templates.js'
+import { brandVars } from '../lib/brand.js'
 import { ChapterBar } from '../components/ChapterBar.jsx'
 import { Mockup } from '../components/Mockups.jsx'
 import { GiantTitle } from './Work.jsx'
@@ -73,7 +74,7 @@ export default function Project() {
   const num = (id) => pad2(items.findIndex((x) => x.id === id) + 1)
 
   return (
-    <article className={`case cs cs--${templateFor(c?.variant)}`} ref={ref} key={p.slug} style={accentVars(acc)}>
+    <article className={`case cs cs--${templateFor(c?.variant)}`} ref={ref} key={p.slug} style={{ ...accentVars(acc), ...brandVars(c?.brand) }}>
       <header className="pagehead casehead">
         <motion.p className="casehead__nav" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: EASE }}>
           <Link className="pill" to="/work">← All work</Link> <span>{pad2(pos + 1)}<i>/{pad2(projects.length)}</i></span>

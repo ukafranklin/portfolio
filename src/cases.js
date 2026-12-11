@@ -5,16 +5,20 @@
 //   4. outcome    what happened
 // …then product visuals (mockups / screens).
 //
+// brand    the project's brand colour (one hex). The template builds tints, shades and
+//          text colours from it, so each case study is a colour variation of its template.
 // variant  picks the page template. Five are available (see src/case-templates.js):
 //            split | dark | bento | poster | ledger
 // metrics  dir: 'up' | 'down'. Add `value` only for numbers you can stand behind.
 // mockups  coded, illustrative recreations with dummy data (kind: map | dashboard | table | phone |
-//          landing | sale | records | regions). To use a real screenshot instead, add
+//          landing | sale | records | regions | form | profile | system). Wrap two in
+//          { pair: [a, b] } to show them side by side. To use a real screenshot instead, add
 //          { image: 'screens/your-file.jpg', caption: '…' } and put the file in public/img/screens/.
 
 export const cases = {
   inclusive: {
     variant: 'split',
+    brand: '#B4526A',
     duration: 'Feb 2025 – now',
     business: {
       problem:
@@ -62,11 +66,14 @@ export const cases = {
     mockups: [
       { kind: 'map', caption: 'Site feasibility: pins with zoom-level labels and a selection card' },
       { kind: 'table', caption: 'Shared table, filters and detail drawer used across modules' },
+      { pair: [{ kind: 'form', caption: 'Organisation sign-up flow' }, { kind: 'profile', caption: 'Organisation record in the admin panel' }] },
+      { kind: 'system', caption: 'Shared components behind every module' },
     ],
   },
 
   trialengine: {
     variant: 'dark',
+    brand: '#1A355E',
     duration: 'Feb 2025 – now',
     business: {
       problem:
@@ -114,11 +121,14 @@ export const cases = {
     mockups: [
       { kind: 'dashboard', caption: 'Access control: KPIs, trend and investigative filters' },
       { kind: 'table', caption: 'Site profiles: physicians and staff in one place' },
+      { pair: [{ kind: 'profile', caption: 'Site profile with activity history' }, { kind: 'form', caption: 'Notification settings, the same in every module' }] },
+      { kind: 'system', caption: 'Components shared by TrialEngine and Inclusive' },
     ],
   },
 
   'nigerian-navy-tms': {
     variant: 'dark',
+    brand: '#0B3D91',
     duration: '2024',
     business: {
       problem:
@@ -166,11 +176,14 @@ export const cases = {
     mockups: [
       { kind: 'records', caption: 'Course view: trainees, attendance and progress' },
       { kind: 'dashboard', caption: 'Training officer overview' },
+      { pair: [{ kind: 'form', caption: 'Guided assessment entry' }, { kind: 'profile', caption: 'Trainee record' }] },
+      { kind: 'system', caption: 'Component set used across the system' },
     ],
   },
 
   'food-security-index': {
     variant: 'bento',
+    brand: '#2E7D4F',
     duration: '2024',
     business: {
       problem:
@@ -217,11 +230,14 @@ export const cases = {
     mockups: [
       { kind: 'regions', caption: 'Region comparison with change since last period' },
       { kind: 'dashboard', caption: 'Indicator overview' },
+      { pair: [{ kind: 'profile', caption: 'Region detail with recent changes' }, { kind: 'form', caption: 'Build a comparison' }] },
+      { kind: 'system', caption: 'Indicator components and colour scale' },
     ],
   },
 
   routewatche: {
     variant: 'poster',
+    brand: '#F05A28',
     duration: 'Apr 2022 – Aug 2023',
     business: {
       problem:
@@ -269,11 +285,14 @@ export const cases = {
     mockups: [
       { kind: 'phone', caption: 'Driver app: live route, status and one-tap alert' },
       { kind: 'dashboard', caption: 'Operations dashboard: all live journeys' },
+      { pair: [{ kind: 'profile', caption: 'Journey detail with timeline' }, { kind: 'form', caption: 'Plan a new journey' }] },
+      { kind: 'system', caption: 'One component set for the apps and dashboard' },
     ],
   },
 
   polkadot: {
     variant: 'poster',
+    brand: '#E6007A',
     duration: '2024',
     business: {
       problem:
@@ -321,11 +340,14 @@ export const cases = {
     mockups: [
       { kind: 'landing', caption: 'Campaign landing: one message, one path' },
       { kind: 'phone', variant: 'steps', caption: 'Mobile participation steps with progress' },
+      { pair: [{ kind: 'form', caption: 'Plain-language sign-up' }, { kind: 'profile', caption: 'Participation confirmed' }] },
+      { kind: 'system', caption: 'Campaign components' },
     ],
   },
 
   slingshot: {
     variant: 'ledger',
+    brand: '#6A4CFF',
     duration: '2024',
     business: {
       problem:
@@ -373,6 +395,8 @@ export const cases = {
     mockups: [
       { kind: 'sale', caption: 'Sale page: key figures, progress and purchase' },
       { kind: 'landing', caption: 'Above the fold: what Slingshot is, before how to buy' },
+      { pair: [{ kind: 'form', caption: 'Purchase steps' }, { kind: 'profile', caption: 'Purchase confirmation and claim schedule' }] },
+      { kind: 'system', caption: 'Sale page components' },
     ],
   },
 }

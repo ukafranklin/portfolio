@@ -34,6 +34,8 @@ The look comes from one of five templates, set with `variant`:
 | `poster` | Huge titles, alternating colour blocks | Launches, campaigns, consumer apps |
 | `ledger` | Ruled lines, mono numbers, square corners | Fintech and sales |
 
+Each case study also sets `brand`, the project's brand colour as one hex. The template generates its tints, shades and text colours from it, so the same template looks different for each project.
+
 To add a case study, copy the blank in `src/case-templates.js` into `src/cases.js` and pick a template.
 
 ## Contact form
