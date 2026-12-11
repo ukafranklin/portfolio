@@ -181,9 +181,13 @@ export function IslandProvider({ children }) {
     let pick = null
     if (hits.length === 1) pick = hits[0]
     else if (hits.length > 1) {
-      // side-by-side tiles: the one under the pointer, otherwise the left-most
-      pick = hits.find((h) => pointerX.current >= h.left && pointerX.current <= h.right) ||
-        hits.sort((a, b) => a.left - b.left || b.top - a.top)[0]
+      // nested sections (a chapter inside a case study): the innermost wins.
+      // side-by-side tiles of the same size: the one under the pointer, otherwise the left-most.
+      const area = (h) => (h.right - h.left) * (h.bottom - h.top)
+      const min = Math.min(...hits.map(area))
+      const inner = hits.filter((h) => area(h) <= min * 1.15)
+      pick = inner.find((h) => pointerX.current >= h.left && pointerX.current <= h.right) ||
+        inner.sort((a, b) => a.left - b.left)[0]
     }
     const key = pick ? pick.label.title + '|' + (pick.label.sub || '') : ''
     if (key !== current.current) {
