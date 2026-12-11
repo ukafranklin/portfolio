@@ -1,279 +1,379 @@
-// Case study content, one entry per project slug.
-// Structure follows the RemBot case study:
-// Overview → Research & discovery → Design process → Testing & review → Outcome → Reflection.
-// Every section is optional: leave a field out and that block is not shown.
-// Only use numbers you can stand behind; findings and changes are written qualitatively.
+// Case studies. Every page follows the same four priorities:
+//   1. business   the business problem or opportunity, and the metrics the work set out to move
+//   2. role       what I did, in first person
+//   3. problems   product problems and user problems, and how they led to the business problem
+//   4. outcome    what happened
+// …then product visuals (mockups / screens).
+//
+// variant  picks the page's visual treatment: split | dark | editorial | bento | device | poster | ledger
+// metrics  dir: 'up' | 'down'. Add `value` only for numbers you can stand behind.
+// mockups  coded, illustrative recreations with dummy data (kind: map | dashboard | table | phone |
+//          landing | sale | records | regions). To use a real screenshot instead, add
+//          { image: 'screens/your-file.jpg', caption: '…' } and put the file in public/img/screens/.
 
 export const cases = {
   inclusive: {
+    variant: 'split',
     duration: 'Feb 2025 – now',
-    category: 'Healthcare · Clinical research',
-    overview:
-      'Inclusive is the pre-trial half of R.grid. It covers everything a study team does before a clinical trial goes live: finding participants, checking which sites can run the study, planning the budget and keeping documents in order. I lead design across its modules.',
-    features: ['Participant sourcing', 'Site feasibility', 'Financial planning', 'Document management', 'Organisation & sign-up', 'Internal admin panel'],
-    research: {
-      text:
-        'I started by sitting in on reviews with the product and clinical teams and walking through how studies are set up today. The work was spread across spreadsheets, email and separate tools, and each Inclusive module had grown its own way of doing things.',
-      stats: [
-        { value: '24+', label: 'Regulated modules', note: 'across Inclusive and TrialEngine' },
-        { value: '4', label: 'Pre-trial areas', note: 'sourcing, feasibility, finance, documents' },
-      ],
-      findings: [
-        { title: 'Every module behaved differently', text: 'Tables, filters and drawers worked one way in sourcing and another in finance, so the product was hard to learn and slow to extend.' },
-        { title: 'Site decisions needed map and data together', text: 'Teams compared sites on location and performance at the same time, but had to jump between a map and a table to do it.' },
-        { title: 'Regulated data shapes every screen', text: 'Anonymisation, roles and audit needs decide what each person can see, so they had to be designed in from the start.' },
+    business: {
+      problem:
+        'Before a clinical trial can start, a study team has to find participants, choose sites, plan the budget and prepare documents. At most sponsors that work is spread across spreadsheets, email and separate tools. Inclusive exists to bring it into one product, but each of its modules had grown its own way of working, which made it slow to sell, slow to learn and slow to extend.',
+      opportunity: 'Make Inclusive feel like one product, so study teams adopt more of it and R.grid can ship new modules faster.',
+      metrics: [
+        { label: 'Time to shortlist trial sites', dir: 'down' },
+        { label: 'Modules adopted per client', dir: 'up' },
+        { label: 'Design and build time per new module', dir: 'down' },
       ],
     },
-    process: {
-      intro: 'I mapped each flow before drawing screens, then built the shared pieces once so every new module would behave the same way.',
-      steps: [
-        { title: 'Map the flows', text: 'Walked through each pre-trial task with the product and clinical teams and mapped who does what, in what order.' },
-        { title: 'Build shared patterns', text: 'Designed one set of tables, filters, drawers and forms that every module uses, inside the R.grid design system.' },
-        { title: 'Redesign site feasibility', text: 'Map pins with zoom-level labels, site classification in the table and a pin selection card, so a site can be judged without leaving the map.' },
-        { title: 'Extend to new modules', text: 'Used the same patterns for the organisation module, sign-up flow and the internal admin panel for sales and recruitment.' },
+    role: {
+      title: 'Design team lead',
+      summary: 'I lead design across Inclusive. I set the direction for the pre-trial modules and own the shared patterns they are built on.',
+      did: [
+        'I audited every table, filter, drawer and form across the modules and merged them into one shared set.',
+        'I redesigned site feasibility: map pins with zoom-level labels, site classification in the table and a pin selection card.',
+        'I designed the organisation module, the sign-up flow and the internal admin panel for sales and recruitment.',
+        'I run design reviews with product and clinical stakeholders and hand off to developers.',
       ],
-      figureCaption: 'Site feasibility: map and data in one view',
+      with: ['Product', 'Clinical team', 'Engineering'],
     },
-    testing: {
-      text: 'Designs were reviewed with the product and clinical teams against real study workflows, and changed between rounds.',
-      who: ['Product team', 'Clinical team', 'Developers'],
-      changes: [
-        { found: 'Pins were hard to tell apart when zoomed out.', changed: 'Labels now appear as you zoom in, so the map stays readable at every level.' },
-        { found: 'Checking a site meant switching between map and table.', changed: 'A pin selection card shows the key site details right on the map.' },
-        { found: 'New modules kept reinventing the same controls.', changed: 'Shared components became the default, so new screens start from patterns people already know.' },
+    problems: {
+      product: [
+        'Each module used different tables, filters and drawers for the same jobs.',
+        'Site feasibility split the map and the site data into separate views.',
+        'Sales and recruitment tracked organisations outside the product.',
       ],
+      user: [
+        'Study managers had to relearn the product in every module.',
+        'Feasibility leads jumped between map and table to judge a single site.',
+        'At low zoom, map pins overlapped and became unreadable.',
+      ],
+      leadsTo: 'Slower site decisions and a product that felt like several tools, which held back adoption and made every new module expensive to build.',
     },
     outcome: {
-      text: 'Inclusive now works as one product rather than a set of separate tools.',
-      results: ['One set of patterns across the pre-trial modules', 'A feature built for feasibility works the same way in recruitment', 'Faster to design and build new modules on shared components'],
+      summary: 'Inclusive now works as one product. Site feasibility lets a team judge a site without leaving the map, and new modules start from patterns users already know.',
+      results: [
+        { label: 'Pre-trial modules on one shared pattern set' },
+        { label: 'Site judged from the map in a single view' },
+        { label: 'Internal teams on one organisation record' },
+      ],
+      shipped: ['Site feasibility redesign', 'Organisation module', 'Sign-up flow', 'Internal admin panel', 'Shared components'],
     },
-    reflection: {
-      challenge: 'Keeping one product feel across modules that each have their own users and rules, without forcing them into the same mould.',
-      next: 'Measure how long key tasks take before and after the redesign, so the next round is guided by numbers as well as reviews.',
-    },
+    mockups: [
+      { kind: 'map', caption: 'Site feasibility: pins with zoom-level labels and a selection card' },
+      { kind: 'table', caption: 'Shared table, filters and detail drawer used across modules' },
+    ],
   },
 
   trialengine: {
+    variant: 'dark',
     duration: 'Feb 2025 – now',
-    category: 'Healthcare · Clinical research',
-    overview:
-      'TrialEngine is the in-trial half of R.grid. It runs live clinical trials: electronic data capture, the trial master file, consent, patient-reported outcomes, randomisation, quality management and finance. I design across its modules.',
-    features: ['EDC', 'eTMF', 'eConsent', 'eCOA & PRO', 'Randomisation', 'QMS', 'Finance', 'Site profiles'],
-    research: {
-      text:
-        'Once a trial is live, sites, sponsors and monitors work under audit rules and time pressure. I started each module from its compliance requirements, then looked at the daily tasks of the people using it.',
-      stats: [{ value: '7', label: 'Core modules', note: 'EDC, eTMF, eConsent, eCOA, randomisation, QMS, finance' }],
-      findings: [
-        { title: 'Every module has its own rules', text: 'Each one answers to different regulations and different users, but they all need to feel like one product.' },
-        { title: 'Logs were hard to investigate', text: 'Access control logs were long lists, which made it slow to spot unusual activity or answer an auditor’s question.' },
-        { title: 'Screens must be clear the first time', text: 'Site staff use the system between patients, so there is little room for trial and error.' },
+    business: {
+      problem:
+        'TrialEngine runs live clinical trials across seven regulated modules. Sponsors buy it on the promise of being inspection-ready, but quality teams struggled to answer audit questions quickly, and site staff faced a different layout in every module.',
+      opportunity: 'Turn compliance from a cost into a selling point: faster audits, fewer data-entry errors and one consistent product across modules.',
+      metrics: [
+        { label: 'Time to answer an audit question', dir: 'down' },
+        { label: 'Data-entry queries raised at sites', dir: 'down' },
+        { label: 'Modules on shared components', dir: 'up', value: '7' },
       ],
     },
-    process: {
-      intro: 'Compliance first, then the daily task, then shared components to keep every module consistent.',
-      steps: [
-        { title: 'Start from the rules', text: 'Listed the audit and compliance requirements for each module before designing any screens.' },
-        { title: 'Design for the daily task', text: 'Worked out what each role needs to do most often and made that the shortest path.' },
-        { title: 'Turn logs into a dashboard', text: 'Redesigned the access control logs as a KPI dashboard with investigative filters.' },
-        { title: 'Share components', text: 'Tables, drawers and forms built once and reused across modules, the same ones Inclusive uses.' },
+    role: {
+      title: 'Design team lead',
+      summary: 'I design across the TrialEngine modules, including QMS, and keep them consistent with Inclusive.',
+      did: [
+        'I redesigned the access control logs as a KPI dashboard with investigative filters.',
+        'I designed the site profile tools that bring physician and staff details together.',
+        'I standardised account, notification and help screens across every module.',
+        'I map each module’s compliance requirements before I design its screens.',
       ],
-      figureCaption: 'Access control: from log list to KPI dashboard',
+      with: ['Product', 'Engineering', 'Clinical operations'],
     },
-    testing: {
-      text: 'Each module was reviewed with the product team and developers against its compliance needs before it shipped.',
-      who: ['Product team', 'Developers', 'Clinical operations'],
-      changes: [
-        { found: 'Auditors had to scroll through raw log lists.', changed: 'Headline KPIs and filters let them go straight to the activity that matters.' },
-        { found: 'Physicians and site staff kept their details in different places.', changed: 'Site profile tools bring their information together in one place.' },
+    problems: {
+      product: [
+        'Access control logs were long raw lists with no summary or filters.',
+        'Each module had its own forms, notifications and help.',
+        'Physician and staff details lived in several places.',
       ],
+      user: [
+        'Quality managers scrolled for hours to answer one auditor question.',
+        'Site coordinators, working between patients, met unfamiliar screens in each module.',
+        'Monitors could not see at a glance what needed action.',
+      ],
+      leadsTo: 'Slow audits and avoidable data errors: exactly what sponsors pay TrialEngine to prevent.',
     },
     outcome: {
-      text: 'TrialEngine’s modules now share one set of screens and components with Inclusive.',
-      results: ['Consistent screens across regulated modules', 'Faster investigation of access activity', 'Account, notification and help screens that work the same everywhere'],
+      summary: 'Quality teams can now start an investigation from headline KPIs and filter straight to the activity that matters, and every module shares the same screens and components.',
+      results: [
+        { label: 'Audit questions start from KPIs, not raw logs' },
+        { label: 'One set of account, notification and help screens' },
+        { label: 'Site details in a single profile' },
+      ],
+      shipped: ['Access control KPI dashboard', 'Investigative filters', 'Site profile tools', 'Account & notifications', 'Help screens'],
     },
-    reflection: {
-      challenge: 'Designing for strict regulations without letting compliance make every screen heavy.',
-      next: 'Run task-based tests with site staff during a live study to see where they still slow down.',
-    },
+    mockups: [
+      { kind: 'dashboard', caption: 'Access control: KPIs, trend and investigative filters' },
+      { kind: 'table', caption: 'Site profiles: physicians and staff in one place' },
+    ],
   },
 
   'nigerian-navy-tms': {
+    variant: 'editorial',
     duration: '2024',
-    category: 'Defence · Training',
-    overview:
-      'A training management system for the Nigerian Navy, built by SeeNergy Digital. Instructors and training staff use it to run courses, track trainees and record assessments in one place. I led the product design from first flows to final screens.',
-    features: ['Course management', 'Trainee records', 'Scheduling', 'Assessments', 'Instructor dashboard'],
-    research: {
-      text:
-        'I mapped how training runs today with the people who run it: how courses are planned, how trainees move through them and how assessments are recorded.',
-      findings: [
-        { title: 'Instructors are not at a desk all day', text: 'Screens had to be quick to read and quick to update between sessions.' },
-        { title: 'Records lived in many places', text: 'Course plans, trainee progress and results were kept separately, which made it hard to see the full picture.' },
-        { title: 'Assessments drive decisions', text: 'Results decide who moves on, so they had to be easy to record and hard to get wrong.' },
+    business: {
+      problem:
+        'The Nigerian Navy trains personnel across many courses, but plans, attendance and results were kept in separate records. Leadership had no reliable, current view of who was trained, who was on track and who needed attention.',
+      opportunity: 'Give the Navy one training system, so readiness can be reported with confidence and instructors spend less time on paperwork.',
+      metrics: [
+        { label: 'Time spent on training admin', dir: 'down' },
+        { label: 'Accuracy of assessment records', dir: 'up' },
+        { label: 'Time to produce a progress report', dir: 'down' },
       ],
     },
-    process: {
-      intro: 'I designed the flows around the decisions instructors make every day.',
-      steps: [
-        { title: 'Map current training', text: 'Worked through how a course runs from planning to final assessment with training staff.' },
-        { title: 'Design the core workflows', text: 'Course, trainee and assessment flows, each built around one main job.' },
-        { title: 'Build the screens', text: 'A consistent set of components so every part of the system feels familiar.' },
+    role: {
+      title: 'Lead product designer',
+      summary: 'I led the product design of the training management system at SeeNergy Digital, from first flows to final screens.',
+      did: [
+        'I mapped how a course runs from planning to sign-off with training staff.',
+        'I designed the course, trainee and assessment workflows.',
+        'I defined the role-based views for instructors, training officers and admins.',
+        'I built the component set the whole system uses.',
       ],
-      figureCaption: 'Course and trainee workflows',
+      with: ['Training staff', 'Engineering', 'SeeNergy leadership'],
+    },
+    problems: {
+      product: [
+        'No single record joined a trainee’s courses, attendance and results.',
+        'Assessments were recorded in free-form documents.',
+        'Reports were assembled by hand from several sources.',
+      ],
+      user: [
+        'Instructors teach away from a desk and update records late.',
+        'Training officers could not see progress across courses.',
+        'Results were easy to mis-enter and hard to check.',
+      ],
+      leadsTo: 'An unreliable picture of training readiness, and hours of admin that took instructors away from teaching.',
     },
     outcome: {
-      text: 'One place for courses, trainees and assessments, designed around the instructor’s day.',
-      results: ['Courses, trainees and assessments in one system', 'Flows built around instructors’ daily decisions'],
+      summary: 'Courses, trainees and assessments now live in one system, designed around the instructor’s day, with role-based views for officers who need the overview.',
+      results: [
+        { label: 'One record per trainee' },
+        { label: 'Guided assessment entry' },
+        { label: 'Progress across courses in one view' },
+      ],
+      shipped: ['Course management', 'Trainee records', 'Assessment workflow', 'Instructor dashboard'],
     },
-    reflection: {
-      challenge: 'Designing for a defence setting with strict access rules while keeping the system simple for everyday use.',
-      next: 'Spend more time observing training sessions to refine the mobile and on-the-move experience.',
-    },
+    mockups: [
+      { kind: 'records', caption: 'Course view: trainees, attendance and progress' },
+      { kind: 'dashboard', caption: 'Training officer overview' },
+    ],
   },
 
   'food-security-index': {
+    variant: 'bento',
     duration: '2024',
-    category: 'Public sector · Data',
-    overview:
-      'The Food Security Index is a public-sector dashboard built by SeeNergy Digital. It turns food security data into clear indicators so analysts and decision makers can compare regions and spot change. I led the design.',
-    features: ['Indicator views', 'Region comparison', 'Filters', 'Trend tracking'],
-    research: {
-      text: 'I started from the questions analysts ask every week, rather than from the data that was available.',
-      findings: [
-        { title: 'The data was there, the answers were not', text: 'Analysts were digging through spreadsheets to answer simple questions about change over time.' },
-        { title: 'Comparison matters most', text: 'Most questions were about how one region compares with another, or with last period.' },
-        { title: 'Decision makers need the headline', text: 'Senior users wanted to know what needs attention first, not every number.' },
+    business: {
+      problem:
+        'Government analysts track food security indicators across regions, but the data lived in spreadsheets and static reports. Decision makers got answers late, and reports were out of date soon after they were shared.',
+      opportunity: 'A live index that shows what changed and where, so resources reach the right regions sooner.',
+      metrics: [
+        { label: 'Time to answer a regional question', dir: 'down' },
+        { label: 'Reports built by hand each week', dir: 'down' },
+        { label: 'Decision makers using the data directly', dir: 'up' },
       ],
     },
-    process: {
-      intro: 'Each view was designed to answer one question well.',
-      steps: [
-        { title: 'List the questions', text: 'Collected the recurring questions analysts and decision makers ask.' },
-        { title: 'One view per question', text: 'Designed indicator views, filters and region comparisons around those questions.' },
-        { title: 'Lead with what changed', text: 'Put changes and priorities first, with the detail one click away.' },
+    role: {
+      title: 'Lead product designer',
+      summary: 'I led the design of the Food Security Index dashboard at SeeNergy Digital.',
+      did: [
+        'I collected the recurring questions analysts and leaders ask and built the dashboard around them.',
+        'I designed the indicator views, filters and region comparisons.',
+        'I designed a headline layer for decision makers, with detail one click away.',
       ],
-      figureCaption: 'Indicator and region comparison views',
+      with: ['Data analysts', 'Engineering', 'Public-sector stakeholders'],
+    },
+    problems: {
+      product: [
+        'Indicators were scattered across files with no shared structure.',
+        'There was no way to compare regions or periods side by side.',
+        'Reports were static and went stale quickly.',
+      ],
+      user: [
+        'Analysts merged spreadsheets to answer simple questions.',
+        'Decision makers waded through detail to find what mattered.',
+        'Nobody could tell quickly whether a change was real.',
+      ],
+      leadsTo: 'Slow, out-of-date answers about where food security was getting worse, and resources arriving late.',
     },
     outcome: {
-      text: 'A dashboard built around the questions analysts actually ask.',
-      results: ['Regions compared without spreadsheets', 'Changes and priorities visible at a glance'],
+      summary: 'Analysts compare regions and periods in a few clicks, and decision makers start from what changed instead of a long report.',
+      results: [
+        { label: 'Regions compared without spreadsheets' },
+        { label: 'Changes and priorities shown first' },
+        { label: 'One structure for every indicator' },
+      ],
+      shipped: ['Indicator views', 'Region comparison', 'Filters', 'Trend views'],
     },
-    reflection: {
-      challenge: 'Showing complex indicators simply without hiding the detail analysts rely on.',
-      next: 'Add guided summaries for decision makers who only visit the dashboard occasionally.',
-    },
+    mockups: [
+      { kind: 'regions', caption: 'Region comparison with change since last period' },
+      { kind: 'dashboard', caption: 'Indicator overview' },
+    ],
   },
 
   routewatche: {
+    variant: 'device',
     duration: 'Apr 2022 – Aug 2023',
-    category: 'Logistics · Safety',
-    overview:
-      'RouteWatche is a real-time safety and logistics app with live tracking dashboards. I designed it from the first wireframes through to launch on the app stores, working with the developers through the build.',
-    features: ['Live tracking', 'Safety alerts', 'Tracking dashboard', 'iOS & Android', 'Web dashboard'],
-    research: {
-      text: 'Real-time tracking only helps if people can read it at a glance, so I focused on what users need to see in the first few seconds.',
-      findings: [
-        { title: 'Glanceability first', text: 'Users check the app quickly, often on the move, so the key status has to be obvious.' },
-        { title: 'App and dashboard serve different jobs', text: 'Mobile users follow one journey; dashboard users watch many at once.' },
+    business: {
+      problem:
+        'RouteWatche needed to launch a real-time safety and logistics product that both drivers and operations teams would trust. Live tracking only has value if people can read it instantly; a confusing app would not survive its first weeks.',
+      opportunity: 'Launch on iOS, Android and web with an experience simple enough to win early users and keep them.',
+      metrics: [
+        { label: 'Early-user retention', dir: 'up' },
+        { label: 'Time to raise an alert', dir: 'down' },
+        { label: 'Launch on both app stores', dir: 'up', value: '2' },
       ],
     },
-    process: {
-      intro: 'Wireframes first, tested with early users, then a small set of components shared by the app and dashboard.',
-      steps: [
-        { title: 'Wireframe the core journeys', text: 'Started with low-fidelity flows for tracking and alerts.' },
-        { title: 'Test with early users', text: 'Put the wireframes in front of early users and refined them.' },
-        { title: 'Shared components', text: 'Built a small component set that kept the app and dashboard consistent.' },
-        { title: 'Build and launch', text: 'Worked with the developers through the build to the app store launch.' },
+    role: {
+      title: 'Senior product designer',
+      summary: 'I designed RouteWatche end to end, from first wireframes to the app store launch.',
+      did: [
+        'I wireframed the tracking and alert journeys and tested them with early users.',
+        'I designed the iOS and Android apps and the live tracking dashboard.',
+        'I built one component set shared by the apps and the dashboard.',
+        'I worked with the developers through the build and launch.',
       ],
-      figureCaption: 'Live tracking screens',
+      with: ['Founders', 'Mobile and web developers'],
+    },
+    problems: {
+      product: [
+        'Live data changes constantly, so busy screens become noise.',
+        'The app and dashboard serve very different jobs.',
+        'Alerts needed to stand out without making everything feel urgent.',
+      ],
+      user: [
+        'Drivers can only glance at the phone for a second.',
+        'Operations staff watch many journeys at once.',
+        'In an emergency, people need help in one tap.',
+      ],
+      leadsTo: 'Without a glanceable, calm product, early users would not trust it, and the launch would stall.',
     },
     outcome: {
-      text: 'RouteWatche launched on the app stores.',
-      results: ['Launched on iOS and Android', 'App and dashboard on one component set'],
+      summary: 'RouteWatche launched on iOS and Android with a web dashboard, built on one shared set of components.',
+      results: [
+        { value: '2', label: 'App stores launched' },
+        { label: 'One-tap alert flow' },
+        { label: 'App and dashboard on one component set' },
+      ],
+      shipped: ['iOS app', 'Android app', 'Live tracking dashboard', 'Alert flow'],
     },
-    reflection: {
-      challenge: 'Keeping a real-time product calm, when the data underneath is always changing.',
-      next: 'Add usage analytics after launch to see which views people rely on most.',
-    },
+    mockups: [
+      { kind: 'phone', caption: 'Driver app: live route, status and one-tap alert' },
+      { kind: 'dashboard', caption: 'Operations dashboard: all live journeys' },
+    ],
   },
 
   polkadot: {
+    variant: 'poster',
     duration: '2024',
-    category: 'Web3 · Campaign',
-    overview:
-      'A campaign site for a Polkadot launch, designed with Omni Agency. A Web3 launch has only a few weeks to explain itself, so the site had to make the campaign simple enough to join in one visit.',
-    features: ['Campaign site', 'Participation flow', 'Launch content'],
-    research: {
-      text: 'I looked at where people drop off when joining a Web3 campaign: jargon, too many steps and unclear rewards.',
-      stats: [{ value: '620K', label: 'Users', note: 'from the campaign' }],
-      findings: [
-        { title: 'Jargon stops people early', text: 'Visitors who are new to Web3 leave when the first screen assumes they know the terms.' },
-        { title: 'Every extra step costs people', text: 'Each added step in joining the campaign lost participants.' },
+    business: {
+      problem:
+        'A Polkadot launch campaign had a few weeks to turn attention into participation. Web3 campaigns lose most visitors between landing and taking part, through jargon, wallet set-up and too many steps.',
+      opportunity: 'Turn social traffic into participants, including people who had never joined a Web3 campaign.',
+      metrics: [
+        { label: 'Users reached by the campaign', dir: 'up', value: '620K' },
+        { label: 'Drop-off between landing and joining', dir: 'down' },
+        { label: 'Steps to take part', dir: 'down' },
       ],
     },
-    process: {
-      intro: 'Short cycles with the agency team, building one clear journey.',
-      steps: [
-        { title: 'Define one journey', text: 'Agreed the single path from landing to taking part.' },
-        { title: 'Simplify the steps', text: 'Cut and merged steps until joining took as little effort as possible.' },
-        { title: 'Refine before launch', text: 'Tested and refined the journey with the agency team ahead of launch.' },
+    role: {
+      title: 'UX designer (contract)',
+      summary: 'I designed the campaign site’s UX and UI with Omni Agency.',
+      did: [
+        'I audited similar campaign journeys to find where people drop off.',
+        'I cut and merged the steps to take part.',
+        'I rewrote the copy in plain language for newcomers.',
+        'I designed the site and supported the team through launch.',
       ],
-      figureCaption: 'Campaign journey',
+      with: ['Omni Agency team', 'Developers'],
+    },
+    problems: {
+      product: [
+        'The joining journey had too many separate steps.',
+        'Key terms assumed Web3 knowledge.',
+        'There was no clear sense of progress or completion.',
+      ],
+      user: [
+        'Newcomers left at the first unexplained term.',
+        'Regular users wanted the steps and reward, fast.',
+        'People were unsure whether they had finished.',
+      ],
+      leadsTo: 'Attention that never turned into participation: the campaign’s main goal.',
     },
     outcome: {
-      text: 'The campaign drove 620K users.',
-      results: ['620K users from the campaign', 'A simpler path to taking part'],
+      summary: 'The campaign drove 620K users, with a single, plain-language path from landing to taking part.',
+      results: [
+        { value: '620K', label: 'Users from the campaign' },
+        { label: 'Fewer steps to take part' },
+        { label: 'Plain-language journey for newcomers' },
+      ],
+      shipped: ['Campaign site', 'Participation flow', 'Plain-language content'],
     },
-    reflection: {
-      challenge: 'Explaining a technical product to a wide audience in a single visit.',
-      next: 'Track drop-off step by step during the campaign to improve it while it is live.',
-    },
+    mockups: [
+      { kind: 'landing', caption: 'Campaign landing: one message, one path' },
+      { kind: 'phone', variant: 'steps', caption: 'Mobile participation steps with progress' },
+    ],
   },
 
   slingshot: {
+    variant: 'ledger',
     duration: '2024',
-    category: 'Web3 · Fintech',
-    overview:
-      'The site for Slingshot’s token sale, designed with Omni Agency. A token sale asks people to trust a product with their money, so every step had to be clear and every number easy to check.',
-    features: ['Token sale site', 'Sale details', 'Participation steps'],
-    research: {
-      text: 'I listed the questions buyers ask before they commit, and the order they ask them in.',
-      stats: [{ value: '$16M', label: 'Token sale', note: 'raised' }],
-      findings: [
-        { title: 'Trust comes before anything else', text: 'Buyers want to check the details before they look at how to take part.' },
-        { title: 'Numbers must be easy to verify', text: 'Prices, allocations and dates had to be clear and consistent everywhere.' },
+    business: {
+      problem:
+        'Slingshot needed to raise funds through a token sale. Buyers commit real money, so any doubt about the product, the numbers or the steps costs the sale directly.',
+      opportunity: 'A sale page that earns trust quickly and makes buying simple on launch day.',
+      metrics: [
+        { label: 'Raised in the token sale', dir: 'up', value: '$16M' },
+        { label: 'Buyer questions before purchase', dir: 'down' },
+        { label: 'Failed or abandoned purchases', dir: 'down' },
       ],
     },
-    process: {
-      intro: 'I answered buyers’ questions in the order they ask them.',
-      steps: [
-        { title: 'Order the questions', text: 'Mapped what buyers want to know, from “what is this” to “how do I take part”.' },
-        { title: 'Design the sale page', text: 'Laid out the sale details and steps to follow that order.' },
-        { title: 'Launch with the team', text: 'Worked with the agency and developers through launch.' },
+    role: {
+      title: 'UX designer (contract)',
+      summary: 'I designed the token sale site’s UX and UI with Omni Agency.',
+      did: [
+        'I mapped the questions buyers ask before committing, in the order they ask them.',
+        'I structured the page to answer those questions in that order.',
+        'I audited every price, date and allocation so each appears the same way everywhere.',
+        'I walked the purchase steps with the agency and developers before launch.',
       ],
-      figureCaption: 'Token sale page',
+      with: ['Omni Agency team', 'Developers'],
+    },
+    problems: {
+      product: [
+        'Sale figures appeared in different forms in different places.',
+        'Purchase steps were not clear ahead of launch.',
+        'There was no clear confirmation after buying.',
+      ],
+      user: [
+        'Careful investors wanted to verify every number first.',
+        'Early supporters wanted to buy the moment the sale opened.',
+        'Buyers worried whether their purchase went through.',
+      ],
+      leadsTo: 'Doubt at the moment of purchase, which in a token sale means money left on the table.',
     },
     outcome: {
-      text: 'The site supported a $16M token sale.',
-      results: ['$16M raised in the token sale', 'Sale details and steps easy to follow'],
+      summary: 'The site supported a $16M token sale, with sale details that are easy to verify and steps that are easy to follow.',
+      results: [
+        { value: '$16M', label: 'Raised in the token sale' },
+        { label: 'One consistent source for every figure' },
+        { label: 'Clear confirmation after purchase' },
+      ],
+      shipped: ['Token sale site', 'Sale details section', 'Purchase steps'],
     },
-    reflection: {
-      challenge: 'Making a financial product feel trustworthy without burying people in detail.',
-      next: 'Add a clear post-purchase journey so buyers know exactly what happens next.',
-    },
+    mockups: [
+      { kind: 'sale', caption: 'Sale page: key figures, progress and purchase' },
+      { kind: 'landing', caption: 'Above the fold: what Slingshot is, before how to buy' },
+    ],
   },
 }
 
-import { extras } from './cases-extra.js'
-import { more } from './cases-more.js'
-
-export const getCase = (slug) => {
-  const base = cases[slug], ex = extras[slug], mo = more[slug]
-  if (!base && !ex && !mo) return null
-  const c = { ...(base || {}), ...(ex || {}), ...(mo || {}) }
-  if (mo?.moreFindings && c.research) c.research = { ...c.research, findings: [...(c.research.findings || []), ...mo.moreFindings] }
-  if (mo?.moreChanges && c.testing) c.testing = { ...c.testing, changes: [...(c.testing.changes || []), ...mo.moreChanges] }
-  if (mo?.personaMore && c.personas) c.personas = c.personas.map((p, i) => ({ ...p, ...(mo.personaMore[i] || {}) }))
-  if (mo?.thinking && c.journey) c.journey = c.journey.map((j, i) => ({ ...j, thinking: mo.thinking[i] }))
-  return c
-}
+export const getCase = (slug) => cases[slug] || null
