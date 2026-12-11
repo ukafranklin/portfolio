@@ -142,6 +142,31 @@ export default function Project() {
                 </Block>
               )}
             </div>
+            {(c.goals?.length > 0 || p.whatIDid?.length > 0) && (
+              <div className="cs-split cs-split--top">
+                {c.goals?.length > 0 && (
+                  <Block label="Project goals">
+                    <Stagger as="ol" className="cs-goals" stagger={0.08}>
+                      {c.goals.map((g, i) => (
+                        <motion.li key={g.title} variants={riseChild()}>
+                          <span>{pad2(i + 1)}</span><div><h3>{g.title}</h3><p>{g.text}</p></div>
+                        </motion.li>
+                      ))}
+                    </Stagger>
+                  </Block>
+                )}
+                {p.whatIDid?.length > 0 && (
+                  <Block label="My role">
+                    <div className="cs-role">
+                      <p className="cs-role__title"><b>{p.role}</b><span>{p.client}</span></p>
+                      <Stagger as="ul" className="cs-role__list" stagger={0.06}>
+                        {p.whatIDid.map((w) => <motion.li key={w} variants={riseChild(10)}>{w}</motion.li>)}
+                      </Stagger>
+                    </div>
+                  </Block>
+                )}
+              </div>
+            )}
             {c.hmw && (
               <motion.div className="cs-hmw" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.8, ease: EASE }}>
                 <span className="cs-hmw__tag">The challenge</span>
@@ -163,6 +188,20 @@ export default function Project() {
                   </motion.div>
                 ))}
               </Stagger>
+            )}
+            {c.methods?.length > 0 && (
+              <Block label="How I researched it">
+                <Stagger className="cs-methods" stagger={0.08}>
+                  {c.methods.map((m, i) => (
+                    <motion.div key={m.name} className="cs-method" variants={riseChild()}>
+                      <span className="cs-method__n">{pad2(i + 1)}</span>
+                      <h3>{m.name}</h3>
+                      <p>{m.detail}</p>
+                      <p className="cs-method__out"><span>Output</span>{m.output}</p>
+                    </motion.div>
+                  ))}
+                </Stagger>
+              </Block>
             )}
             {c.mindmap && <Block label="Mind map: what the problem is made of" wide><MindMap data={c.mindmap} /></Block>}
             {c.research?.findings?.length > 0 && (
@@ -199,6 +238,18 @@ export default function Project() {
                   </motion.li>
                 ))}
               </Stagger>
+            )}
+            {c.principles?.length > 0 && (
+              <Block label="Design principles">
+                <Stagger className="cs-principles" stagger={0.08}>
+                  {c.principles.map((pr, i) => (
+                    <motion.div key={pr.title} className="cs-principle" variants={riseChild()}>
+                      <span>{String.fromCharCode(65 + i)}</span>
+                      <h3>{pr.title}</h3><p>{pr.text}</p>
+                    </motion.div>
+                  ))}
+                </Stagger>
+              </Block>
             )}
             {c.flow?.length > 0 && <Block label="User flow" wide><Flow steps={c.flow} /></Block>}
             <Figure src={gallery[0]} caption={c.process?.figureCaption} />
@@ -237,6 +288,13 @@ export default function Project() {
                 </Stagger>
               )}
             </div>
+            {c.shipped?.length > 0 && (
+              <Block label="What shipped">
+                <Stagger as="ul" className="cs-shipped" stagger={0.05}>
+                  {c.shipped.map((x) => <motion.li key={x} variants={riseChild(8)}><Icon name="box" size={18} />{x}</motion.li>)}
+                </Stagger>
+              </Block>
+            )}
             <Figure src={gallery[1]} caption={p.title + ', final screens'} />
           </Chapter>
         )}
@@ -257,6 +315,13 @@ export default function Project() {
                 </motion.div>
               )}
             </Stagger>
+            {c.learnings?.length > 0 && (
+              <Block label="What I learned">
+                <Stagger as="ol" className="cs-learn" stagger={0.08}>
+                  {c.learnings.map((l, i) => <motion.li key={l} variants={riseChild()}><span>{pad2(i + 1)}</span><p>{l}</p></motion.li>)}
+                </Stagger>
+              </Block>
+            )}
           </Chapter>
         )}
       </div>

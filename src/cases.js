@@ -265,5 +265,15 @@ export const cases = {
 }
 
 import { extras } from './cases-extra.js'
+import { more } from './cases-more.js'
 
-export const getCase = (slug) => (cases[slug] ? { ...cases[slug], ...(extras[slug] || {}) } : extras[slug] || null)
+export const getCase = (slug) => {
+  const base = cases[slug], ex = extras[slug], mo = more[slug]
+  if (!base && !ex && !mo) return null
+  const c = { ...(base || {}), ...(ex || {}), ...(mo || {}) }
+  if (mo?.moreFindings && c.research) c.research = { ...c.research, findings: [...(c.research.findings || []), ...mo.moreFindings] }
+  if (mo?.moreChanges && c.testing) c.testing = { ...c.testing, changes: [...(c.testing.changes || []), ...mo.moreChanges] }
+  if (mo?.personaMore && c.personas) c.personas = c.personas.map((p, i) => ({ ...p, ...(mo.personaMore[i] || {}) }))
+  if (mo?.thinking && c.journey) c.journey = c.journey.map((j, i) => ({ ...j, thinking: mo.thinking[i] }))
+  return c
+}

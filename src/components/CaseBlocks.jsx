@@ -94,16 +94,34 @@ export function Personas({ items }) {
             </span>
           </header>
           <blockquote className="prs__quote">“{p.quote}”</blockquote>
+          {p.bio && <p className="prs__bio">{p.bio}</p>}
           <div className="prs__cols">
             <div>
               <p className="prs__label">Goals</p>
               <ul>{p.goals.map((g) => <li key={g}>{g}</li>)}</ul>
             </div>
+            {p.needs && (
+              <div>
+                <p className="prs__label">Needs</p>
+                <ul className="is-need">{p.needs.map((g) => <li key={g}>{g}</li>)}</ul>
+              </div>
+            )}
             <div>
               <p className="prs__label">Frustrations</p>
               <ul className="is-pain">{p.pains.map((g) => <li key={g}>{g}</li>)}</ul>
             </div>
           </div>
+          {(p.tools || p.comfort) && (
+            <footer className="prs__foot">
+              {p.tools && <div><p className="prs__label">Uses today</p><span className="prs__tools">{p.tools.map((t) => <i key={t}>{t}</i>)}</span></div>}
+              {p.comfort && (
+                <div>
+                  <p className="prs__label">Tech comfort</p>
+                  <span className="prs__meter" aria-label={`${p.comfort} of 5`}>{[1, 2, 3, 4, 5].map((n) => <motion.i key={n} className={n <= p.comfort ? 'on' : ''} initial={{ scaleY: 0.2 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 + n * 0.06, type: 'spring', bounce: 0.4 }} />)}</span>
+                </div>
+              )}
+            </footer>
+          )}
         </motion.article>
       ))}
     </Stagger>
@@ -133,6 +151,13 @@ export function Journey({ stages }) {
 
           <span className="jr__rowlabel">Doing</span>
           {stages.map((s) => <p key={s.stage} className="jr__cell">{s.doing}</p>)}
+
+          {stages.some((s) => s.thinking) && (
+            <>
+              <span className="jr__rowlabel">Thinking</span>
+              {stages.map((s) => <p key={s.stage} className="jr__cell jr__cell--think">{s.thinking}</p>)}
+            </>
+          )}
 
           <span className="jr__rowlabel">Feeling</span>
           <div className="jr__curve" style={{ gridColumn: `2 / span ${n}` }}>
