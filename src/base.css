@@ -14,19 +14,17 @@
 	--muted: #6e6e6e;
 	--muted-2: rgba(14, 14, 14, .62);
 	--line: #e4e4e4;
-	--grey: #ECEAE4;
+	--grey: #f3f3f3;
 	--panel: #161616;
 	--card-dark: #262626;
 	--cream: #edeae3;
 	--white: #fff;
-	--paper: #F6F5F1;
-	--accent: #3B5BFF; --accent-ink: #0B1A66; --accent-deep: #1B2EA8;
 
-	--lilac: #C9D3FF; --lilac-ink: #1B2EA8; --lilac-soft: #E4E9FF;
-	--yellow: #DCE3FF; --yellow-ink: #1B2EA8; --yellow-soft: #EEF1FF;
-	--pink: #B6C3FF; --pink-ink: #16248A; --pink-soft: #DDE4FF;
-	--blue: #A8B8FF; --blue-ink: #16248A; --blue-soft: #D6DEFF;
-	--green: #D2DAFF; --green-ink: #1B2EA8; --green-soft: #E9EDFF;
+	--lilac: #cdbbff;   --lilac-ink: #3e2b8f;  --lilac-soft: #e4daff;
+	--yellow: #ffe36e;  --yellow-ink: #4d3b00; --yellow-soft: #fff0af;
+	--pink: #ffb3d1;    --pink-ink: #6e1d47;   --pink-soft: #ffd5e6;
+	--blue: #a9d8fd;    --blue-ink: #0b3a5e;   --blue-soft: #d6ecfe;
+	--green: #b9ecc7;   --green-ink: #0f4d22;  --green-soft: #dff7e4;
 	--live: #19a35a;
 
 	--f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -76,7 +74,7 @@ ul, ol { padding: 0; list-style: none; }
 .frame { padding: var(--gap) var(--gap) 0; }
 .sheet {
 	display: block;
-	background: var(--paper);
+	background: var(--white);
 	border-radius: var(--r);
 	overflow: clip;
 	min-height: 60vh;
@@ -396,13 +394,13 @@ ul, ol { padding: 0; list-style: none; }
 
 .note {
 	text-align: left; display: grid; gap: 12px;
-	background: var(--accent-deep); color: #fff; border-radius: var(--r); padding: 18px 20px 22px;
+	background: #3a2b9c; color: #fff; border-radius: var(--r); padding: 18px 20px 22px;
 	transition: background .2s;
 }
-.note:hover { background: var(--accent); }
+.note:hover { background: #4130ad; }
 .note__time { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; }
 .note__time .ico { width: 20px; height: 20px; }
-.note__text { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.4; color: #DCE3FF; max-width: 32ch; }
+.note__text { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.4; color: #cdbbff; max-width: 32ch; }
 
 /* --------------------------------------------------------------------------
    Footer

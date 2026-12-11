@@ -337,19 +337,3 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
   background: linear-gradient(90deg, rgba(14,14,14,.42) 0%, rgba(14,14,14,.14) 45%, rgba(14,14,14,.06) 100%), rgba(14,14,14,.1); }
 .tile__cap { z-index: 1; }
 .tile__title { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
-
-/* ---------------- Brand: signature electric blue ---------------- */
-::selection { background: var(--accent); color: #fff; }
-.isl__dots i { background: var(--accent); }
-.isl__dots i:nth-child(2) { background: #8FA2FF; }
-.isl__dots i:nth-child(3) { background: #C9D3FF; }
-.hl { background-image: linear-gradient(var(--accent), var(--accent)); }
-.hl { padding: 0 .08em; border-radius: .12em; }
-.mp__sel { background: var(--accent); }
-.cursor--view .cursor__blob { background: var(--accent); }
-.cursor__blob b { color: #fff; }
-.cursor--hover .cursor__blob { background: rgba(59,91,255,.16); box-shadow: 0 0 0 1.5px var(--accent); }
-.footer { background: var(--accent); color: #fff; }
-.footer__card a:hover { color: var(--accent-ink); }
-:focus-visible { outline-color: var(--accent); }
-.chip input:focus-visible + span { outline-color: var(--accent); }

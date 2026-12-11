@@ -8,7 +8,7 @@ import { icon, EASE } from '../lib/motion.jsx'
   to the {highlighted} word and selects it, then they drift away one by one while the last
   one stays parked and idles.
 */
-const COLORS = { yellow: ['#3B5BFF', '#ffffff'], pink: ['#C9D3FF', '#16248A'], lilac: ['#8FA2FF', '#0B1A66'], blue: ['#DCE3FF', '#1B2EA8'], green: ['#1B2EA8', '#ffffff'] }
+const COLORS = { yellow: ['#ffe36e', '#4d3b00'], pink: ['#ffb3d1', '#6e1d47'], lilac: ['#cdbbff', '#3e2b8f'], blue: ['#a9d8fd', '#0b3a5e'], green: ['#b9ecc7', '#0f4d22'] }
 
 function Pointer({ color }) {
   return (

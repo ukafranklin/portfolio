@@ -198,9 +198,9 @@ export function HeroTitle({ lines, start }) {
                 <motion.mark
                   key={pi}
                   className="hl"
-                  initial={reduce ? false : { backgroundSize: '0% 100%', scale: 0.85, color: '#0e0e0e' }}
-                  animate={start ? { backgroundSize: '100% 100%', scale: 1, color: '#ffffff' } : undefined}
-                  transition={{ backgroundSize: { duration: 0.7, ease: EASE, delay: d }, color: { duration: 0.35, delay: d + 0.25 }, scale: { type: 'spring', bounce: 0.5, duration: 0.6, delay: d } }}
+                  initial={reduce ? false : { backgroundSize: '0% 100%', scale: 0.85 }}
+                  animate={start ? { backgroundSize: '100% 100%', scale: 1 } : undefined}
+                  transition={{ backgroundSize: { duration: 0.7, ease: EASE, delay: d }, scale: { type: 'spring', bounce: 0.5, duration: 0.6, delay: d } }}
                   whileHover={{ scale: 1.04, rotate: -1.5 }}
                 >
                   {m[1]}
