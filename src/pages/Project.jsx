@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { projects, getProject } from '../content.js'
 import { getCase } from '../cases.js'
+import { MindMap, Compare, Personas, Journey, Flow, ChapterBar } from '../components/CaseBlocks.jsx'
 import { GiantTitle } from './Work.jsx'
 import NotFound from './NotFound.jsx'
 import { Reveal, WordReveal, Stagger, riseChild, CountUp, Icon, Arrow, img, pad2, EASE, useIslandSection, accentVars, ACC } from '../lib/motion.jsx'
@@ -27,26 +28,41 @@ function Parallax({ src, className, alt = '', strength = 0.12, eager }) {
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
-  { id: 'research', label: 'Research & discovery' },
-  { id: 'process', label: 'Design process' },
-  { id: 'testing', label: 'Testing & review' },
+  { id: 'research', label: 'Research' },
+  { id: 'users', label: 'Users' },
+  { id: 'process', label: 'Process' },
+  { id: 'testing', label: 'Testing' },
   { id: 'outcome', label: 'Outcome' },
   { id: 'reflection', label: 'Reflection' },
 ]
 
 // One numbered chapter of the case study. Registers with the nav island so it
 // shows "Project · Chapter" while you read.
-function Chapter({ id, n, title, project, children }) {
+function Chapter({ id, n, title, intro, project, tone, children }) {
   const ref = useRef(null)
   useIslandSection(ref, { title: project, sub: title })
   return (
-    <section ref={ref} id={id} className="cs-ch" data-ch={id}>
-      <header className="cs-ch__head">
-        <Reveal as="span" className="cs-ch__n">{n}</Reveal>
-        <WordReveal as="h2" className="cs-ch__title" text={title} />
-      </header>
-      {children}
+    <section ref={ref} id={id} className={`cs-ch${tone ? ' cs-ch--' + tone : ''}`} data-ch={id}>
+      <div className="cs-ch__in">
+        <header className="cs-ch__head">
+          <div>
+            <Reveal as="span" className="cs-ch__n">{n} / {title}</Reveal>
+            <WordReveal as="h2" className="cs-ch__title" text={title} />
+          </div>
+          {intro && <Reveal as="p" className="cs-ch__intro" delay={0.1}>{intro}</Reveal>}
+        </header>
+        {children}
+      </div>
     </section>
+  )
+}
+
+function Block({ label, children, wide }) {
+  return (
+    <div className={`cs-block${wide ? ' cs-block--wide' : ''}`}>
+      {label && <p className="cs-sub">{label}</p>}
+      {children}
+    </div>
   )
 }
 
@@ -57,60 +73,6 @@ function Figure({ src, caption }) {
       <Parallax src={src} className="cs-fig__img" strength={0.06} />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
-  )
-}
-
-// Sticky contents list. Offsets are cached and only re-measured on resize,
-// so scrolling never forces a layout read.
-function Toc({ items, accent }) {
-  const [active, setActive] = useState(items[0]?.id)
-  const [progress, setProgress] = useState(0)
-  useEffect(() => {
-    let tops = [], start = 0, end = 1, raf = 0
-    const measure = () => {
-      const y = window.scrollY
-      tops = items.map((it) => { const el = document.getElementById(it.id); return el ? el.getBoundingClientRect().top + y : Infinity })
-      const body = document.querySelector('.cs-main')
-      if (body) { const r = body.getBoundingClientRect(); start = r.top + y - window.innerHeight * 0.3; end = r.bottom + y - window.innerHeight * 0.7 }
-    }
-    const tick = () => {
-      raf = 0
-      const line = window.scrollY + window.innerHeight * 0.35
-      let cur = items[0]?.id
-      tops.forEach((t, i) => { if (t <= line) cur = items[i].id })
-      setActive(cur)
-      setProgress(Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, end - start))))
-    }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick) }
-    const ro = new ResizeObserver(() => { measure(); onScroll() })
-    ro.observe(document.body)
-    measure(); tick()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', onScroll); ro.disconnect(); cancelAnimationFrame(raf) }
-  }, [items])
-  const go = (e, id) => {
-    e.preventDefault()
-    const el = document.getElementById(id)
-    if (!el) return
-    const top = el.getBoundingClientRect().top + window.scrollY - 110
-    if (window.__lenis) window.__lenis.scrollTo(top)
-    else el.scrollIntoView({ behavior: 'smooth' })
-  }
-  return (
-    <nav className="cs-toc" style={accentVars(accent)} aria-label="Case study sections">
-      <p className="cs-toc__label">Contents</p>
-      <ol>
-        {items.map((it, i) => (
-          <li key={it.id}>
-            <a href={`#${it.id}`} onClick={(e) => go(e, it.id)} className={active === it.id ? 'is-active' : ''}>
-              <span>{pad2(i + 1)}</span>{it.label}
-              {active === it.id && <motion.i layoutId="toc-dot" className="cs-toc__dot" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
-            </a>
-          </li>
-        ))}
-      </ol>
-      <span className="cs-toc__bar"><motion.i style={{ scaleY: progress }} /></span>
-    </nav>
   )
 }
 
@@ -132,8 +94,9 @@ export default function Project() {
 
   const has = {
     overview: !!(c.overview || p.statement),
-    research: !!c.research,
-    process: !!c.process,
+    research: !!(c.research || c.mindmap),
+    users: !!(c.personas || c.journey),
+    process: !!(c.process || c.flow),
     testing: !!c.testing,
     outcome: !!(c.outcome || p.outcome),
     reflection: !!c.reflection,
@@ -164,90 +127,107 @@ export default function Project() {
 
       <Parallax src={p.hero} className="bigimg cs-hero" alt={p.title} eager />
 
-      <div className="cs-body">
-        <aside className="cs-side"><Toc items={items} accent={acc} /></aside>
+      <ChapterBar items={items} />
 
-        <div className="cs-main">
-          {has.overview && (
-            <Chapter id="overview" n={num('overview')} title="Overview" project={p.title}>
+      <div className="cs-main">
+        {has.overview && (
+          <Chapter id="overview" n={num('overview')} title="Overview" project={p.title} intro={c.overview}>
+            <div className="cs-split">
               <Reveal as="p" className="cs-lead">{p.statement}</Reveal>
-              {c.overview && <Reveal as="p" className="cs-text">{c.overview}</Reveal>}
               {c.features?.length > 0 && (
-                <Stagger as="ul" className="cs-chips" stagger={0.04}>
-                  {c.features.map((f) => <motion.li key={f} variants={riseChild(8)}>{f}</motion.li>)}
-                </Stagger>
+                <Block label="What it covers">
+                  <Stagger as="ul" className="cs-chips" stagger={0.04}>
+                    {c.features.map((f) => <motion.li key={f} variants={riseChild(8)}>{f}</motion.li>)}
+                  </Stagger>
+                </Block>
               )}
-            </Chapter>
-          )}
+            </div>
+            {c.hmw && (
+              <motion.div className="cs-hmw" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.8, ease: EASE }}>
+                <span className="cs-hmw__tag">The challenge</span>
+                <p>{c.hmw}</p>
+              </motion.div>
+            )}
+          </Chapter>
+        )}
 
-          {has.research && (
-            <Chapter id="research" n={num('research')} title="Research & discovery" project={p.title}>
-              <Reveal as="p" className="cs-text">{c.research.text}</Reveal>
-              {c.research.stats?.length > 0 && (
-                <Stagger className="cs-stats" stagger={0.1} style={{ '--n': c.research.stats.length }}>
-                  {c.research.stats.map((s) => (
-                    <motion.div key={s.label} className="cs-stat" variants={riseChild()}>
-                      <b className="cs-stat__v"><CountUp value={s.value} /></b>
-                      <span className="cs-stat__l">{s.label}</span>
-                      {s.note && <small>{s.note}</small>}
-                    </motion.div>
+        {has.research && (
+          <Chapter id="research" n={num('research')} title="Research & discovery" project={p.title} intro={c.research?.text}>
+            {c.research?.stats?.length > 0 && (
+              <Stagger className="cs-stats" stagger={0.1} style={{ '--n': c.research.stats.length }}>
+                {c.research.stats.map((st) => (
+                  <motion.div key={st.label} className="cs-stat" variants={riseChild()}>
+                    <b className="cs-stat__v"><CountUp value={st.value} /></b>
+                    <span className="cs-stat__l">{st.label}</span>
+                    {st.note && <small>{st.note}</small>}
+                  </motion.div>
+                ))}
+              </Stagger>
+            )}
+            {c.mindmap && <Block label="Mind map: what the problem is made of" wide><MindMap data={c.mindmap} /></Block>}
+            {c.research?.findings?.length > 0 && (
+              <Block label="Key findings">
+                <Stagger as="ol" className="cs-findings" stagger={0.08}>
+                  {c.research.findings.map((f, i) => (
+                    <motion.li key={f.title} variants={riseChild()}>
+                      <span className="cs-findings__n">{pad2(i + 1)}</span>
+                      <div><h3>{f.title}</h3><p>{f.text}</p></div>
+                    </motion.li>
                   ))}
                 </Stagger>
-              )}
-              {c.research.findings?.length > 0 && (
-                <>
-                  <p className="cs-sub">What I found</p>
-                  <Stagger as="ol" className="cs-findings" stagger={0.08}>
-                    {c.research.findings.map((f, i) => (
-                      <motion.li key={f.title} variants={riseChild()}>
-                        <span className="cs-findings__n">{pad2(i + 1)}</span>
-                        <div><h3>{f.title}</h3><p>{f.text}</p></div>
-                      </motion.li>
-                    ))}
-                  </Stagger>
-                </>
-              )}
-            </Chapter>
-          )}
+              </Block>
+            )}
+            {c.compare && <Block label="How it compares"><Compare data={c.compare} /></Block>}
+          </Chapter>
+        )}
 
-          {has.process && (
-            <Chapter id="process" n={num('process')} title="Design process" project={p.title}>
-              {c.process.intro && <Reveal as="p" className="cs-text">{c.process.intro}</Reveal>}
-              <Stagger as="ol" className="cs-steps" stagger={0.1}>
-                {c.process.steps.map((s, i) => (
-                  <motion.li key={s.title} variants={riseChild()}>
+        {has.users && (
+          <Chapter id="users" n={num('users')} title="Users" project={p.title} tone="grey" intro="Proto-personas built from the research, and the journey they take today, with the moments that hurt and the openings they create.">
+            {c.personas?.length > 0 && <Block label="Personas"><Personas items={c.personas} /></Block>}
+            {c.journey?.length > 0 && <Block label="Journey map" wide><Journey stages={c.journey} /></Block>}
+          </Chapter>
+        )}
+
+        {has.process && (
+          <Chapter id="process" n={num('process')} title="Design process" project={p.title} intro={c.process?.intro}>
+            {c.process?.steps?.length > 0 && (
+              <Stagger as="ol" className="cs-steps" stagger={0.1} style={{ '--n': c.process.steps.length }}>
+                {c.process.steps.map((st, i) => (
+                  <motion.li key={st.title} variants={riseChild()}>
                     <span className="cs-steps__n">{i + 1}</span>
-                    <div><h3>{s.title}</h3><p>{s.text}</p></div>
+                    <h3>{st.title}</h3><p>{st.text}</p>
                   </motion.li>
                 ))}
               </Stagger>
-              <Figure src={gallery[0]} caption={c.process.figureCaption} />
-            </Chapter>
-          )}
+            )}
+            {c.flow?.length > 0 && <Block label="User flow" wide><Flow steps={c.flow} /></Block>}
+            <Figure src={gallery[0]} caption={c.process?.figureCaption} />
+          </Chapter>
+        )}
 
-          {has.testing && (
-            <Chapter id="testing" n={num('testing')} title="Testing & review" project={p.title}>
-              <Reveal as="p" className="cs-text">{c.testing.text}</Reveal>
-              {c.testing.who?.length > 0 && (
-                <p className="cs-who"><span>With</span>{c.testing.who.map((w) => <i key={w}>{w}</i>)}</p>
-              )}
-              {c.testing.changes?.length > 0 && (
-                <Stagger className="cs-changes" stagger={0.08}>
-                  <div className="cs-changes__head" aria-hidden="true"><span>What we found</span><span>What changed</span></div>
-                  {c.testing.changes.map((ch) => (
-                    <motion.div key={ch.found} className="cs-change" variants={riseChild()}>
-                      <p className="cs-change__found">{ch.found}</p>
-                      <span className="cs-change__arrow" aria-hidden="true"><Arrow /></span>
-                      <p className="cs-change__fix">{ch.changed}</p>
-                    </motion.div>
-                  ))}
-                </Stagger>
-              )}
-            </Chapter>
-          )}
+        {has.testing && (
+          <Chapter id="testing" n={num('testing')} title="Testing & review" project={p.title} tone="grey" intro={c.testing.text}>
+            {c.testing.who?.length > 0 && (
+              <p className="cs-who"><span>Reviewed with</span>{c.testing.who.map((w) => <i key={w}>{w}</i>)}</p>
+            )}
+            {c.testing.changes?.length > 0 && (
+              <Stagger className="cs-changes" stagger={0.08}>
+                <div className="cs-changes__head" aria-hidden="true"><span>What we found</span><span>What changed</span></div>
+                {c.testing.changes.map((ch) => (
+                  <motion.div key={ch.found} className="cs-change" variants={riseChild()}>
+                    <p className="cs-change__found">{ch.found}</p>
+                    <span className="cs-change__arrow" aria-hidden="true"><Arrow /></span>
+                    <p className="cs-change__fix">{ch.changed}</p>
+                  </motion.div>
+                ))}
+              </Stagger>
+            )}
+          </Chapter>
+        )}
 
-          {has.outcome && (
-            <Chapter id="outcome" n={num('outcome')} title="Outcome" project={p.title}>
+        {has.outcome && (
+          <Chapter id="outcome" n={num('outcome')} title="Outcome" project={p.title}>
+            <div className="cs-split">
               <Reveal as="p" className="cs-lead">{c.outcome?.text || p.outcome}</Reveal>
               {c.outcome?.results?.length > 0 && (
                 <Stagger as="ul" className="cs-results" stagger={0.08}>
@@ -256,29 +236,29 @@ export default function Project() {
                   ))}
                 </Stagger>
               )}
-              <Figure src={gallery[1]} caption={p.title + ', final screens'} />
-            </Chapter>
-          )}
+            </div>
+            <Figure src={gallery[1]} caption={p.title + ', final screens'} />
+          </Chapter>
+        )}
 
-          {has.reflection && (
-            <Chapter id="reflection" n={num('reflection')} title="Reflection" project={p.title}>
-              <Stagger className="cs-reflect" stagger={0.1}>
-                {c.reflection.challenge && (
-                  <motion.div className="cs-reflect__card" variants={riseChild()}>
-                    <p className="cs-reflect__label"><Icon name="thinking" size={20} />Hardest part</p>
-                    <p>{c.reflection.challenge}</p>
-                  </motion.div>
-                )}
-                {c.reflection.next && (
-                  <motion.div className="cs-reflect__card is-accent" variants={riseChild()}>
-                    <p className="cs-reflect__label"><Icon name="sprout" size={20} />What I’d do next</p>
-                    <p>{c.reflection.next}</p>
-                  </motion.div>
-                )}
-              </Stagger>
-            </Chapter>
-          )}
-        </div>
+        {has.reflection && (
+          <Chapter id="reflection" n={num('reflection')} title="Reflection" project={p.title}>
+            <Stagger className="cs-reflect" stagger={0.1}>
+              {c.reflection.challenge && (
+                <motion.div className="cs-reflect__card" variants={riseChild()}>
+                  <p className="cs-reflect__label"><Icon name="thinking" size={20} />Hardest part</p>
+                  <p>{c.reflection.challenge}</p>
+                </motion.div>
+              )}
+              {c.reflection.next && (
+                <motion.div className="cs-reflect__card is-accent" variants={riseChild()}>
+                  <p className="cs-reflect__label"><Icon name="sprout" size={20} />What I’d do next</p>
+                  <p>{c.reflection.next}</p>
+                </motion.div>
+              )}
+            </Stagger>
+          </Chapter>
+        )}
       </div>
 
       <section className="next" style={accentVars(next.accent)}>

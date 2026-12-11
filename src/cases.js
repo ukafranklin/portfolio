@@ -264,4 +264,6 @@ export const cases = {
   },
 }
 
-export const getCase = (slug) => cases[slug] || null
+import { extras } from './cases-extra.js'
+
+export const getCase = (slug) => (cases[slug] ? { ...cases[slug], ...(extras[slug] || {}) } : extras[slug] || null)
