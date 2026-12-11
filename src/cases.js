@@ -5,7 +5,8 @@
 //   4. outcome    what happened
 // …then product visuals (mockups / screens).
 //
-// variant  picks the page's visual treatment: split | dark | editorial | bento | device | poster | ledger
+// variant  picks the page template. Five are available (see src/case-templates.js):
+//            split | dark | bento | poster | ledger
 // metrics  dir: 'up' | 'down'. Add `value` only for numbers you can stand behind.
 // mockups  coded, illustrative recreations with dummy data (kind: map | dashboard | table | phone |
 //          landing | sale | records | regions). To use a real screenshot instead, add
@@ -117,7 +118,7 @@ export const cases = {
   },
 
   'nigerian-navy-tms': {
-    variant: 'editorial',
+    variant: 'dark',
     duration: '2024',
     business: {
       problem:
@@ -220,7 +221,7 @@ export const cases = {
   },
 
   routewatche: {
-    variant: 'device',
+    variant: 'poster',
     duration: 'Apr 2022 – Aug 2023',
     business: {
       problem:

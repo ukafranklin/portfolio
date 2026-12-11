@@ -340,7 +340,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 
 /* ==========================================================================
    Case study: business problem → my role → product & user problems →
-   the product → outcome. One shared structure, seven visual variants.
+   the product → outcome. One shared structure, five templates.
    ========================================================================== */
 .cs-meta { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: 0 var(--pad) var(--gap); background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .cs-meta > div { background: var(--white); padding: 14px 16px 16px; display: grid; gap: 6px; align-content: start; }
@@ -596,7 +596,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .mk-input b { color: #111; }
 .mk-sale__note { color: #23733a !important; font-weight: 600; text-align: center; }
 
-/* ==================== seven page variants ==================== */
+/* ==================== five case study templates ==================== */
 
 /* 1. split: sticky chapter titles on the left (Inclusive) */
 .cs--split .cs-ch__in { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); }
@@ -624,22 +624,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--dark .mk figcaption { color: rgba(255,255,255,.5); }
 .cs--dark .cs-ch { border-bottom: 1px solid #1f1f1f; }
 
-/* 3. editorial: centred column, giant numbers (Nigerian Navy TMS) */
-.cs--editorial .cs-ch__in { max-width: 900px; }
-.cs--editorial .cs-ch__head { justify-items: center; text-align: center; gap: 6px; }
-.cs--editorial .cs-ch__n { flex-direction: column; gap: 10px; }
-.cs--editorial .cs-ch__n b { background: none; color: transparent; -webkit-text-stroke: 1.5px var(--ink); font: 700 clamp(64px, 8vw, 120px)/.9 var(--f-round); padding: 0; height: auto; letter-spacing: -.06em; }
-.cs--editorial .cs-lead { margin: 0 auto; text-align: center; max-width: 40ch; }
-.cs--editorial .cs-problem, .cs--editorial .cs-role { grid-template-columns: 1fr; justify-items: center; }
-.cs--editorial .cs-opp, .cs--editorial .cs-role__card { max-width: 640px; width: 100%; text-align: center; justify-items: center; }
-.cs--editorial .cs-did { width: 100%; }
-.cs--editorial .cs-ch { position: relative; }
-.cs--editorial .cs-ch + .cs-ch::before { content: ''; display: block; width: 1px; height: 48px; margin: 0 auto 24px; background: var(--line); }
-.cs--editorial .cs-mockups .mk { max-width: none; }
-.cs--editorial .cs-ch--product .cs-ch__in { max-width: 1240px; }
-.cs--editorial .cs-sub, .cs--editorial .cs-shipped ul { text-align: center; justify-content: center; }
-
-/* 4. bento: every chapter is a grid of tiles (Food Security Index) */
+/* 3. bento: every chapter is a grid of tiles (Food Security Index) */
 .cs--bento .cs-main { gap: var(--gap); padding-left: var(--gap); padding-right: var(--gap); }
 .cs--bento .cs-ch { background: #f6f6f4; border-radius: var(--r); padding: clamp(24px, 3vw, 44px); }
 .cs--bento .cs-ch__in { grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -654,17 +639,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--bento .cs-did li { padding: 14px 16px; border: 0; border-radius: 12px; background: #fff; margin-bottom: 6px; }
 .cs--bento .cs-did { border: 0; }
 
-/* 5. device: accent band, phone-first (RouteWatche) */
-.cs--device .cs-ch--product { background: var(--a); margin: 0 var(--gap); border-radius: var(--r); }
-.cs--device .cs-ch--product .cs-ch__n, .cs--device .cs-ch--product .mk figcaption { color: var(--a-ink); }
-.cs--device .cs-ch--product .cs-ch__n b { background: var(--ink); color: #fff; }
-.cs--device .cs-ch--product .cs-shipped li { border-color: rgba(0,0,0,.15); color: var(--a-ink); }
-.cs--device .cs-ch__head { grid-template-columns: auto 1fr; align-items: end; column-gap: 20px; }
-.cs--device .cs-ch__n { grid-row: 1; }
-.cs--device .cs-metric { border-radius: 26px; }
-.cs--device .cs-pu li { border-radius: 22px; }
-
-/* 6. poster: bold colour blocks and huge titles (Polkadot) */
+/* 4. poster: bold colour blocks and huge titles (Polkadot) */
 .cs--poster .cs-ch__title { font-size: clamp(48px, 7vw, 112px); letter-spacing: -.065em; }
 .cs--poster .cs-ch:nth-child(even) { background: var(--a); color: var(--a-ink); }
 .cs--poster .cs-ch:nth-child(even) .cs-ch__n { color: var(--a-ink); }
@@ -678,7 +653,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--poster .cs-metric, .cs--poster .cs-result { border-radius: 0; border: 3px solid var(--ink); }
 .cs--poster .cs-opp, .cs--poster .cs-leads, .cs--poster .cs-pu__col, .cs--poster .cs-role__card { border-radius: 0; }
 
-/* 7. ledger: ruled lines, mono labels, square corners (Slingshot) */
+/* 5. ledger: ruled lines, mono labels, square corners (Slingshot) */
 .cs--ledger .cs-main { margin: 0 var(--pad); border-top: 2px solid var(--ink); }
 .cs--ledger .cs-ch { padding-left: 0; padding-right: 0; border-bottom: 1px solid var(--ink); }
 .cs--ledger .cs-ch__in { grid-template-columns: 120px minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 56px); max-width: none; }
@@ -727,7 +702,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
   .cs-pu { grid-template-columns: 1fr; }
   .cs-funnel { display: none; }
   .cs-cover { margin: 0 var(--gap); padding: 12px; }
-  .cs--dark .cs-main, .cs--device .cs-ch--product { margin-left: 0; margin-right: 0; border-radius: 0; }
+  .cs--dark .cs-main { margin-left: 0; margin-right: 0; border-radius: 0; }
   .cs--bento .cs-main { padding-left: 0; padding-right: 0; }
   .cs--bento .cs-ch { border-radius: 0; }
   .cs--ledger .cs-main { margin: 0 var(--gap); }
@@ -761,5 +736,4 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 /* ledger numbers sit above their label */
 .cs--ledger .cs-ch__n { flex-direction: column; align-items: flex-start; gap: 8px; }
 @media (max-width: 1000px) { .mk--map .mk-browser__body { height: auto; } .mk-map { min-height: 340px; } }
-.cs--ledger .cs-ch__n b, .cs--editorial .cs-ch__n b { height: auto; min-width: 0; }
-@media (max-width: 640px) { .cs--device .cs-ch__head { grid-template-columns: 1fr; } }
+.cs--ledger .cs-ch__n b { height: auto; min-width: 0; }

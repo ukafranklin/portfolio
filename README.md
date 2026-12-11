@@ -20,6 +20,22 @@ Everything you'd change lives in **`src/content.js`**: headline, projects, case-
 - In the experience statement, the `{word}` in braces is the one the cursors select.
 - A project's `palette` (`[{ hex: '#3E2B8F', name: 'Primary' }]`) and `quote` (`{ text, name, role }`) are optional; add them and those sections appear.
 
+## Case studies
+
+Every case study follows the same structure: the business problem and the metrics it set out to move, my role, the product and user problems behind it, the product (mockups or real screens), and the outcome. The content lives in `src/cases.js`.
+
+The look comes from one of five templates, set with `variant`:
+
+| Template | Look | Good for |
+| --- | --- | --- |
+| `split` | Light, chapter titles pinned on the left | Complex B2B products |
+| `dark` | Night-mode panel | Technical, data-heavy or high-stakes products |
+| `bento` | Chapters as grey panels of tiles | Dashboards and analytics |
+| `poster` | Huge titles, alternating colour blocks | Launches, campaigns, consumer apps |
+| `ledger` | Ruled lines, mono numbers, square corners | Fintech and sales |
+
+To add a case study, copy the blank in `src/case-templates.js` into `src/cases.js` and pick a template.
+
 ## Contact form
 
 The "Start a project" form posts JSON to `VITE_FORM_ENDPOINT` (copy `.env.example` to `.env`, or set it in your host's environment variables). Formspree, Web3Forms and Basin all work. Without it, the form opens an email draft to the address in `content.js`.
