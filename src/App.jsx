@@ -47,7 +47,7 @@ function Shell() {
 
   useEffect(() => {
     reset()
-  }, [loc.pathname])
+  }, [loc.pathname, reset])
 
   return (
     <>

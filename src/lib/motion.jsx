@@ -36,9 +36,9 @@ export const staggerParent = (stagger = 0.08, delay = 0) => ({
   hidden: {},
   show: { transition: { staggerChildren: stagger, delayChildren: delay } },
 })
-export const riseChild = (y = 28) => ({
-  hidden: { opacity: 0, y },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_FRAMER } },
+export const riseChild = (y = 14) => ({
+  hidden: { opacity: 0.7, y },
+  show: { opacity: 1, y: 0, transition: { duration: 0.36, ease: EASE_FRAMER } },
 })
 
 export function Stagger({ as = 'div', stagger = 0.08, delay = 0, amount = 0.15, className, children, ...rest }) {
