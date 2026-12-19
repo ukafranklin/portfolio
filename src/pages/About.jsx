@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'motion/react'
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import { about, getProject } from '../content.js'
 import Accordion from '../components/Accordion.jsx'
 import { Reveal, Stagger, riseChild, WordReveal, CountUp, Icon, Arrow, img, icon, pad2, EASE, useBrief, useIslandSection, accentVars, ACC } from '../lib/motion.jsx'
@@ -13,14 +13,15 @@ function Section({ label, className, children }) {
 
 /* Big image: the frame opens up and the photo settles as you scroll to it */
 function BigImage() {
+  const reduce = useReducedMotion()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
   const inset = useTransform(scrollYProgress, [0, 1], [8, 0])
   const clip = useTransform(inset, (v) => `inset(${v}% ${v}% ${v}% ${v}% round 12px)`)
   const scale = useTransform(scrollYProgress, [0, 1], [1.18, 1])
   return (
-    <motion.figure ref={ref} className="bigimg" style={{ clipPath: clip }}>
-      <motion.img src={img(about.image)} alt="" style={{ scale }} loading="lazy" />
+    <motion.figure ref={ref} className="bigimg" style={reduce ? undefined : { clipPath: clip }}>
+      <motion.img src={img(about.image)} alt="" style={reduce ? undefined : { scale }} loading="lazy" />
       <figcaption className="pill pill--white">{about.imageCaption}</figcaption>
     </motion.figure>
   )
@@ -28,8 +29,9 @@ function BigImage() {
 
 /* Statement: each word brightens as the paragraph scrolls through the screen */
 function ScrollWord({ children, progress, range }) {
-  const op = useTransform(progress, range, [0.16, 1])
-  return <motion.span style={{ opacity: op }}>{children}</motion.span>
+  const reduce = useReducedMotion()
+  const op = useTransform(progress, range, [0.72, 1])
+  return <motion.span style={{ opacity: reduce ? 1 : op }}>{children}</motion.span>
 }
 function Statement() {
   const ref = useRef(null)
@@ -60,21 +62,13 @@ function Statement() {
 }
 
 function Steps() {
+  const reduce = useReducedMotion()
   const ref = useRef(null)
   const [active, setActive] = useState(0)
-  const [auto, setAuto] = useState(true)
-  const inView = useInView(ref, { amount: 0.5 })
   const { openBrief } = useBrief()
   const steps = about.process
   const s = steps[active]
   useIslandSection(ref, { title: `${s.title}, ${s.duration}`, sub: `Step ${active + 1} of ${steps.length}` })
-
-  // Walk through the steps on its own until someone picks one
-  useEffect(() => {
-    if (!auto || !inView) return
-    const t = setInterval(() => setActive((a) => (a + 1) % steps.length), 3600)
-    return () => clearInterval(t)
-  }, [auto, inView, steps.length])
 
   return (
     <div className="steps" ref={ref}>
@@ -82,10 +76,10 @@ function Steps() {
         {steps.map((st, i) => {
           const on = i === active
           return (
-            <motion.button key={st.title} className={`step${on ? ' is-active' : ''}`} style={accentVars(st.accent)} variants={riseChild()} whileHover={{ y: -3 }} onClick={() => { setActive(i); setAuto(false) }} aria-pressed={on}>
+            <motion.button key={st.title} className={`step${on ? ' is-active' : ''}`} style={accentVars(st.accent)} variants={riseChild()} whileHover={{ y: -3 }} onClick={() => setActive(i)} aria-pressed={on}>
               <span className="step__top">
                 <span className="step__dur">{st.duration}</span>
-                <motion.img className="step__icon" src={icon(st.icon)} alt="" animate={on ? { rotate: [-8, 4, -8], scale: 1.1 } : { rotate: 0, scale: 1 }} transition={on ? { duration: 2.4, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 }} />
+                <motion.img className="step__icon" src={icon(st.icon)} alt="" animate={on && !reduce ? { rotate: [-8, 4, -8], scale: 1.1 } : { rotate: 0, scale: 1 }} transition={on && !reduce ? { duration: 2.4, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 }} />
                 <span className="step__name"><small>{pad2(i + 1)}</small>{st.title}</span>
               </span>
               <span className="step__list">
@@ -98,7 +92,6 @@ function Steps() {
                   </span>
                 ))}
               </span>
-              {on && auto && <motion.span className="step__progress" key={`p${active}`} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 3.6, ease: 'linear' }} />}
             </motion.button>
           )
         })}
@@ -107,9 +100,9 @@ function Steps() {
         <motion.span className="steps__num" animate={{ backgroundColor: ACC[s.accent].bg, color: ACC[s.accent].ink }}>
           <AnimatePresence mode="popLayout" initial={false}><motion.span key={active} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }}>{pad2(active + 1)}</motion.span></AnimatePresence>
         </motion.span>
-        <span className="steps__copy">
+        <span className="steps__copy" aria-live="polite" aria-atomic="true">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.span key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
+            <motion.span key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: reduce ? 0 : 0.15 }}>
               <b>{s.title}</b><span>{s.text}</span>
             </motion.span>
           </AnimatePresence>

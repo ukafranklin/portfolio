@@ -49,7 +49,7 @@ function Clients() {
           <p className="ccard__title">{home.clientsCardTitle}</p>
           <div className="ccard__logo">
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span key={active} className="ccard__word" initial={{ opacity: 0, y: 26, scale: 0.92, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -26, scale: 0.92, filter: 'blur(6px)' }} transition={{ duration: 0.45, ease: EASE }}>
+              <motion.span key={active} className="ccard__word" initial={{ opacity: 0, y: 26, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -26, scale: 0.92 }} transition={{ duration: 0.45, ease: EASE }}>
                 {c.logo ? <span className="ccard__mark" role="img" aria-label={c.name} style={{ WebkitMaskImage: `url(${img(c.logo)})`, maskImage: `url(${img(c.logo)})` }} /> : c.name}
               </motion.span>
             </AnimatePresence>
@@ -173,7 +173,14 @@ export default function Home({ ready }) {
     <>
       <section className="hero" aria-label="Introduction">
         <ZoomStrip images={home.heroImages} start={ready} />
-        <HeroTitle lines={home.heroTitle} start={ready} />
+        <div className="hero__copy">
+          <HeroTitle lines={home.heroTitle} start={ready} />
+          <p>{home.heroIntro}</p>
+          <div className="hero__actions">
+            <Link className="btn btn--dark" to="/work">View my work <Arrow /></Link>
+            <Link className="btn" to="/about">About me</Link>
+          </div>
+        </div>
       </section>
 
       <section className="tiles" aria-label="Selected work">

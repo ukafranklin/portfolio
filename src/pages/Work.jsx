@@ -1,18 +1,29 @@
 import { useMemo, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, LayoutGroup } from 'motion/react'
+import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from 'motion/react'
 import { projects, work } from '../content.js'
 import { Reveal, Icon, Arrow, img, pad2, EASE, useIslandHover, accentVars, SPRING_SOFT } from '../lib/motion.jsx'
 
 export function GiantTitle({ text, sup, className = 'giant' }) {
+  const reduce = useReducedMotion()
   return (
     <h1 className={className} aria-label={text}>
-      {text.split('').map((l, i) => (
-        <span key={i} className="giant__mask" aria-hidden="true">
-          <motion.span initial={{ y: '105%' }} animate={{ y: '0%' }} transition={{ duration: 1, ease: EASE, delay: 0.1 + i * 0.05 }}>{l === ' ' ? ' ' : l}</motion.span>
+      {text.split(' ').map((word, index) => (
+        <span key={index} className="giant__word" aria-hidden="true">
+          {word.split('').map((letter, i) => (
+            <span key={i} className="giant__mask">
+              <motion.span
+                initial={reduce ? false : { y: '105%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 0.48, ease: EASE, delay: Math.min(index * 0.08 + i * 0.02, 0.18) }}
+              >
+                {letter}
+              </motion.span>
+            </span>
+          ))}
         </span>
       ))}
-      {sup && <motion.sup initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }}>{sup}</motion.sup>}
+      {sup && <motion.sup initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }}>{sup}</motion.sup>}
     </h1>
   )
 }

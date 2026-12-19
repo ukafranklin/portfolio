@@ -19,8 +19,8 @@ export const site = {
   contactText: 'Tell me about your project and what’s needed. I’ll respond within 48 hours.',
   wordmark: 'franklin',
   socials: [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/' },
-    { label: 'Behance', url: 'https://www.behance.net/' },
+    { label: 'LinkedIn', url: 'https://linkedin.com/in/franklin-uka' },
+    { label: 'Behance', url: 'https://www.behance.net/ukafrank' },
   ],
   formNeeds: ['Product design', 'Design system', 'Dashboard', 'Research', 'Not sure yet'],
   formBudgets: ['Under £5k', '£5–10k', '£10–25k', '£25k+'],
@@ -30,7 +30,8 @@ export const site = {
 
 export const home = {
   // [[double brackets]] = yellow highlight chip
-  heroTitle: ['Lead product designer', 'for [[clinical trials]], [[defence]]', '& other regulated industries.'],
+  heroTitle: ['I design [[clarity]] into', 'complex systems.'],
+  heroIntro: 'I’m Franklin Uka, a lead product designer working across clinical trials, defence and other regulated industries.',
   heroImages: ['hero-1.jpg', 'hero-2.jpg', 'hero-3.jpg', 'hero-4.jpg', 'hero-5.jpg', 'hero-6.jpg', 'hero-7.jpg', 'hero-8.jpg'],
   featured: ['inclusive', 'trialengine', 'nigerian-navy-tms', 'food-security-index'],
   projectsCta: 'View all projects',

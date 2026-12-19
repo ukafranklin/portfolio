@@ -95,9 +95,14 @@ export default function Project() {
       </Stagger>
 
       {c?.mockups?.[0] ? (
-        <motion.div className="cs-cover" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.6 }}>
-          <Mockup slug={p.slug} m={{ ...c.mockups[0], caption: null }} />
-        </motion.div>
+        <figure className="cs-visual">
+          <div className="cs-cover">
+            <Mockup slug={p.slug} m={{ ...c.mockups[0], caption: null }} />
+          </div>
+          <figcaption>
+            {c.mockups[0].image ? 'Product screenshot' : 'Illustrative interface recreation with dummy data.'}
+          </figcaption>
+        </figure>
       ) : (
         <Parallax src={p.hero} className="bigimg cs-hero" alt={p.title} eager />
       )}
