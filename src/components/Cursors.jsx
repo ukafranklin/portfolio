@@ -23,7 +23,7 @@ export default function StatementCursors({ text, cursors }) {
   const target = useRef(null)
   const end = useRef(null)
   const [scope, animateEl] = useAnimate()
-  const inView = useInView(wrap, { once: true, amount: 0.6 })
+  const inView = useInView(wrap, { once: true, margin: '140px 0px' })
   const reduce = useReducedMotion()
   const [hl, setHl] = useState(false)
 
@@ -85,7 +85,7 @@ export default function StatementCursors({ text, cursors }) {
                 ref={last ? end : undefined}
                 initial={reduce ? false : { y: '110%', opacity: 0 }}
                 animate={inView ? { y: '0%', opacity: 1 } : undefined}
-                transition={{ duration: 0.9, ease: EASE, delay: i * 0.025 }}
+                transition={{ duration: 0.4, ease: EASE, delay: Math.min(i * 0.02, 0.16) }}
               >{inner}</motion.span>
             </span>{last ? '' : ' '}</Fragment>
           )

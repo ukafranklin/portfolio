@@ -51,12 +51,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .curtain__bottom { top: calc(100% - 1px); }
 
 /* --------------------------------------------------------------------------
-   Progressive blur at the bottom of the screen
-   -------------------------------------------------------------------------- */
-.edge-blur { position: fixed; left: 0; right: 0; bottom: 0; height: 96px; z-index: 30; pointer-events: none; contain: strict; transition: opacity .35s ease; }
-.edge-blur > div { position: absolute; inset: 0; }
-
-/* --------------------------------------------------------------------------
    Island
    -------------------------------------------------------------------------- */
 .isl { position: fixed; top: 0; left: 50%; z-index: 60; color: #fff; filter: drop-shadow(0 8px 20px rgba(0,0,0,.18)); }
@@ -256,7 +250,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 	.tile__meta { text-align: left; }
 	.profile-wrap { grid-column: auto; grid-row: auto; order: 2; }
 	.mp__cursor { display: none; }
-	.edge-blur { height: 80px; }
 }
 
 /* Fabric hero */

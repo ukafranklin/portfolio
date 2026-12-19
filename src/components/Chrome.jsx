@@ -83,18 +83,22 @@ export function Loader({ onReveal, onDone }) {
 /* ------------------------------------------------------------------ */
 /* Route curtain: sweeps up over the old page, then off the top        */
 /* ------------------------------------------------------------------ */
-export function Curtain({ trigger }) {
+export function Curtain({ pending, onCovered }) {
   const reduce = useReducedMotion()
   if (reduce) return null
   return (
     <AnimatePresence>
-      {trigger && (
+      {pending && (
         <motion.div
-          key={trigger}
           className="curtain"
           initial={{ y: '112%' }}
-          animate={{ y: ['112%', '0%', '0%', '-112%'] }}
-          transition={{ duration: 0.95, times: [0, 0.4, 0.5, 1], ease: [0.76, 0, 0.24, 1] }}
+          animate="covered"
+          exit="lifted"
+          variants={{
+            covered: { y: '0%', transition: { duration: 0.38, ease: LOADER_EASE } },
+            lifted: { y: '-112%', transition: { duration: 0.46, ease: LOADER_EASE } },
+          }}
+          onAnimationComplete={(state) => { if (state === 'covered') onCovered() }}
           aria-hidden="true"
         >
           <svg className="curtain__top" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 Q50 -10 100 10Z" /></svg>
@@ -150,33 +154,5 @@ export function Cursor() {
         <AnimatePresence>{mode === 'view' && <motion.b initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }}>{label}</motion.b>}</AnimatePresence>
       </motion.span>
     </motion.div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Progressive blur pinned to the bottom of the screen                  */
-/* ------------------------------------------------------------------ */
-export function EdgeBlur() {
-  // fades out at the very bottom of the page so it never covers the footer's last line
-  const [atEnd, setAtEnd] = useState(false)
-  useEffect(() => {
-    // page height is cached (ResizeObserver) so the scroll handler never reads layout
-    let height = document.documentElement.scrollHeight, raf = 0
-    const check = () => { raf = 0; setAtEnd(window.scrollY + window.innerHeight >= height - 160) }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check) }
-    const ro = new ResizeObserver(() => { height = document.documentElement.scrollHeight; onScroll() })
-    ro.observe(document.body)
-    check()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); ro.disconnect(); cancelAnimationFrame(raf) }
-  }, [])
-  return (
-    <div className="edge-blur" aria-hidden="true" style={{ opacity: atEnd ? 0 : 1 }}>
-      {[1.5, 4, 8].map((b, i) => {
-        const m = `linear-gradient(to bottom, transparent ${i * 30}%, #000 ${i * 30 + 35}%)`
-        return <div key={i} style={{ backdropFilter: `blur(${b}px)`, WebkitBackdropFilter: `blur(${b}px)`, maskImage: m, WebkitMaskImage: m }} />
-      })}
-    </div>
   )
 }

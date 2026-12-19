@@ -12,18 +12,18 @@ export const img = (f) => `${BASE}img/${f}`
 export const icon = (f) => `${BASE}icons/${f}.png`
 
 /* ------------------------------------------------------------------ */
-/* Reveal: fade + rise + blur as an element enters the viewport        */
+/* Reveal: fade + rise as an element enters the viewport        */
 /* ------------------------------------------------------------------ */
-export function Reveal({ as = 'div', delay = 0, y = 24, blur = 5, amount = 0.25, once = true, className, children, ...rest }) {
+export function Reveal({ as = 'div', delay = 0, y = 12, amount = 0.25, once = true, className, children, ...rest }) {
   const reduce = useReducedMotion()
   const M = motion[as] || motion.div
   return (
     <M
       className={className}
-      initial={reduce ? false : { opacity: 0, y, filter: `blur(${blur}px)` }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once, amount }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
+      initial={reduce ? false : { opacity: 0.68, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once, amount: Math.min(amount, 0.05), margin: '120px 0px' }}
+      transition={{ duration: 0.36, ease: EASE, delay: Math.min(delay, 0.06) }}
       {...rest}
     >
       {children}
@@ -47,10 +47,10 @@ export function Stagger({ as = 'div', stagger = 0.08, delay = 0, amount = 0.15, 
   return (
     <M
       className={className}
-      variants={staggerParent(stagger, delay)}
+      variants={staggerParent(Math.min(stagger, 0.035), Math.min(delay, 0.06))}
       initial={reduce ? false : 'hidden'}
       whileInView="show"
-      viewport={{ once: true, amount }}
+      viewport={{ once: true, amount: Math.min(amount, 0.05), margin: '120px 0px' }}
       {...rest}
     >
       {children}
@@ -64,7 +64,7 @@ export function Stagger({ as = 'div', stagger = 0.08, delay = 0, amount = 0.15, 
 export function WordReveal({ text, as = 'span', className, delay = 0, stagger = 0.035, inView = true, start = true, render }) {
   const reduce = useReducedMotion()
   const ref = useRef(null)
-  const seen = useInView(ref, { once: true, amount: 0.3 })
+  const seen = useInView(ref, { once: true, margin: '140px 0px' })
   const go = start && (inView ? seen : true)
   const M = motion[as] || motion.span
   const words = String(text).split(' ')
@@ -77,7 +77,7 @@ export function WordReveal({ text, as = 'span', className, delay = 0, stagger = 
               className="wr-word"
               initial={reduce ? false : { y: '110%', rotate: 4 }}
               animate={go ? { y: '0%', rotate: 0 } : undefined}
-              transition={{ duration: 0.9, ease: EASE, delay: delay + i * stagger }}
+              transition={{ duration: 0.4, ease: EASE, delay: Math.min(0.16, delay + i * stagger) }}
             >
               {render ? render(w, i) : w}
             </motion.span>
