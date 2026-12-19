@@ -173,14 +173,7 @@ export default function Home({ ready }) {
     <>
       <section className="hero" aria-label="Introduction">
         <ZoomStrip images={home.heroImages} start={ready} />
-        <div className="hero__copy">
-          <HeroTitle lines={home.heroTitle} start={ready} />
-          <p>{home.heroIntro}</p>
-          <div className="hero__actions">
-            <Link className="btn btn--dark" to="/work">View my work <Arrow /></Link>
-            <Link className="btn" to="/about">About me</Link>
-          </div>
-        </div>
+        <HeroTitle lines={home.heroTitle} start={ready} />
       </section>
 
       <section className="tiles" aria-label="Selected work">
