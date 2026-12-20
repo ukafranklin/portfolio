@@ -236,6 +236,11 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
+	.exp__role b, .exp__desc { font-size: 16px; line-height: 1.6; color: #505050; }
+	.exp__role span { font-size: 13px; font-weight: 400; color: #595959; }
+	.profile__text b { font-size: 16px; }
+	.profile__text small { font-size: 14px; line-height: 1.5; }
+	.note__text { font-size: 17px; line-height: 1.55; color: var(--lilac-soft); }
 	.tile__sticky { position: static; }
 }
 @media (max-width: 700px) {
@@ -288,6 +293,9 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .profile__avatar img { position: relative; width: 92%; transform-origin: 50% 90%; }
 .profile__swap { position: relative; display: block; height: 18px; overflow: hidden; }
 .profile__swap b { display: block; }
+@media (max-width: 860px) {
+  .profile__swap { height: 22px; line-height: 22px; }
+}
 
 /* Footer spacing: keep the copyright line clear of the wordmark */
 .footer { padding-bottom: 22px; }
