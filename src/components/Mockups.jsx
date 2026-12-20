@@ -475,19 +475,24 @@ function Screen({ slug, m }) {
   const C = KINDS[m.kind]
   return (
     <figure className={`mk mk--${m.kind || 'artwork'}`}>
-      <div className="mk__tools">
-        <button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>
-          {expanded ? 'Fit to width' : 'Enlarge view'}
-        </button>
-        {expanded && <span>Scroll sideways to explore</span>}
-      </div>
-      <div className="mk__viewport" tabIndex={expanded ? 0 : undefined}
-        role={expanded ? 'region' : undefined} aria-label={expanded ? m.caption || 'Product preview' : undefined}>
-        <div className="mk__stage">
-          {m.image ? <img className="mk__img" src={img(m.image)} alt={m.alt || m.caption || ''} loading="lazy" /> : C ? <C d={d} variant={m.variant} /> : null}
+      <div className="mk__frame">
+        <div className="mk__tools">
+          <button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d={expanded ? 'M2 6h4V2m4 12v-4h4' : 'M2 9v5h5m2-12h5v5M2 14 14 2'} />
+            </svg>
+            {expanded ? 'Fit to width' : 'Enlarge'}
+          </button>
+          {expanded && <span>Scroll sideways to explore</span>}
+        </div>
+        <div className="mk__viewport" tabIndex={expanded ? 0 : undefined}
+          role={expanded ? 'region' : undefined} aria-label={expanded ? m.caption || 'Product preview' : undefined}>
+          <div className="mk__stage">
+            {m.image ? <img className="mk__img" src={img(m.image)} alt={m.alt || m.caption || ''} loading="lazy" /> : C ? <C d={d} variant={m.variant} /> : null}
+          </div>
         </div>
       </div>
-      {m.caption && <figcaption>{m.caption}{!m.image && <span> · Illustrative recreation, dummy data</span>}</figcaption>}
+      {m.caption && <figcaption>{m.caption}{!m.image && <span>Illustrative recreation with dummy data</span>}</figcaption>}
     </figure>
   )
 }

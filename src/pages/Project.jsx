@@ -32,14 +32,14 @@ function Parallax({ src, className, alt = '', strength = 0.12, eager }) {
 }
 
 const SECTIONS = [
-  { id: 'problem', label: 'Business problem' },
-  { id: 'role', label: 'My role' },
-  { id: 'problems', label: 'Product & user problems' },
+  { id: 'problem', label: 'Challenge' },
+  { id: 'role', label: 'My contribution' },
+  { id: 'problems', label: 'Constraints' },
   { id: 'product', label: 'Design decisions' },
-  { id: 'outcome', label: 'Outcome' },
+  { id: 'outcome', label: 'Outcomes' },
 ]
 
-const WITH_DESIGNS = [...SECTIONS, { id: 'designs', label: 'Product preview' }]
+const WITH_DESIGNS = [...SECTIONS, { id: 'designs', label: 'Product gallery' }]
 
 // One numbered chapter. Registers with the nav island so it shows "Project · Chapter".
 function Chapter({ id, n, title, kicker, project, children }) {
@@ -133,7 +133,7 @@ export default function Project() {
 
       {c && (
         <div className="cs-main">
-          <Chapter id="problem" n={num('problem')} kicker="Why this mattered" title={c.business.title || 'The business problem'} project={p.title}>
+          <Chapter id="problem" n={num('problem')} kicker="Project context" title={c.business.title || 'The challenge'} project={p.title}>
             <div className="cs-problem">
               <Reveal as="p" className="cs-lead">{c.business.problem}</Reveal>
               <motion.aside className="cs-opp" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: EASE }}>
@@ -154,7 +154,7 @@ export default function Project() {
             </div>}
           </Chapter>
 
-          <Chapter id="role" n={num('role')} kicker="What I owned" title="My role" project={p.title}>
+          <Chapter id="role" n={num('role')} kicker="Responsibilities" title="My contribution" project={p.title}>
             <div className="cs-role">
               <div className="cs-role__card">
                 <span className="cs-tag">{c.role.title}</span>
@@ -171,7 +171,7 @@ export default function Project() {
             </div>
           </Chapter>
 
-          <Chapter id="problems" n={num('problems')} kicker="Workflow constraints" title="Product & user problems" project={p.title}>
+          <Chapter id="problems" n={num('problems')} kicker="Constraints" title="Understanding the problem" project={p.title}>
             <div className="cs-pu">
               <div className="cs-pu__col">
                 <p className="cs-pu__label"><Icon name="box" size={18} />Product problems</p>
@@ -188,12 +188,12 @@ export default function Project() {
             </div>
             <div className="cs-funnel" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><motion.path d="M25 0 C 25 22, 50 18, 50 40 M75 0 C 75 22, 50 18, 50 40" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE }} /></svg></div>
             <motion.div className="cs-leads" initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.3, ease: EASE }}>
-              <span className="cs-tag">What this meant for teams</span>
+              <span className="cs-tag">Design implications</span>
               <p>{c.problems.leadsTo}</p>
             </motion.div>
           </Chapter>
 
-          <Chapter id="product" n={num('product')} kicker="Product experience" title="Design decisions" project={p.title}>
+          <Chapter id="product" n={num('product')} kicker="Design decisions" title="Designing the experience" project={p.title}>
             <div className="cs-mockups">
               {c.mockups.map((m, i) => (
                 <div className="cs-example" key={i}>
@@ -217,7 +217,7 @@ export default function Project() {
             )}
           </Chapter>
 
-          <Chapter id="outcome" n={num('outcome')} kicker="What changed" title="Outcome" project={p.title}>
+          <Chapter id="outcome" n={num('outcome')} kicker="Results and feedback" title="Outcomes & lessons" project={p.title}>
             <Reveal as="p" className="cs-lead cs-lead--out">{c.outcome.summary}</Reveal>
             {c.outcome.results && <Stagger className="cs-results" stagger={0.1}>
               {c.outcome.results.map((r) => (
@@ -229,7 +229,7 @@ export default function Project() {
             </Stagger>}
           </Chapter>
           {hasGallery && (
-            <Chapter id="designs" n={num('designs')} kicker="Design gallery" title="Product preview" project={p.title}>
+            <Chapter id="designs" n={num('designs')} kicker="Selected screens" title="Product gallery" project={p.title}>
               {images.length > 0 && <DesignGallery images={images} />}
               {c.gallery?.map((m, i) => <Mockup key={i} slug={slug} m={m} />)}
             </Chapter>
@@ -249,9 +249,9 @@ export default function Project() {
             <motion.span className="next__text" initial="rest" whileHover="hover" animate="rest">
               <span className="next__top"><span>Next project</span><span className="pill pill--white">{pad2(((pos + 1) % projects.length) + 1)}<i>/{pad2(projects.length)}</i></span></span>
               {next.badge && <span className="pill pill--white next__badge"><Icon name={next.badgeIcon} size={16} />{next.badge}</span>}
-              <span className="next__statement">{next.statement}</span>
               <motion.span className="next__title" variants={{ rest: { x: 0 }, hover: { x: 10 } }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>{next.title}</motion.span>
-              <span className="next__meta"><b>{next.client}</b> {next.kind}, {next.year}<motion.span className="round round--white" variants={{ rest: { rotate: 0 }, hover: { rotate: 45 } }}><Arrow /></motion.span></span>
+              <span className="next__statement">{next.statement}</span>
+              <span className="next__meta">{next.client !== next.title && <b>{next.client}</b>} {next.kind}, {next.year}<motion.span className="round round--white" variants={{ rest: { rotate: 0 }, hover: { rotate: 45 } }}><Arrow /></motion.span></span>
             </motion.span>
             <span className="next__media"><img src={img(next.image)} alt="" loading="lazy" /></span>
           </Link>
