@@ -41,11 +41,9 @@ function Card({ p }) {
       <span className="card__media"><img src={img(p.image)} alt="" loading="lazy" decoding="async" /></span>
       <div className="card__details">
         <div>
-          <p className="card__kind">{p.kind} · {p.year}</p>
+          <p className="card__kind">{p.kind}</p>
           <h2>{p.title}</h2>
-          <p className="card__role">{p.role} · {p.client}</p>
         </div>
-        <p className="card__scope">{p.scope}</p>
         <span className="case-link">View case study <Arrow size={18} /></span>
       </div>
     </Link>
