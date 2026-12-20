@@ -12,12 +12,15 @@ function Tile({ p, wide }) {
   return (
     <Link ref={ref} to={`/work/${p.slug}`} className={`tile${wide ? ' tile--wide' : ''}`} data-cursor="view" data-cursor-label="View case">
       <img src={img(p.image)} alt="" loading="lazy" decoding="async" />
-      <span className="tile__cap">
-        <span className="tile__sticky">
-          <span className="tile__title">{p.title}</span>
-          <span className="tile__meta">{p.year} <i>▪</i> {p.kind}</span>
-        </span>
-      </span>
+      <div className="tile__cap">
+        <div className="tile__sticky">
+          <span className="tile__meta">{p.kind} <i>▪</i> {p.year}</span>
+          <h2 className="tile__title">{p.title}</h2>
+          <span className="tile__scope">{p.scope}</span>
+          <span className="tile__role">{p.role} · {p.client}</span>
+          <span className="case-link">View case study <Arrow size={18} /></span>
+        </div>
+      </div>
     </Link>
   )
 }
