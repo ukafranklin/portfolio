@@ -25,7 +25,7 @@ export const cases = {
     duration: 'Feb 2025 – now',
     business: {
       problem:
-        'Before a clinical trial can start, a study team has to find participants, choose sites, plan the budget and prepare documents. At most sponsors that work is spread across spreadsheets, email and separate tools. Inclusive exists to bring it into one product, but each of its modules had grown its own way of working, which made it slow to sell, slow to learn and slow to extend.',
+        'Before a trial starts, teams need to find participants, select sites, plan budgets and prepare documents. Inclusive brought that work together, but each module worked differently.',
       opportunity: 'Make Inclusive feel like one product, so study teams adopt more of it and R.grid can ship new modules faster.',
       metrics: [
         { label: 'Shorten the time to shortlist sites', dir: 'down' },
@@ -55,7 +55,7 @@ export const cases = {
         'Feasibility leads jumped between map and table to judge a single site.',
         'At low zoom, map pins overlapped and became unreadable.',
       ],
-      leadsTo: 'Slower site decisions and a product that felt like several tools, which held back adoption and made every new module expensive to build.',
+      leadsTo: 'Shared patterns needed to make each new module feel familiar and easier to extend.',
     },
     outcome: {
       summary: 'Inclusive now works as one product. Site feasibility lets a team judge a site without leaving the map, and new modules start from patterns users already know.',
@@ -88,7 +88,7 @@ export const cases = {
     duration: 'Feb 2025 – now',
     business: {
       problem:
-        'TrialEngine runs live clinical trials across seven regulated modules. Sponsors buy it on the promise of being inspection-ready, but quality teams struggled to answer audit questions quickly, and site staff faced a different layout in every module.',
+        'TrialEngine supports seven regulated modules. Quality teams needed to answer audit questions quickly, even when a trial spanned multiple workflows.',
       opportunity: 'Give reviewers a direct path from a quality indicator to the underlying activity record.',
       metrics: [
         { label: 'Answer audit questions faster', dir: 'down' },
@@ -118,7 +118,7 @@ export const cases = {
         'Site coordinators, working between patients, met unfamiliar screens in each module.',
         'Monitors could not see at a glance what needed action.',
       ],
-      leadsTo: 'Quality teams had to reconstruct events from logs while site staff navigated inconsistent workflows.',
+      leadsTo: 'The interface needed to connect actions to an audit trail without interrupting daily work.',
     },
     outcome: {
       summary: 'Quality teams can now start an investigation from headline KPIs and filter straight to the activity that matters, and every module shares the same screens and components.',
@@ -151,7 +151,7 @@ export const cases = {
     duration: '2024',
     business: {
       problem:
-        'The Nigerian Navy trains personnel across many courses, but plans, attendance and results were kept in separate records. Leadership had no reliable, current view of who was trained, who was on track and who needed attention.',
+        'The Nigerian Navy kept course plans, attendance and results in separate records. Leaders needed a current view of training readiness.',
       opportunity: 'Give the Navy one training system, so readiness can be reported with confidence and instructors spend less time on paperwork.',
       metrics: [
         { label: 'Reduce training administration', dir: 'down' },
@@ -181,7 +181,7 @@ export const cases = {
         'Training officers could not see progress across courses.',
         'Results were easy to mis-enter and hard to check.',
       ],
-      leadsTo: 'An unreliable picture of training readiness, and hours of admin that took instructors away from teaching.',
+      leadsTo: 'Instructors needed to update a trainee’s record as part of teaching a course.',
     },
     outcome: {
       summary: 'Courses, trainees and assessments now live in one system, designed around the instructor’s day, with role-based views for officers who need the overview.',
@@ -214,7 +214,7 @@ export const cases = {
     duration: '2024',
     business: {
       problem:
-        'Government analysts track food security indicators across regions, but the data lived in spreadsheets and static reports. Decision makers got answers late, and reports were out of date soon after they were shared.',
+        'Government analysts relied on spreadsheets and static reports to track food security. By the time a report reached decision makers, conditions could have changed.',
       opportunity: 'A live index that shows what changed and where, so resources reach the right regions sooner.',
       metrics: [
         { label: 'Answer regional questions faster', dir: 'down' },
@@ -243,7 +243,7 @@ export const cases = {
         'Decision makers waded through detail to find what mattered.',
         'Nobody could tell quickly whether a change was real.',
       ],
-      leadsTo: 'By the time a report reached decision makers, it could be too old to guide regional priorities.',
+      leadsTo: 'Analysts needed to compare the same indicator across states and time periods.',
     },
     outcome: {
       summary: 'The design gives analysts a national overview, a state tracker and a dedicated comparison tool.',
@@ -306,7 +306,7 @@ export const cases = {
         'Operations staff watch many journeys at once.',
         'In an emergency, people need help in one tap.',
       ],
-      leadsTo: 'An alert could be missed if drivers had to search for help or operators could not identify the journey.',
+      leadsTo: 'A driver needed a direct route to help, and operators needed to identify the journey behind the alert.',
     },
     outcome: {
       summary: 'RouteWatche launched on iOS and Android with a web dashboard, built on one shared set of components.',
@@ -383,7 +383,7 @@ export const cases = {
     duration: '2024',
     business: {
       problem:
-        'Slingshot needed to raise funds through a token sale. Buyers commit real money, so any doubt about the product, the numbers or the steps costs the sale directly.',
+        'Slingshot needed to explain the terms of a token sale clearly enough for buyers to decide whether to participate.',
       opportunity: 'A sale page that earns trust quickly and makes buying simple on launch day.',
       metrics: [
         { label: 'Support the fundraising goal', dir: 'up' },
@@ -413,7 +413,7 @@ export const cases = {
         'Early supporters wanted to buy the moment the sale opened.',
         'Buyers worried whether their purchase went through.',
       ],
-      leadsTo: 'Inconsistent information could leave buyers unsure about the terms or whether their purchase succeeded.',
+      leadsTo: 'The terms shown before a purchase needed to match the details on the confirmation screen.',
     },
     outcome: {
       summary: 'Slingshot’s token sale raised a reported $16M. The website supported the sale by carrying the same terms from the overview through to purchase.',

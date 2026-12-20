@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { pad2 } from '../lib/motion.jsx'
 
 /* ------------------------------------------------------------------ */
@@ -18,6 +18,8 @@ export function goToChapter(e, id) {
 }
 
 export function ChapterBar({ items }) {
+  const sheet = useRef(null)
+  const reduce = useReducedMotion()
   const [active, setActive] = useState(items[0]?.id)
   const [progress, setProgress] = useState(0)
   const [show, setShow] = useState(false)
@@ -42,38 +44,56 @@ export function ChapterBar({ items }) {
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick) }
     const ro = new ResizeObserver(() => { measure(); onScroll() })
     ro.observe(document.body)
+    document.querySelectorAll('.cs-ch').forEach(el => ro.observe(el))
     measure(); tick()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => { window.removeEventListener('scroll', onScroll); ro.disconnect(); cancelAnimationFrame(raf) }
   }, [items])
 
-  // keep the active chip in view on small screens
-  useEffect(() => {
-    const el = document.querySelector(`.cbar a[data-id="${active}"]`)
-    const box = el?.parentElement?.parentElement
-    if (el && box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' })
-  }, [active])
-
+  const index = Math.max(0, items.findIndex(it => it.id === active))
   return (
-    <motion.nav
-      className="cbar"
-      aria-label="Case study chapters"
-      initial={false}
-      animate={{ y: show ? 0 : 90, opacity: show ? 1 : 0 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-      style={{ x: '-50%', pointerEvents: show ? 'auto' : 'none' }}
-    >
-      <ol>
-        {items.map((it, i) => (
-          <li key={it.id}>
-            <a href={`#${it.id}`} data-id={it.id} onClick={(e) => goToChapter(e, it.id)} className={active === it.id ? 'is-active' : ''}>
-              {active === it.id && <motion.i layoutId="cbar-pill" className="cbar__pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-              <span className="cbar__n">{pad2(i + 1)}</span><span className="cbar__t">{it.label}</span>
+    <>
+      <dialog className="chapter-sheet" ref={sheet} data-lenis-prevent="" aria-label="Case study chapters"
+        onClick={e => { if (e.target === sheet.current) sheet.current.close() }}>
+        <div>
+          <header>Case study chapters<button aria-label="Close chapters" onClick={() => sheet.current.close()}>×</button></header>
+          {items.map(({ id, label }, i) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
+              onClick={e => {
+                sheet.current.close()
+                goToChapter(e, id)
+              }}>
+              <span>{pad2(i + 1)}</span>{label}{active === id && <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m3 9 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" /></svg>}
             </a>
-          </li>
-        ))}
-      </ol>
-      <span className="cbar__prog"><motion.i style={{ scaleX: progress }} /></span>
-    </motion.nav>
+          ))}
+        </div>
+      </dialog>
+      <motion.nav
+        className="cbar"
+        aria-label="Case study chapters"
+        inert={!show}
+        initial={false}
+        animate={{ y: show ? 0 : 90, opacity: show ? 1 : 0 }}
+        transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 30 }}
+        style={{ x: '-50%', pointerEvents: show ? 'auto' : 'none' }}
+      >
+        <button className="chapter-trigger" aria-haspopup="dialog" aria-label={`Choose chapter, ${index + 1} of ${items.length}, ${items[index].label}`}
+          onClick={() => sheet.current.showModal()}>
+          <span>{pad2(index + 1)} / {pad2(items.length)}</span>{items[index].label}
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 11 5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>
+        </button>
+        <ol>
+          {items.map((it, i) => (
+            <li key={it.id}>
+              <a href={`#${it.id}`} aria-current={active === it.id ? 'location' : undefined} data-id={it.id} onClick={(e) => goToChapter(e, it.id)} className={active === it.id ? 'is-active' : ''}>
+                {active === it.id && <motion.i layoutId="cbar-pill" className="cbar__pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                <span className="cbar__n">{pad2(i + 1)}</span><span className="cbar__t">{it.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <span className="cbar__prog"><motion.i style={{ scaleX: progress }} /></span>
+      </motion.nav>
+    </>
   )
 }
