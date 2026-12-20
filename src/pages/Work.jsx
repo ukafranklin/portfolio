@@ -1,8 +1,8 @@
-import { useMemo, useState, useRef } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from 'motion/react'
+import { motion, LayoutGroup, useReducedMotion } from 'motion/react'
 import { projects, work } from '../content.js'
-import { Reveal, Icon, Arrow, img, pad2, EASE, useIslandHover, accentVars, SPRING_SOFT } from '../lib/motion.jsx'
+import { Reveal, Arrow, img, pad2, EASE, useIslandHover, SPRING_SOFT } from '../lib/motion.jsx'
 
 export function GiantTitle({ text, sup, className = 'giant' }) {
   const reduce = useReducedMotion()
@@ -28,46 +28,39 @@ export function GiantTitle({ text, sup, className = 'giant' }) {
   )
 }
 
-function Card({ p, list }) {
+const categories = [...new Set(projects.map(p => p.category))]
+const filters = ['All work', ...categories].map(label => ({
+  label,
+  items: label === 'All work' ? projects : projects.filter(p => p.category === label),
+}))
+
+function Card({ p }) {
   const hover = useIslandHover({ title: p.title, sub: `${p.client} · ${p.kind}` })
   return (
-    <motion.div
-      layout
-      className="card-wrap"
-      initial={{ opacity: 0, y: 30, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.94, filter: 'blur(6px)' }}
-      transition={{ layout: SPRING_SOFT, duration: 0.5, ease: EASE }}
-    >
-      <Link to={`/work/${p.slug}`} className="card" data-cursor="view" data-cursor-label="View case" {...hover}>
-        <motion.span layout className="card__media"><img src={img(p.image)} alt="" loading="lazy" decoding="async" /></motion.span>
-        <motion.span layout="position" className="card__tags">
-          <span className="pill pill--white card__name"><b>{p.title}</b> <span>{p.client}</span></span>
-          <span className="card__right">
-            {p.badge && <span className="pill pill--badge" style={accentVars(p.accent)}><Icon name={p.badgeIcon} size={16} />{p.badge}</span>}
-            <span className="pill pill--white card__kind">{p.kind}, {p.year}</span>
-            {list && <span className="round card__go"><Arrow /></span>}
-          </span>
-        </motion.span>
-      </Link>
-    </motion.div>
+    <Link to={`/work/${p.slug}`} className="card" data-cursor="view" data-cursor-label="View case" {...hover}>
+      <span className="card__media"><img src={img(p.image)} alt="" loading="lazy" decoding="async" /></span>
+      <div className="card__details">
+        <div>
+          <p className="card__kind">{p.kind} · {p.year}</p>
+          <h2>{p.title}</h2>
+          <p className="card__role">{p.role} · {p.client}</p>
+        </div>
+        <p className="card__scope">{p.scope}</p>
+        <span className="case-link">View case study <Arrow size={18} /></span>
+      </div>
+    </Link>
   )
 }
 
 export default function Work() {
-  const types = useMemo(() => {
-    const m = new Map()
-    projects.forEach((p) => m.set(p.kind, (m.get(p.kind) || 0) + 1))
-    return [...m.entries()]
-  }, [])
-  const [filter, setFilter] = useState('*')
+  const reduce = useReducedMotion()
+  const [filter, setFilter] = useState(filters[0])
   const [view, setView] = useState(() => { try { return localStorage.getItem('fr-view') || 'grid' } catch { return 'grid' } })
-  const shown = projects.filter((p) => filter === '*' || p.kind === filter)
   const setV = (v) => { setView(v); try { localStorage.setItem('fr-view', v) } catch { /* ignore */ } }
 
   return (
     <>
-      <section className="pagehead">
+      <section className="pagehead work-head">
         <GiantTitle text={work.title} sup={pad2(projects.length)} />
         <Reveal as="p" className="pagehead__intro" delay={0.4}>{work.intro}</Reveal>
       </section>
@@ -76,10 +69,10 @@ export default function Work() {
         <Reveal className="work__bar" delay={0.5} y={12}>
           <LayoutGroup id="filters">
             <div className="filters" role="group" aria-label="Filter projects">
-              {[['*', 'All', projects.length], ...types.map(([k, n]) => [k, k, n])].map(([k, label, n]) => (
-                <button key={k} className={`filter${filter === k ? ' is-active' : ''}`} onClick={() => setFilter(k)} aria-pressed={filter === k}>
-                  {filter === k && <motion.span layoutId="filter-bg" className="filter__bg" transition={SPRING_SOFT} />}
-                  <span className="filter__label">{label}</span> <i>{pad2(n)}</i>
+              {filters.map(option => (
+                <button key={option.label} className={`filter${filter === option ? ' is-active' : ''}`} onClick={() => setFilter(option)} aria-pressed={filter === option}>
+                  {filter === option && <motion.span layoutId="filter-bg" className="filter__bg" transition={SPRING_SOFT} />}
+                  <span className="filter__label">{option.label}</span> <i>{pad2(option.items.length)}</i>
                 </button>
               ))}
             </div>
@@ -94,13 +87,15 @@ export default function Work() {
           </div>
         </Reveal>
 
-        <LayoutGroup id="cards">
-          <motion.div layout className={`cards${view === 'list' ? ' is-list' : ''}`}>
-            <AnimatePresence mode="popLayout">
-              {shown.map((p) => <Card key={p.slug} p={p} list={view === 'list'} />)}
-            </AnimatePresence>
-          </motion.div>
-        </LayoutGroup>
+        <motion.div
+          key={view + filter.label}
+          className={`cards${view === 'list' ? ' is-list' : ''}`}
+          initial={reduce ? false : { opacity: 0.78, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, ease: EASE }}
+        >
+          {filter.items.map(p => <Card key={p.slug} p={p} />)}
+        </motion.div>
       </section>
     </>
   )

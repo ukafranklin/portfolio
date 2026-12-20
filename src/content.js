@@ -53,6 +53,7 @@ export const home = {
 export const projects = [
   {
     slug: 'inclusive', title: 'Inclusive', client: 'R.grid', kind: 'Clinical trial platform', year: '2025',
+    category: 'Healthcare', scope: 'Participant sourcing, site feasibility and study budgets.',
     role: 'Design team lead', platform: 'Web app, internal admin panel',
     badge: 'Pre-trial', badgeIcon: 'calendar', icon: 'megaphone', accent: 'lilac', titleColor: '#8fd0d2',
     image: 'inclusive.jpg', hero: 'inclusive-hero.jpg', card: 'inclusive-card.jpg',
@@ -70,6 +71,7 @@ export const projects = [
   },
   {
     slug: 'trialengine', title: 'TrialEngine', client: 'R.grid', kind: 'Clinical trial platform', year: '2025',
+    category: 'Healthcare', scope: 'Clinical operations, consent and quality management.',
     role: 'Design team lead', platform: 'Web app',
     badge: 'In-trial', badgeIcon: 'ribbon', icon: 'document', accent: 'yellow', titleColor: '#2f56d6',
     image: 'trialengine.jpg', hero: 'trialengine-g1.jpg', card: 'trialengine-g1.jpg',
@@ -84,6 +86,7 @@ export const projects = [
   },
   {
     slug: 'nigerian-navy-tms', title: 'Nigerian Navy TMS', client: 'SeeNergy Digital', kind: 'Defence training system', year: '2024',
+    category: 'Enterprise and public sector', scope: 'Courses, schedules and assessments for naval instructors.',
     role: 'Lead product designer', platform: 'Web app',
     badge: 'Defence', badgeIcon: 'medal', icon: 'book', accent: 'blue', titleColor: '#b5542b',
     image: 'navy.jpg', hero: 'navy-g1.jpg', card: 'navy-g1.jpg', gallery: ['navy-g2.jpg', 'navy.jpg'],
@@ -97,6 +100,7 @@ export const projects = [
   },
   {
     slug: 'food-security-index', title: 'Food Security Index', client: 'SeeNergy Digital', kind: 'Public-sector dashboard', year: '2024',
+    category: 'Enterprise and public sector', scope: 'Comparing food security indicators across regions.',
     role: 'Lead product designer', platform: 'Web dashboard',
     badge: 'Public sector', badgeIcon: 'map', icon: 'picture', accent: 'pink', titleColor: '#bdf0da',
     image: 'fsi.jpg', hero: 'fsi-g1.jpg', card: 'fsi-g1.jpg', gallery: ['fsi-g2.jpg', 'fsi.jpg'],
@@ -110,6 +114,7 @@ export const projects = [
   },
   {
     slug: 'routewatche', title: 'RouteWatche', client: 'RouteWatche', kind: 'Logistics app', year: '2023',
+    category: 'Enterprise and public sector', scope: 'Live tracking for a mobile logistics app.',
     role: 'Senior product designer', platform: 'iOS, Android, web dashboard',
     badge: 'Launched', badgeIcon: 'sparkles', icon: 'pin', accent: 'pink', titleColor: '#ffd5e6',
     image: 'routewatche.jpg', hero: 'routewatche-g1.jpg', card: 'routewatche-g1.jpg', gallery: ['routewatche-g2.jpg', 'routewatche.jpg'],
@@ -123,6 +128,7 @@ export const projects = [
   },
   {
     slug: 'polkadot', title: 'Polkadot', client: 'Omni Agency', kind: 'Web3 campaign site', year: '2024',
+    category: 'Web3', scope: 'A campaign site for a Polkadot launch.',
     role: 'UX designer (contract)', platform: 'Campaign website',
     badge: '620K users', badgeIcon: 'people', icon: 'megaphone', accent: 'lilac', titleColor: '#e4daff',
     image: 'polkadot.jpg', hero: 'polkadot-g1.jpg', card: 'polkadot-g1.jpg', gallery: ['polkadot-g2.jpg', 'polkadot.jpg'],
@@ -136,6 +142,7 @@ export const projects = [
   },
   {
     slug: 'slingshot', title: 'Slingshot', client: 'Omni Agency', kind: 'Token sale site', year: '2024',
+    category: 'Web3', scope: 'A website for the Slingshot token sale.',
     role: 'UX designer (contract)', platform: 'Website',
     badge: '$16M token sale', badgeIcon: 'trophy', icon: 'tag', accent: 'yellow', titleColor: '#fff0af',
     image: 'slingshot.jpg', hero: 'slingshot-g1.jpg', card: 'slingshot-g1.jpg', gallery: ['slingshot-g2.jpg', 'slingshot.jpg'],
@@ -230,7 +237,7 @@ export const about = {
 
 export const work = {
   title: 'Work',
-  intro: 'Clinical trials, defence, public sector and Web3.',
+  intro: 'At Research Grid, I lead design across Inclusive and TrialEngine, spanning 24+ regulated modules.',
 }
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug)
