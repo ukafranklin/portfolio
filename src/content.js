@@ -30,8 +30,7 @@ export const site = {
 
 export const home = {
   // [[double brackets]] = yellow highlight chip
-  heroTitle: ['I design [[clarity]] into', 'complex systems.'],
-  heroIntro: 'I’m Franklin Uka, a lead product designer working across clinical trials, defence and other regulated industries.',
+  heroTitle: ['Lead product designer', 'for [[clinical trials]], [[defence]]', '& other regulated industries.'],
   heroImages: ['hero-1.jpg', 'hero-2.jpg', 'hero-3.jpg', 'hero-4.jpg', 'hero-5.jpg', 'hero-6.jpg', 'hero-7.jpg', 'hero-8.jpg'],
   featured: ['inclusive', 'trialengine', 'nigerian-navy-tms', 'food-security-index'],
   projectsCta: 'View all projects',

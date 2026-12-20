@@ -39,7 +39,6 @@ export function ZoomStrip({ images, start }) {
     const ro = new ResizeObserver(([e]) => {
       size.current = { w: e.contentRect.width, h: e.contentRect.height }
       fabric.current?.resize(e.contentRect.width, e.contentRect.height)
-      if (reduce) render()
     })
     if (wrap.current) ro.observe(wrap.current)
     lastY.current = window.scrollY
@@ -170,7 +169,7 @@ export function ZoomStrip({ images, start }) {
       />
       {!gl && images.map((f, i) => (
         <div key={f + i} className="zoom__item" ref={(el) => (items.current[i] = el)}>
-          <img src={img(f)} alt="" decoding="async" loading={reduce || i < 6 ? 'eager' : 'lazy'} draggable="false" />
+          <img src={img(f)} alt="" decoding="async" loading={i < 6 ? 'eager' : 'lazy'} draggable="false" />
         </div>
       ))}
     </div>
@@ -189,19 +188,19 @@ export function HeroTitle({ lines, start }) {
             className="hero__line-in"
             initial={reduce ? false : { y: '105%' }}
             animate={start ? { y: '0%' } : undefined}
-            transition={{ duration: 0.5, ease: EASE, delay: li * 0.06 }}
+            transition={{ duration: 1, ease: EASE, delay: 0.15 + li * 0.09 }}
           >
             {line.split(/(\[\[.+?\]\])/).map((part, pi) => {
               const m = part.match(/^\[\[(.+)\]\]$/)
               if (!m) return <Fragment key={pi}>{part}</Fragment>
-              const d = 0.32 + chip++ * 0.12
+              const d = 0.75 + chip++ * 0.12
               return (
                 <motion.mark
                   key={pi}
                   className="hl"
                   initial={reduce ? false : { backgroundSize: '0% 100%', scale: 0.85 }}
                   animate={start ? { backgroundSize: '100% 100%', scale: 1 } : undefined}
-                  transition={reduce ? { duration: 0 } : { backgroundSize: { duration: 0.7, ease: EASE, delay: d }, scale: { type: 'spring', bounce: 0.5, duration: 0.6, delay: d } }}
+                  transition={{ backgroundSize: { duration: 0.7, ease: EASE, delay: d }, scale: { type: 'spring', bounce: 0.5, duration: 0.6, delay: d } }}
                   whileHover={{ scale: 1.04, rotate: -1.5 }}
                 >
                   {m[1]}
