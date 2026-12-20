@@ -1,3 +1,5 @@
+import { archive } from './archive.js'
+
 // Case studies. Every page follows the same four priorities:
 //   1. business   the business problem or opportunity, and the metrics the work set out to move
 //   2. role       what I did, in first person
@@ -16,6 +18,7 @@
 //          { image: 'screens/your-file.jpg', caption: '…' } and put the file in public/img/screens/.
 
 export const cases = {
+  ...Object.fromEntries(archive.map(p => [p.slug, p.detail])),
   inclusive: {
     variant: 'split',
     brand: '#B4526A',

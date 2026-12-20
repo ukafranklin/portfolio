@@ -474,7 +474,7 @@ function Screen({ slug, m }) {
   const d = pick(slug)
   const C = KINDS[m.kind]
   return (
-    <figure className={`mk mk--${m.kind}`}>
+    <figure className={`mk mk--${m.kind || 'artwork'}`}>
       <div className="mk__tools">
         <button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>
           {expanded ? 'Fit to width' : 'Enlarge view'}
@@ -484,7 +484,7 @@ function Screen({ slug, m }) {
       <div className="mk__viewport" tabIndex={expanded ? 0 : undefined}
         role={expanded ? 'region' : undefined} aria-label={expanded ? m.caption || 'Product preview' : undefined}>
         <div className="mk__stage">
-          {m.image ? <img className="mk__img" src={img(m.image)} alt={m.caption || ''} loading="lazy" /> : C ? <C d={d} variant={m.variant} /> : null}
+          {m.image ? <img className="mk__img" src={img(m.image)} alt={m.alt || m.caption || ''} loading="lazy" /> : C ? <C d={d} variant={m.variant} /> : null}
         </div>
       </div>
       {m.caption && <figcaption>{m.caption}{!m.image && <span> · Illustrative recreation, dummy data</span>}</figcaption>}

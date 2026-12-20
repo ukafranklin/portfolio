@@ -111,10 +111,10 @@ export default function Project() {
       {c?.mockups?.[0] ? (
         <figure className="cs-visual">
           <div className="cs-cover">
-            <Mockup slug={p.slug} m={{ ...c.mockups[0], caption: null }} />
+            <Mockup slug={p.slug} m={c.mockups[0].image ? { image: p.image, kind: 'artwork', alt: p.title + ' project artwork' } : { ...c.mockups[0], caption: null }} />
           </div>
           <figcaption>
-            {c.mockups[0].image ? 'Product screenshot' : 'Illustrative interface recreation with dummy data.'}
+            {c.mockups[0].image ? 'Original project artwork and design mockups.' : 'Illustrative interface recreation with dummy data.'}
           </figcaption>
         </figure>
       ) : (
@@ -133,7 +133,7 @@ export default function Project() {
                 <p>{c.business.opportunity}</p>
               </motion.aside>
             </div>
-            <div className="cs-metrics">
+            {c.business.metrics && <div className="cs-metrics">
               <p className="cs-sub">Design goals</p>
               <Stagger className="cs-metrics__grid" stagger={0.08}>
                 {c.business.metrics.map((m) => (
@@ -143,7 +143,7 @@ export default function Project() {
                   </motion.div>
                 ))}
               </Stagger>
-            </div>
+            </div>}
           </Chapter>
 
           <Chapter id="role" n={num('role')} kicker="What I owned" title="My role" project={p.title}>
@@ -195,7 +195,7 @@ export default function Project() {
                       <p>{m.rationale}</p>
                     </div>
                   )}
-                  <Mockup slug={p.slug} m={m} />
+                  {(!m.image || m.image !== p.image) && <Mockup slug={p.slug} m={m} />}
                 </div>
               ))}
             </div>
@@ -211,14 +211,14 @@ export default function Project() {
 
           <Chapter id="outcome" n={num('outcome')} kicker="What changed" title="Outcome" project={p.title}>
             <Reveal as="p" className="cs-lead cs-lead--out">{c.outcome.summary}</Reveal>
-            <Stagger className="cs-results" stagger={0.1}>
+            {c.outcome.results && <Stagger className="cs-results" stagger={0.1}>
               {c.outcome.results.map((r) => (
                 <motion.div key={r.label} className={`cs-result${r.value ? ' has-value' : ''}`} variants={riseChild()}>
                   {r.value ? <b className="cs-result__v">{r.value}</b> : <span className="cs-check" aria-hidden="true">✓</span>}
                   <span>{r.label}</span>
                 </motion.div>
               ))}
-            </Stagger>
+            </Stagger>}
           </Chapter>
         </div>
       )}

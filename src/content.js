@@ -1,3 +1,5 @@
+import { archive } from './archive.js'
+
 // All site copy and data lives here. Edit this file to change the site.
 // Images live in /public/img, icons in /public/icons.
 
@@ -154,6 +156,9 @@ const studies = [
     outcome: 'Supported a $16M token sale.',
     stats: [{ value: '$16M', label: 'Token sale', note: 'raised', bar: 100 }],
   },
+  ...archive.map(({ detail, ...project }) => ({
+    ...project, client: project.title, role: detail.role.title,
+  })),
 ]
 
 // image: photo shown behind the row on hover
