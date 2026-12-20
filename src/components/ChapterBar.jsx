@@ -6,6 +6,17 @@ import { pad2 } from '../lib/motion.jsx'
 /* Chapter bar: floating at the bottom, shows the current chapter.       */
 /* Offsets are cached; scroll never forces a layout read.                */
 /* ------------------------------------------------------------------ */
+export function goToChapter(e, id) {
+  e.preventDefault()
+  const el = document.getElementById(id)
+  if (!el) return
+  el.focus({ preventScroll: true })
+  const top = el.getBoundingClientRect().top + window.scrollY - 90
+  const immediate = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (window.__lenis) window.__lenis.scrollTo(top, { immediate })
+  else window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' })
+}
+
 export function ChapterBar({ items }) {
   const [active, setActive] = useState(items[0]?.id)
   const [progress, setProgress] = useState(0)
@@ -43,14 +54,6 @@ export function ChapterBar({ items }) {
     if (el && box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' })
   }, [active])
 
-  const go = (e, id) => {
-    e.preventDefault()
-    const el = document.getElementById(id)
-    if (!el) return
-    const top = el.getBoundingClientRect().top + window.scrollY - 90
-    if (window.__lenis) window.__lenis.scrollTo(top)
-    else window.scrollTo({ top, behavior: 'smooth' })
-  }
   return (
     <motion.nav
       className="cbar"
@@ -63,7 +66,7 @@ export function ChapterBar({ items }) {
       <ol>
         {items.map((it, i) => (
           <li key={it.id}>
-            <a href={`#${it.id}`} data-id={it.id} onClick={(e) => go(e, it.id)} className={active === it.id ? 'is-active' : ''}>
+            <a href={`#${it.id}`} data-id={it.id} onClick={(e) => goToChapter(e, it.id)} className={active === it.id ? 'is-active' : ''}>
               {active === it.id && <motion.i layoutId="cbar-pill" className="cbar__pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
               <span className="cbar__n">{pad2(i + 1)}</span><span className="cbar__t">{it.label}</span>
             </a>

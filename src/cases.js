@@ -14,7 +14,7 @@ import { archive } from './archive.js'
 // metrics  dir: 'up' | 'down'. These are goals. Report numbers in outcome.results only.
 // mockups  coded, illustrative recreations with dummy data (kind: map | dashboard | table | phone |
 //          landing | sale | records | regions | form | profile | system). Wrap two in
-//          { pair: [a, b] } to show them side by side. To use a real screenshot instead, add
+//          { pair: [a, b] } to show them side by side. For a screenshot, add
 //          { image: 'screens/your-file.jpg', caption: '…' } and put the file in public/img/screens/.
 
 export const cases = {
@@ -75,6 +75,8 @@ export const cases = {
         decision: 'Carry one pattern across pre-trial tasks',
         rationale: 'I mapped the workflows with input from product and clinical reviews. A study manager who learns to filter a table and open a detail drawer can use the same steps in the next module.',
       },
+    ],
+    gallery: [
       { pair: [{ kind: 'form', caption: 'Organisation sign-up flow' }, { kind: 'profile', caption: 'Organisation record in the admin panel' }] },
       { kind: 'system', caption: 'Shared components behind every module' },
     ],
@@ -136,6 +138,8 @@ export const cases = {
         decision: 'Keep the site team together',
         rationale: 'I brought physicians and staff into a single site profile. I mapped each module’s compliance requirements separately while keeping account settings, notifications and help consistent across TrialEngine and Inclusive.',
       },
+    ],
+    gallery: [
       { pair: [{ kind: 'profile', caption: 'Site profile with activity history' }, { kind: 'form', caption: 'Notification settings, the same in every module' }] },
       { kind: 'system', caption: 'Components shared by TrialEngine and Inclusive' },
     ],
@@ -197,6 +201,8 @@ export const cases = {
         decision: 'Give officers a wider view',
         rationale: 'An instructor needs to update one course. A training officer needs to compare progress across courses. I designed separate views for those tasks and defined what administrators could see using the same component set.',
       },
+    ],
+    gallery: [
       { pair: [{ kind: 'form', caption: 'Guided assessment entry' }, { kind: 'profile', caption: 'Trainee record' }] },
       { kind: 'system', caption: 'Component set used across the system' },
     ],
@@ -257,6 +263,8 @@ export const cases = {
         decision: 'Explain what the national score means',
         rationale: 'A score out of 100 can look like a grade. I put “higher = worse” beside the score to make its direction clear. Below it, separate charts show how supply compares with demand and how the daily cost of a healthy diet changes over time.',
       },
+    ],
+    gallery: [
       { pair: [{ kind: 'profile', caption: 'Region detail with recent changes' }, { kind: 'form', caption: 'Build a comparison' }] },
       { kind: 'system', caption: 'Indicator components and colour scale' },
     ],
@@ -318,6 +326,8 @@ export const cases = {
         decision: 'Follow many journeys at once',
         rationale: 'The operations team needs to monitor several drivers and inspect a single journey when something changes. I used one set of components across the dashboard, iOS and Android and worked with developers through launch.',
       },
+    ],
+    gallery: [
       { pair: [{ kind: 'profile', caption: 'Journey detail with timeline' }, { kind: 'form', caption: 'Plan a new journey' }] },
       { kind: 'system', caption: 'One component set for the apps and dashboard' },
     ],
@@ -423,6 +433,8 @@ export const cases = {
         decision: 'Answer questions in purchase order',
         rationale: 'I put the product explanation first, followed by the sale terms and purchase steps. I walked through the flow with the agency and developers before launch, including the confirmation and claim schedule.',
       },
+    ],
+    gallery: [
       { pair: [{ kind: 'form', caption: 'Purchase steps' }, { kind: 'profile', caption: 'Purchase confirmation and claim schedule' }] },
       { kind: 'system', caption: 'Sale page components' },
     ],

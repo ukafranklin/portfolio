@@ -904,3 +904,27 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 }
 .casehead__title { container-type: inline-size; min-width: 0; }
 .casehead .giant--case { font-size: min(15cqi, 14vw, 150px); }
+
+/* Case study gallery */
+.casehead__nav .pill.design-jump { margin-left: auto; background: var(--a); color: var(--a-ink); min-height: 44px; }
+.casehead__nav .design-jump:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+.cs .cs-ch--designs .cs-ch__in { grid-template-columns: minmax(0, 1fr); }
+.cs .cs-ch--designs .cs-ch__head, .cs .cs-ch--designs .cs-ch__body { position: static; grid-column: 1 / -1; }
+.cs-ch--designs .cs-ch__body { display: grid; gap: 32px; min-width: 0; }
+.design-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(20px,3vw,44px) 18px; }
+.design-grid button { display: grid; gap: 10px; align-content: start; cursor: zoom-in; color: inherit; }
+.design-grid button:first-child, .design-grid button:last-child:nth-child(even) { grid-column: 1 / -1; }
+.design-grid button > span { display: flex; justify-content: space-between; font-size: 16px; }
+.design-grid img { display: block; width: 100%; height: auto; border-radius: var(--r); background: var(--a-soft); }
+html:has(.design-dialog[open]) { overflow: hidden; }
+.design-dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; background: #111; color: white; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; }
+.design-controls { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; gap: 12px; font-size: 15px; text-align: center; }
+.design-controls button { flex: none; min-width: 44px; min-height: 44px; background: #303030; border-radius: 30px; padding: 0 16px; color: white; }
+.design-view { overflow: auto; overscroll-behavior: contain; }
+.design-view img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.design-view img.is-zoomed { width: max(160%, 1080px); max-width: none; height: auto; }
+@media (max-width: 680px) {
+  .design-grid { grid-template-columns: minmax(0,1fr); }
+  .casehead__nav { flex-wrap: wrap; }
+  .casehead__nav .pill { padding-inline: 10px; font-size: 14px; }
+}
