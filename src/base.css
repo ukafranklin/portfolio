@@ -727,6 +727,8 @@ body.locked { overflow: hidden; }
 	.head { flex-direction: column; align-items: flex-start; gap: 8px; }
 	.head__note { text-align: left; }
 	.exp__row { grid-template-columns: 1fr; gap: 8px; }
+	.exp__desc, .contact__title, .note__text { max-width: none; }
+	.contact .copy { width: 100%; }
 	.exp__role { order: -1; }
 	.pagehead, .casehead { grid-template-columns: 1fr; }
 	.stats { grid-template-columns: 1fr; }
