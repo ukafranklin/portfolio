@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
 import { EASE, img } from '../lib/motion.jsx'
 
@@ -462,12 +463,26 @@ const KINDS = { map: MapMock, table: TableMock, dashboard: DashMock, records: Re
 
 export function Mockup({ slug, m }) {
   if (m.pair) return <div className="mk-pair">{m.pair.map((x, i) => <Mockup key={i} slug={slug} m={x} />)}</div>
+  return <Screen slug={slug} m={m} />
+}
+
+function Screen({ slug, m }) {
+  const [expanded, setExpanded] = useState(false)
   const d = pick(slug)
   const C = KINDS[m.kind]
   return (
     <figure className={`mk mk--${m.kind}`}>
-      <div className="mk__stage">
-        {m.image ? <img className="mk__img" src={img(m.image)} alt={m.caption || ''} loading="lazy" /> : C ? <C d={d} variant={m.variant} /> : null}
+      <div className="mk__tools">
+        <button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>
+          {expanded ? 'Fit to width' : 'Enlarge view'}
+        </button>
+        {expanded && <span>Scroll sideways to explore</span>}
+      </div>
+      <div className="mk__viewport" tabIndex={expanded ? 0 : undefined}
+        role={expanded ? 'region' : undefined} aria-label={expanded ? m.caption || 'Product preview' : undefined}>
+        <div className="mk__stage">
+          {m.image ? <img className="mk__img" src={img(m.image)} alt={m.caption || ''} loading="lazy" /> : C ? <C d={d} variant={m.variant} /> : null}
+        </div>
       </div>
       {m.caption && <figcaption>{m.caption}{!m.image && <span> · Illustrative recreation, dummy data</span>}</figcaption>}
     </figure>

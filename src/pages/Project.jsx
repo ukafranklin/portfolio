@@ -9,7 +9,7 @@ import { ChapterBar } from '../components/ChapterBar.jsx'
 import { Mockup } from '../components/Mockups.jsx'
 import { GiantTitle } from './Work.jsx'
 import NotFound from './NotFound.jsx'
-import { Reveal, WordReveal, Stagger, riseChild, CountUp, Icon, Arrow, img, pad2, EASE, useIslandSection, accentVars, ACC } from '../lib/motion.jsx'
+import { Reveal, WordReveal, Stagger, riseChild, Icon, Arrow, img, pad2, EASE, useIslandSection, accentVars, ACC } from '../lib/motion.jsx'
 
 function Parallax({ src, className, alt = '', strength = 0.12, eager }) {
   const ref = useRef(null)
@@ -33,7 +33,7 @@ const SECTIONS = [
   { id: 'problem', label: 'Business problem' },
   { id: 'role', label: 'My role' },
   { id: 'problems', label: 'Product & user problems' },
-  { id: 'product', label: 'The product' },
+  { id: 'product', label: 'Design decisions' },
   { id: 'outcome', label: 'Outcome' },
 ]
 
@@ -120,12 +120,11 @@ export default function Project() {
               </motion.aside>
             </div>
             <div className="cs-metrics">
-              <p className="cs-sub">Metrics this work set out to move</p>
+              <p className="cs-sub">Design goals</p>
               <Stagger className="cs-metrics__grid" stagger={0.08}>
                 {c.business.metrics.map((m) => (
-                  <motion.div key={m.label} className={`cs-metric${m.value ? ' has-value' : ''}`} variants={riseChild()}>
+                  <motion.div key={m.label} className="cs-metric" variants={riseChild()}>
                     <Dir dir={m.dir} />
-                    {m.value && <b className="cs-metric__v"><CountUp value={m.value} /></b>}
                     <span>{m.label}</span>
                   </motion.div>
                 ))}
@@ -150,7 +149,7 @@ export default function Project() {
             </div>
           </Chapter>
 
-          <Chapter id="problems" n={num('problems')} kicker="What was really going on" title="Product & user problems" project={p.title}>
+          <Chapter id="problems" n={num('problems')} kicker="Workflow constraints" title="Product & user problems" project={p.title}>
             <div className="cs-pu">
               <div className="cs-pu__col">
                 <p className="cs-pu__label"><Icon name="box" size={18} />Product problems</p>
@@ -166,15 +165,25 @@ export default function Project() {
               </div>
             </div>
             <div className="cs-funnel" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><motion.path d="M25 0 C 25 22, 50 18, 50 40 M75 0 C 75 22, 50 18, 50 40" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE }} /></svg></div>
-            <motion.div className="cs-leads" initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.6, ease: EASE, delay: 0.3 }}>
-              <span className="cs-tag">Which led to the business problem</span>
+            <motion.div className="cs-leads" initial={{ opacity: 0, scale: 0.96 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.3, ease: EASE }}>
+              <span className="cs-tag">What this meant for teams</span>
               <p>{c.problems.leadsTo}</p>
             </motion.div>
           </Chapter>
 
-          <Chapter id="product" n={num('product')} kicker="What I designed" title="The product" project={p.title}>
+          <Chapter id="product" n={num('product')} kicker="Product experience" title="Design decisions" project={p.title}>
             <div className="cs-mockups">
-              {c.mockups.map((m, i) => <Mockup key={i} slug={p.slug} m={m} />)}
+              {c.mockups.map((m, i) => (
+                <div className="cs-example" key={i}>
+                  {m.decision && (
+                    <div className="cs-decision">
+                      <h3>{m.decision}</h3>
+                      <p>{m.rationale}</p>
+                    </div>
+                  )}
+                  <Mockup slug={p.slug} m={m} />
+                </div>
+              ))}
             </div>
             {c.outcome.shipped?.length > 0 && (
               <div className="cs-shipped">
@@ -191,7 +200,7 @@ export default function Project() {
             <Stagger className="cs-results" stagger={0.1}>
               {c.outcome.results.map((r) => (
                 <motion.div key={r.label} className={`cs-result${r.value ? ' has-value' : ''}`} variants={riseChild()}>
-                  {r.value ? <b className="cs-result__v"><CountUp value={r.value} /></b> : <span className="cs-check" aria-hidden="true">✓</span>}
+                  {r.value ? <b className="cs-result__v">{r.value}</b> : <span className="cs-check" aria-hidden="true">✓</span>}
                   <span>{r.label}</span>
                 </motion.div>
               ))}
