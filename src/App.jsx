@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { MotionConfig, useReducedMotion } from 'motion/react'
 import { IslandProvider, BriefProvider, useIslandActions } from './lib/motion.jsx'
 import { site, getProject } from './content.js'
@@ -59,6 +59,7 @@ function Shell() {
           <Routes location={page} key={page.pathname}>
             <Route path="/" element={<Home ready={loaded} />} />
             <Route path="/work" element={<Work />} />
+            <Route path="/work/polkadot" element={<Navigate replace to="/work" />} />
             <Route path="/work/:slug" element={<Project />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />

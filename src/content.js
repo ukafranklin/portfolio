@@ -1,3 +1,5 @@
+import { archive } from './archive.js'
+
 // All site copy and data lives here. Edit this file to change the site.
 // Images live in /public/img, icons in /public/icons.
 
@@ -32,7 +34,7 @@ export const home = {
   // [[double brackets]] = yellow highlight chip
   heroTitle: ['Lead product designer', 'for [[clinical trials]], [[defence]]', '& other regulated industries.'],
   heroImages: ['hero-1.jpg', 'hero-2.jpg', 'hero-3.jpg', 'hero-4.jpg', 'hero-5.jpg', 'hero-6.jpg', 'hero-7.jpg', 'hero-8.jpg'],
-  featured: ['inclusive', 'trialengine', 'nigerian-navy-tms', 'food-security-index'],
+  featured: ['inclusive', 'nigerian-navy-tms', 'food-security-index'],
   projectsCta: 'View all projects',
   // photos that play like a flipbook behind "View all projects" while it's hovered
   viewAllImages: ['hero-4.jpg', 'inclusive-card.jpg', 'inclusive-g3.jpg', 'hero-7.jpg', 'hero-1.jpg', 'polkadot.jpg', 'hero-2.jpg', 'inclusive-g2.jpg', 'navy.jpg', 'trialengine-g2.jpg', 'about-studio.jpg', 'slingshot.jpg', 'hero-5.jpg', 'navy-g1.jpg', 'trialengine-g1.jpg', 'polkadot-g2.jpg', 'routewatche.jpg', 'inclusive-g1.jpg', 'slingshot-g1.jpg', 'polkadot-g1.jpg', 'hero-3.jpg', 'inclusive-g4.jpg', 'slingshot-g2.jpg', 'inclusive.jpg', 'hero-8.jpg', 'fsi.jpg', 'inclusive-hero.jpg', 'routewatche-g2.jpg', 'fsi-g2.jpg', 'fsi-g1.jpg', 'trialengine.jpg', 'routewatche-g1.jpg', 'hero-6.jpg', 'navy-g2.jpg'],
@@ -50,7 +52,7 @@ export const home = {
   clientsCardTitle: 'Teams I’ve designed for',
 }
 
-export const projects = [
+const studies = [
   {
     slug: 'inclusive', title: 'Inclusive', client: 'R.grid', kind: 'Clinical trial platform', year: '2025',
     category: 'Healthcare',
@@ -58,7 +60,7 @@ export const projects = [
     badge: 'Pre-trial', badgeIcon: 'calendar', icon: 'megaphone', accent: 'lilac', titleColor: '#8fd0d2',
     image: 'inclusive.jpg', hero: 'inclusive-hero.jpg', card: 'inclusive-card.jpg',
     gallery: ['inclusive-g1.jpg', 'inclusive-g2.jpg', 'inclusive-g3.jpg', 'inclusive-g4.jpg'],
-    summary: 'The pre-trial side of R.grid: sourcing participants, checking sites and planning budgets before a study starts.',
+    summary: 'Before a trial begins, teams use Inclusive to find participants, assess sites and plan budgets. I brought those workflows into a shared design system.',
     statement: 'Before a trial starts, teams juggle participant sourcing, site feasibility, budgets and documents across a dozen tools. Inclusive puts them in one place.',
     brief: 'R.grid needed one platform for everything that happens before a clinical trial goes live: participant sourcing, site feasibility, financial planning and document management. Each area had grown its own patterns, so the product was hard to learn and slow to extend.',
     whatIDid: ['Led design across the Inclusive modules.', 'Redesigned site feasibility: map pins with zoom-level labels, classification in the table and a pin selection card.', 'Designed the organisation module and sign-up flow, and the internal admin panel for sales and recruitment.'],
@@ -76,7 +78,7 @@ export const projects = [
     badge: 'In-trial', badgeIcon: 'ribbon', icon: 'document', accent: 'yellow', titleColor: '#2f56d6',
     image: 'trialengine.jpg', hero: 'trialengine-g1.jpg', card: 'trialengine-g1.jpg',
     gallery: ['trialengine-g2.jpg', 'trialengine.jpg'],
-    summary: 'The in-trial side of R.grid: EDC, eTMF, eConsent, eCOA, randomisation, QMS and finance in one regulated platform.',
+    summary: 'TrialEngine supports live studies across seven regulated modules. I redesigned how quality teams investigate access to trial data.',
     statement: 'Once a trial is live, sites, sponsors and monitors work under audit rules and time pressure. Every screen has to be clear the first time.',
     brief: 'TrialEngine runs live clinical trials: data capture, the trial master file, consent, patient-reported outcomes, randomisation, quality management and finance. Each module has its own compliance rules and its own users, and they all need to feel like one product.',
     whatIDid: ['Designed across the TrialEngine modules, including QMS.', 'Redesigned the access control logs as a KPI dashboard with investigative filters.', 'Designed the site profile tools for physicians and staff, plus account, notification and help screens.'],
@@ -87,13 +89,13 @@ export const projects = [
   {
     slug: 'nigerian-navy-tms', title: 'Nigerian Navy TMS', client: 'SeeNergy Digital', kind: 'Defence training system', year: '2024',
     category: 'Enterprise and public sector',
-    role: 'Lead product designer', platform: 'Web app',
+    role: 'Sole product designer', platform: 'Web app',
     badge: 'Defence', badgeIcon: 'medal', icon: 'book', accent: 'blue', titleColor: '#b5542b',
     image: 'navy.jpg', hero: 'navy-g1.jpg', card: 'navy-g1.jpg', gallery: ['navy-g2.jpg', 'navy.jpg'],
-    summary: 'A training management system for naval instructors: courses, trainees, schedules and assessments in one place.',
+    summary: 'I designed the Nigerian Navy’s training management system from scratch, bringing courses, attendance and assessments together in one record for each trainee.',
     statement: 'Naval instructors manage courses, trainees and assessments. The system had to make that work clear for people who are not at a desk all day.',
     brief: 'SeeNergy Digital was building a training management system for the Nigerian Navy. Instructors and training staff needed to run courses, track trainees and record assessments in one system.',
-    whatIDid: ['Led the product design from first flows to final screens.', 'Designed the course, trainee and assessment workflows.'],
+    whatIDid: ['Owned product design as the sole designer, from initial flows to final screens.', 'Designed the course, trainee and assessment workflows.'],
     process: 'I mapped how training runs today with the people who run it, then designed the flows around the decisions instructors make every day.',
     outcome: 'One place for courses, trainees and assessments, designed around the instructor’s day.',
     stats: [],
@@ -101,44 +103,44 @@ export const projects = [
   {
     slug: 'food-security-index', title: 'Food Security Index', client: 'SeeNergy Digital', kind: 'Public-sector dashboard', year: '2024',
     category: 'Enterprise and public sector',
-    role: 'Lead product designer', platform: 'Web dashboard',
+    role: 'Sole product designer', platform: 'Web dashboard',
     badge: 'Public sector', badgeIcon: 'map', icon: 'picture', accent: 'pink', titleColor: '#bdf0da',
     image: 'fsi.jpg', hero: 'fsi-g1.jpg', card: 'fsi-g1.jpg', gallery: ['fsi-g2.jpg', 'fsi.jpg'],
-    summary: 'A public-sector dashboard that turns food security data into clear indicators for analysts and decision makers.',
-    statement: 'Analysts had the data. The dashboard had to show what changed, where, and what needs attention first.',
-    brief: 'SeeNergy Digital built the Food Security Index to track food security indicators. Analysts and decision makers needed to compare regions and spot changes without digging through spreadsheets.',
-    whatIDid: ['Led design for the dashboard.', 'Designed the indicator views, filters and region comparisons.'],
-    process: 'I started from the questions analysts ask every week and designed each view to answer one of them.',
-    outcome: 'A dashboard built around the questions analysts actually ask.',
+    summary: 'As the sole product designer, I designed Nigeria’s Food Security Index from scratch. The dashboard connects national trends with state-level comparisons.',
+    statement: 'A national score can hide local differences. Which states need attention, and why?',
+    brief: 'Analysts and decision makers needed to compare food security across Nigeria without piecing together spreadsheets and static reports.',
+    whatIDid: ['Designed the national overview, state tracker and comparison tool.', 'Designed charts for food supply, demand and the cost of a healthy diet.'],
+    process: 'I separated three questions into distinct views. What is happening nationally? What is changing in a particular state? How does it compare with others?',
+    outcome: 'The design brings national indicators, state profiles and comparisons together in one dashboard.',
     stats: [],
   },
   {
     slug: 'routewatche', title: 'RouteWatche', client: 'RouteWatche', kind: 'Logistics app', year: '2023',
     category: 'Enterprise and public sector',
-    role: 'Senior product designer', platform: 'iOS, Android, web dashboard',
+    role: 'Sole product designer', platform: 'iOS, Android, web dashboard',
     badge: 'Launched', badgeIcon: 'sparkles', icon: 'pin', accent: 'pink', titleColor: '#ffd5e6',
     image: 'routewatche.jpg', hero: 'routewatche-g1.jpg', card: 'routewatche-g1.jpg', gallery: ['routewatche-g2.jpg', 'routewatche.jpg'],
-    summary: 'A real-time safety and logistics app with live tracking dashboards, taken from first wireframes to launch on the app stores.',
+    summary: 'As RouteWatche’s sole designer, I designed the mobile apps and web dashboard from wireframes through launch. Drivers could share a live journey, alert an emergency contact or report an incident.',
     statement: 'Real-time tracking only helps if people can read it at a glance. RouteWatche had to be calm, fast and clear.',
     brief: 'RouteWatche needed a mobile app and dashboard for real-time safety and logistics tracking, designed from scratch.',
-    whatIDid: ['Designed the app from first wireframes to app store launch.', 'Designed the live tracking dashboards.', 'Worked with the developers through the build.'],
+    whatIDid: ['Designed onboarding, live tracking, SOS alerts and incident reporting.', 'Designed the live tracking dashboards.', 'Worked with the developers through the build.'],
     process: 'Wireframes first, tested with early users, then a small set of components that kept the app and dashboard consistent.',
     outcome: 'Launched on the app stores.',
     stats: [],
   },
   {
-    slug: 'polkadot', title: 'Polkadot', client: 'Omni Agency', kind: 'Web3 campaign site', year: '2024',
-    category: 'Web3',
-    role: 'UX designer (contract)', platform: 'Campaign website',
-    badge: '620K users', badgeIcon: 'people', icon: 'megaphone', accent: 'lilac', titleColor: '#e4daff',
+    slug: 'rembot', title: 'RemBot', client: 'NTU', kind: 'Dementia care app', year: '2024',
+    category: 'Healthcare',
+    role: 'Product designer', platform: 'Mobile prototype',
+    badge: 'Master’s project', badgeIcon: 'people', icon: 'people', accent: 'lilac', titleColor: '#e4daff',
     image: 'polkadot.jpg', hero: 'polkadot-g1.jpg', card: 'polkadot-g1.jpg', gallery: ['polkadot-g2.jpg', 'polkadot.jpg'],
-    summary: 'A campaign site for a Polkadot launch that drove 620K users.',
-    statement: 'A Web3 launch has a few weeks to explain itself. The site had to make the campaign simple enough to join in one visit.',
-    brief: 'Omni Agency ran a launch campaign for Polkadot and needed a campaign site that explained it clearly and got people taking part.',
-    whatIDid: ['Designed the campaign site UX and UI.', 'Simplified the steps to take part.', 'Worked with the agency team through launch.'],
-    process: 'Short cycles with the agency team: one clear journey, tested and refined before launch.',
-    outcome: 'The campaign drove 620K users.',
-    stats: [{ value: '620K', label: 'Users', note: 'from the campaign', bar: 100 }],
+    summary: 'I designed a companion app for RemBot, a social robot for people living with dementia. Carers could use it to set reminders, follow daily activity and choose familiar photos and music to share.',
+    statement: 'How can a carer stay informed and still make time for a shared memory?',
+    brief: 'An 11-week master’s project at NTU exploring how a mobile app could support dementia care.',
+    whatIDid: ['Mapped carer journeys.', 'Prototyped reminders, sound alerts and reminiscence activities.'],
+    process: 'Feedback from carers and healthcare professionals informed several rounds of prototyping.',
+    outcome: 'A tested prototype with simpler controls for organising photos and music.',
+    stats: [],
   },
   {
     slug: 'slingshot', title: 'Slingshot', client: 'Omni Agency', kind: 'Token sale site', year: '2024',
@@ -146,7 +148,7 @@ export const projects = [
     role: 'UX designer (contract)', platform: 'Website',
     badge: '$16M token sale', badgeIcon: 'trophy', icon: 'tag', accent: 'yellow', titleColor: '#fff0af',
     image: 'slingshot.jpg', hero: 'slingshot-g1.jpg', card: 'slingshot-g1.jpg', gallery: ['slingshot-g2.jpg', 'slingshot.jpg'],
-    summary: 'The site for Slingshot’s $16M token sale.',
+    summary: 'With Omni Agency, I designed the Slingshot token sale website, from the product explanation to purchase confirmation.',
     statement: 'A token sale asks people to trust a product with their money. Every step had to be clear and every number easy to check.',
     brief: 'Omni Agency needed a site for Slingshot’s token sale that explained the sale clearly and made taking part straightforward.',
     whatIDid: ['Designed the token sale site UX and UI.', 'Made the sale details and steps easy to follow.', 'Worked with the agency and developers to launch.'],
@@ -154,13 +156,16 @@ export const projects = [
     outcome: 'Supported a $16M token sale.',
     stats: [{ value: '$16M', label: 'Token sale', note: 'raised', bar: 100 }],
   },
+  ...archive.map(({ detail, ...project }) => ({
+    ...project, client: project.title, role: detail.role.title,
+  })),
 ]
 
 // image: photo shown behind the row on hover
 export const experience = [
-  { company: 'Research Grid', image: 'inclusive-hero.jpg', role: 'Design Team Lead', dates: 'Feb 2025 - Now', text: 'Redesigning an AI clinical trial platform across Inclusive and TrialEngine - 24+ regulated modules across different design systems.' },
+  { company: 'Research Grid', image: 'inclusive-hero.jpg', role: 'Design Team Lead', dates: 'Feb 2025 - Now', text: 'Redesigning existing modules, designing new ones and shaping the R.grid website. My work spans 24+ regulated modules across Inclusive and TrialEngine.' },
   { company: 'SeeNergy Digital', image: 'navy-g1.jpg', role: 'Lead Product Designer', dates: 'Sep 2023 - Feb 2025', text: 'Led design for public-sector and enterprise products: the Nigerian Navy training system, the Food Security Index and AgriTrade.' },
-  { company: 'Omni Agency', image: 'polkadot.jpg', role: 'UX Designer · Contract', dates: 'Apr 2023 - Oct 2025', text: 'Campaign sites for Web3 launches: Polkadot’s campaign that drove 620K users, Slingshot’s $16M token sale and PIP’s 510K gamers.' },
+  { company: 'Omni Agency', image: 'polkadot.jpg', role: 'UX Designer · Contract', dates: 'Apr 2023 - Oct 2025', text: 'Designed campaign sites for Web3 launches, including Slingshot and PIP.' },
   { company: 'DVerse', image: 'slingshot-g1.jpg', role: 'UX Designer · Contract', dates: 'Dec 2024 - Feb 2025', text: 'Web3 products like Skynet, SPARQ and BasedVC: wallets, tokens and dashboards made clear for non-technical users.' },
   { company: 'RouteWatche', image: 'routewatche.jpg', role: 'Senior Product Designer', dates: 'Apr 2022 - Aug 2023', text: 'A real-time safety and logistics app with live tracking dashboards, taken from first wireframes to launch on the app stores.' },
 ]
@@ -169,12 +174,12 @@ export const experience = [
 // label = text on the card's link (defaults to the project title).
 // name, label, kind, year, linked project slug, accent, icon, optional logo file in /public/img
 export const clients = [
-  { name: 'R.grid', label: 'Inclusive', kind: 'Clinical trial platforms', year: '2025', project: 'inclusive', accent: 'lilac', icon: 'megaphone', logo: 'logos/logo-01.png' },
+  { name: 'R.grid', label: 'R.grid', kind: 'Clinical trial platforms', year: '2025', project: 'inclusive', accent: 'lilac', icon: 'megaphone', logo: 'logos/logo-01.png' },
   { name: 'SeeNergy Digital', label: 'Food Security Index', kind: 'Public-sector dashboard', year: '2024', project: 'food-security-index', accent: 'pink', icon: 'picture', logo: 'logos/logo-02.png' },
   { name: 'Nigerian Navy', label: 'Training system', kind: 'Training management system', year: '2024', project: 'nigerian-navy-tms', accent: 'blue', icon: 'book', logo: 'logos/logo-03.png' },
   { name: 'DVerse', label: '', kind: 'Web3 products', year: '2024–25', project: '', accent: 'green', icon: 'laptop', logo: 'logos/logo-04.png' },
   { name: 'SBS', label: '', kind: 'Product design', year: '', project: '', accent: 'green', icon: 'pencil', logo: 'logos/logo-05.png' },
-  { name: 'Polkadot', label: '', kind: 'Web3 campaign site', year: '2024', project: 'polkadot', accent: 'lilac', icon: 'megaphone', logo: 'logos/logo-06.png' },
+  { name: 'RemBot', label: 'NTU', kind: 'Dementia care app', year: '2024', project: 'rembot', accent: 'lilac', icon: 'people', logo: 'logos/logo-06.png' },
   { name: 'Slingshot', label: '', kind: 'Token sale site', year: '2024', project: 'slingshot', accent: 'yellow', icon: 'tag', logo: 'logos/logo-07.png' },
   { name: 'PIP', label: '', kind: 'Web3 gaming launch', year: '', project: '', accent: 'pink', icon: 'gift', logo: 'logos/logo-08.png' },
   { name: 'Skynet', label: '', kind: 'Web3 product', year: '', project: '', accent: 'blue', icon: 'laptop', logo: 'logos/logo-09.png' },
@@ -215,9 +220,8 @@ export const about = {
   ],
   processCta: 'Plan a start',
   resultsTitle: 'Results',
-  resultsNote: 'Every number links to the project behind it.',
+  resultsNote: 'Selected results from projects I worked on.',
   results: [
-    { value: '620K', label: 'Users', context: 'Polkadot campaign site, Omni Agency', year: '2024', project: 'polkadot', icon: 'medal' },
     { value: '$16M', label: 'Token sale', context: 'Slingshot, Omni Agency', year: '2024', project: 'slingshot', icon: 'trophy' },
     { value: '510K', label: 'Gamers', context: 'PIP launch, Omni Agency', year: '', project: '', icon: 'medal-2' },
     { value: '24+', label: 'Regulated modules', context: 'Inclusive and TrialEngine, R.grid', year: '2025', project: 'inclusive', icon: 'ribbon' },
@@ -240,4 +244,20 @@ export const work = {
   intro: 'At Research Grid, I lead design across Inclusive and TrialEngine, spanning 24+ regulated modules.',
 }
 
-export const getProject = (slug) => projects.find((p) => p.slug === slug)
+// Keep the original deep links for each part of the same engagement.
+export const getProject = (slug) => studies.find((p) => p.slug === slug)
+export const rgrid = {
+  slug: 'inclusive',
+  image: getProject('inclusive').image,
+  accent: getProject('inclusive').accent,
+  client: 'Research Grid',
+  category: 'Healthcare',
+  platform: 'Web apps and website',
+  title: 'R.grid',
+  kind: 'Clinical trial software',
+  year: '2025 – present',
+  summary: 'As design team lead at Research Grid, I overhaul existing interfaces, design new modules for Inclusive and TrialEngine, and shape the company website.',
+  statement: 'One design system connects pre-trial planning in Inclusive with clinical operations in TrialEngine.',
+  sections: ['inclusive', 'trialengine'].map(getProject),
+}
+export const projects = [rgrid, ...studies.filter(study => !rgrid.sections.includes(study))]
