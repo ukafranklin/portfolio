@@ -140,13 +140,16 @@ export default function Island({ ready }) {
   const ctx = hover || section
   let label
   if (open) label = { key: 'name', node: <b className="isl__name">{site.shortName}</b> }
-  else if (ctx) label = { key: 'c' + ctx.title + ctx.sub, node: <span className="isl__ctx"><b>{ctx.title}</b>{ctx.sub && <em>{ctx.sub}</em>}</span> }
+  else if (ctx) label = { key: 'c' + ctx.title + ctx.sub, node: <span className="isl__ctx" title={[ctx.title, ctx.sub].filter(Boolean).join(' · ')}><b>{ctx.title}</b>{ctx.sub && <em>{ctx.sub}</em>}</span> }
   else if (status === 'updated') label = { key: 'upd', node: <span className="isl__upd"><i className="isl__check">✓</i>{site.updated}</span> }
   else label = { key: 'name', node: <b className="isl__name">{site.shortName}</b> }
 
   return (
     <motion.header
       ref={ref}
+      data-work={active === '/work' || undefined}
+      data-case={loc.pathname.startsWith('/work/') || undefined}
+      data-expanded={expanded || undefined}
       className={`isl${open ? ' is-open' : ''}`}
       style={{ x: '-50%' }}
       initial={{ opacity: 0 }}
@@ -189,11 +192,13 @@ export default function Island({ ready }) {
                 onHighlight={() => setHovLink(item.to)} />
             ))}
           </nav>
-          <motion.button className="isl__talk" onClick={() => openBrief()} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }} data-cursor="hover">
-            <i className="live" />Let’s talk
+          <motion.button className="isl__talk" onClick={() => openBrief()} whileTap={{ scale: 0.96 }} data-cursor="hover">
+            <i className="live" />
+            <span className="isl__roll"><span>Let’s talk</span><span aria-hidden="true">Let’s talk</span></span>
           </motion.button>
-          <button className="isl__menu-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="isl-menu">
-            Menu<span className="burger" aria-hidden="true"><i /><i /></span>
+          <button className="isl__menu-btn" aria-label={open ? 'Close' : 'Menu'} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="isl-menu">
+            <span className="isl__roll" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+            <span className="burger" aria-hidden="true"><i /><i /></span>
           </button>
         </motion.div>
 
@@ -211,7 +216,7 @@ export default function Island({ ready }) {
               <nav className="isl__nav" aria-label="Main">
                 {[['/', 'Home'], ['/work', 'Works'], ['/about', 'About']].map(([to, t], i) => (
                   <motion.div key={to} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-                    <NavLink to={to} end className={({ isActive }) => (isActive ? 'is-current' : '')}>{t}</NavLink>
+                    <NavLink to={to} end={to !== '/work'} className={({ isActive }) => (isActive ? 'is-current' : '')}>{t}</NavLink>
                   </motion.div>
                 ))}
               </nav>

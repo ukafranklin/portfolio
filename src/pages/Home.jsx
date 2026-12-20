@@ -11,7 +11,7 @@ function Tile({ p, wide }) {
   const ref = useRef(null)
   useIslandSection(ref, { title: p.title, sub: p.kind })
   return (
-    <Link ref={ref} style={projectTheme(p)} to={`/work/${p.slug}`} className={`tile${wide ? ' tile--wide' : ''}`} data-cursor="view" data-cursor-label="View case">
+    <Link ref={ref} style={projectTheme(p)} to={`/work/${p.slug}`} className={`tile${wide ? ' tile--wide' : ''}`} data-cursor="view" data-cursor-label="View case study">
       <img src={img(p.image)} alt="" loading="lazy" decoding="async" />
       <div className="tile__cap">
         <div className="tile__sticky">
