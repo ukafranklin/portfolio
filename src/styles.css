@@ -13,8 +13,7 @@ body.locked { overflow: hidden; }
 .wr-word { display: inline-block; will-change: transform; }
 .giant__word { display: inline-block; white-space: nowrap; vertical-align: top; }
 .giant--case .giant__word:not(:last-child) { margin-right: .18em; }
-.giant.giant--case { font-size: min(14vw, 64px); line-height: 1; }
-@media (min-width: 640px) { .giant.giant--case { font-size: min(10vw, 150px); } }
+.giant.giant--case { line-height: 1; }
 .giant__mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; }
 .giant__mask > span { display: inline-block; }
 .roll { position: relative; display: inline-flex; overflow: hidden; vertical-align: top; line-height: 1; padding: .06em 0; }
@@ -364,7 +363,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-ch__head { display: grid; gap: 12px; align-content: start; }
 .cs-ch__n { display: flex; align-items: center; gap: 10px; font: 400 12px/1 var(--f-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 .cs-ch__n b { display: grid; place-items: center; min-width: 30px; height: 24px; padding: 0 8px; border-radius: 99px; background: var(--a); color: var(--a-ink); font-weight: 600; }
-.cs-ch__title { margin: 0; font: 600 clamp(36px, 4.4vw, 68px)/.95 var(--f-round); letter-spacing: -.055em; }
+.cs-ch__title { margin: 0; font: 600 clamp(28px, 2.4vw, 36px)/1.12 var(--f-round); letter-spacing: -.055em; }
 .cs-ch__body { display: grid; gap: clamp(20px, 2.4vw, 32px); min-width: 0; }
 .cs-lead { margin: 0; font: 500 clamp(20px, 1.8vw, 26px)/1.4 var(--f-body); letter-spacing: -.02em; color: var(--ink); max-width: 46ch; }
 .cs-sub { margin: 0 0 14px; font: 400 11px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
@@ -408,7 +407,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-mockups { display: grid; gap: clamp(36px, 5vw, 72px); }
 .cs-example { min-width: 0; }
 .cs-decision { display: grid; gap: 12px; margin-bottom: 24px; max-width: 64ch; }
-.cs-decision h3 { font: 600 clamp(23px, 2vw, 32px)/1.2 var(--f-round); letter-spacing: -.035em; }
+.cs-decision h3 { font: 600 clamp(20px, 1.6vw, 24px)/1.2 var(--f-round); letter-spacing: -.035em; }
 .cs-decision p { font-size: 17px; line-height: 1.6; }
 .cs--poster .cs-ch--product .cs-decision { margin-inline: auto; }
 .cs-ch__body, .cs-ch__head, .cs-ch, .cs-pu__col { min-width: 0; }
@@ -416,7 +415,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-shipped li { padding: 10px 16px; border-radius: 99px; border: 1px solid var(--line); font-size: 14.5px; font-weight: 500; }
 
 /* 05 outcome */
-.cs-lead--out { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.25; max-width: 32ch; font-family: var(--f-round); font-weight: 600; letter-spacing: -.04em; }
+.cs-lead--out { font-size: clamp(22px, 1.8vw, 27px); line-height: 1.35; max-width: 40ch; font-family: var(--f-round); font-weight: 600; letter-spacing: -.04em; }
 .cs-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap); }
 .cs-result { display: grid; gap: 14px; align-content: start; padding: 20px 20px 24px; border-radius: var(--r); background: var(--grey); }
 .cs-result > span:last-child { font-size: 16px; font-weight: 500; line-height: 1.35; }
@@ -622,7 +621,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 /* 1. split: sticky chapter titles on the left (Inclusive) */
 .cs--split .cs-ch__in { grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); }
 .cs--split .cs-ch__head { position: sticky; top: 110px; }
-.cs--split .cs-ch__title { font-size: clamp(30px, 3vw, 46px); }
+.cs--split .cs-ch__title { font-size: clamp(27px, 2.2vw, 32px); }
 .cs--split .cs-ch { border-top: 1px solid var(--line); margin: 0 var(--pad); padding-left: 0; padding-right: 0; }
 .cs--split .cs-ch:first-child { border-top: 0; }
 .cs--split .cs-problem, .cs--split .cs-role { grid-template-columns: 1fr; }
@@ -661,7 +660,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--bento .cs-did { border: 0; }
 
 /* 4. poster: bold colour blocks and huge titles (RemBot) */
-.cs--poster .cs-ch__title { font-size: clamp(48px, 7vw, 112px); letter-spacing: -.065em; }
+.cs--poster .cs-ch__title { font-size: clamp(30px, 3.5vw, 52px); letter-spacing: -.05em; }
 .cs--poster .cs-ch:nth-child(even) { background: var(--a); color: var(--a-ink); }
 .cs--poster .cs-ch:nth-child(even) .cs-ch__n { color: var(--a-ink); }
 .cs--poster .cs-ch:nth-child(even) .cs-ch__n b { background: var(--ink); color: #fff; }
@@ -880,7 +879,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 @media (max-width: 860px) {
   .casehead .pagehead__intro, .cs-pu li, .cs-did li p, .cs-shipped li { font-size: 16px; line-height: 1.55; }
   .cs-did li { grid-template-columns: 24px 1fr; gap: 8px; }
-  .cs-ch__title, .cs--poster .cs-ch__title { font-size: clamp(28px, 8vw, 44px); line-height: 1.08; }
+  .cs .cs-ch__title { font-size: clamp(25px, 4vw, 30px); line-height: 1.14; }
   .cs-lead, .cs-role__sum, .cs-opp p, .cs-leads p { font-size: 19px; line-height: 1.45; }
   .cs-lead--out { font-size: 22px; }
   .cs-meta dd { overflow-wrap: anywhere; }
@@ -903,7 +902,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
   .cs-products nav a { flex: 1; text-align: center; }
 }
 .casehead__title { container-type: inline-size; min-width: 0; }
-.casehead .giant--case { font-size: min(15cqi, 14vw, 150px); }
+.casehead .giant--case { font-size: clamp(34px, 7.5cqi, 76px); }
 
 /* Case study gallery */
 .casehead__nav .pill.design-jump { margin-left: auto; background: var(--a); color: var(--a-ink); min-height: 44px; }
