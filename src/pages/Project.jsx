@@ -5,7 +5,9 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { projects, getProject, rgrid } from '../content.js'
 import { getCase } from '../cases.js'
 import { templateFor } from '../case-templates.js'
-import { ChapterBar } from '../components/ChapterBar.jsx'
+import { designs } from '../designs.js'
+import { DesignGallery } from '../components/DesignGallery.jsx'
+import { ChapterBar, goToChapter } from '../components/ChapterBar.jsx'
 import { Mockup } from '../components/Mockups.jsx'
 import { GiantTitle } from './Work.jsx'
 import NotFound from './NotFound.jsx'
@@ -37,12 +39,14 @@ const SECTIONS = [
   { id: 'outcome', label: 'Outcome' },
 ]
 
+const WITH_DESIGNS = [...SECTIONS, { id: 'designs', label: 'Product preview' }]
+
 // One numbered chapter. Registers with the nav island so it shows "Project · Chapter".
 function Chapter({ id, n, title, kicker, project, children }) {
   const ref = useRef(null)
   useIslandSection(ref, { title: project, sub: title })
   return (
-    <section ref={ref} id={id} className={`cs-ch cs-ch--${id}`}>
+    <section ref={ref} id={id} tabIndex={-1} className={`cs-ch cs-ch--${id}`}>
       <div className="cs-ch__in">
         <header className="cs-ch__head">
           <Reveal as="span" className="cs-ch__n"><b>{n}</b>{kicker}</Reveal>
@@ -69,15 +73,20 @@ export default function Project() {
   const meta = [
     [grouped ? 'Employer' : p.slug === 'rembot' ? 'University' : 'Client', p.client], ['Role', c?.role?.title || p.role], ['Timeline', c?.duration || p.year], ['Platform', project.platform], ['Type', project.kind],
   ].filter((m) => m[1])
-  const items = c ? SECTIONS : []
+  const images = designs[slug] || []
+  const hasGallery = images.length > 0 || c?.gallery?.length > 0
+  const items = hasGallery ? WITH_DESIGNS : SECTIONS
   const num = (id) => pad2(items.findIndex((x) => x.id === id) + 1)
 
   return (
     <article className={`case cs cs--${templateFor(c?.variant)}`} ref={ref} key={p.slug} style={projectTheme(p)}>
       <header className="pagehead casehead">
-        <motion.p className="casehead__nav" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: EASE }}>
+        <motion.div className="casehead__nav" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: EASE }}>
           <Link className="pill" to="/work">← All work</Link> <span>{pad2(pos + 1)}<i>/{pad2(projects.length)}</i></span>
-        </motion.p>
+          {hasGallery ? (
+            <a className="pill design-jump" href="#designs" onClick={e => goToChapter(e, 'designs')}>View designs ↓</a>
+          ) : c?.mockups?.[0]?.image && <DesignGallery single images={[c.mockups[0]]} />}
+        </motion.div>
         <div className="casehead__title">
           <GiantTitle text={project.title} className="giant giant--case" />
           {project.badge && (
@@ -219,6 +228,12 @@ export default function Project() {
               ))}
             </Stagger>}
           </Chapter>
+          {hasGallery && (
+            <Chapter id="designs" n={num('designs')} kicker="Design gallery" title="Product preview" project={p.title}>
+              {images.length > 0 && <DesignGallery images={images} />}
+              {c.gallery?.map((m, i) => <Mockup key={i} slug={slug} m={m} />)}
+            </Chapter>
+          )}
         </div>
       )}
 

@@ -118,7 +118,7 @@ const studies = [
     slug: 'routewatche', title: 'RouteWatche', client: 'RouteWatche', kind: 'Logistics app', year: '2023',
     category: 'Enterprise and public sector',
     role: 'Sole product designer', platform: 'iOS, Android, web dashboard',
-    badge: 'Launched', badgeIcon: 'sparkles', icon: 'pin', accent: 'pink', titleColor: '#ffd5e6',
+    badge: 'Launched', badgeIcon: 'sparkles', icon: 'pin', accent: 'lilac', titleColor: '#e4daff',
     image: 'routewatche.jpg', hero: 'routewatche-g1.jpg', card: 'routewatche-g1.jpg', gallery: ['routewatche-g2.jpg', 'routewatche.jpg'],
     summary: 'As RouteWatche’s sole designer, I designed the mobile apps and web dashboard from wireframes through launch. Drivers could share a live journey, alert an emergency contact or report an incident.',
     statement: 'Real-time tracking only helps if people can read it at a glance. RouteWatche had to be calm, fast and clear.',
@@ -185,7 +185,7 @@ export const clients = [
   { name: 'Skynet', label: '', kind: 'Web3 product', year: '', project: '', accent: 'blue', icon: 'laptop', logo: 'logos/logo-09.png' },
   { name: 'SPARQ', label: '', kind: 'Web3 product', year: '', project: '', accent: 'lilac', icon: 'sparkles', logo: 'logos/logo-10.png' },
   { name: 'BasedVC', label: '', kind: 'Web3 product', year: '', project: '', accent: 'green', icon: 'sprout', logo: 'logos/logo-11.png' },
-  { name: 'RouteWatche', label: '', kind: 'Logistics app', year: '2023', project: 'routewatche', accent: 'pink', icon: 'pin', logo: 'logos/logo-12.png' },
+  { name: 'RouteWatche', label: '', kind: 'Logistics app', year: '2023', project: 'routewatche', accent: 'lilac', icon: 'pin', logo: 'logos/logo-12.png' },
 ]
 
 export const about = {

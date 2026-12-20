@@ -7,7 +7,7 @@ export const archive = [
     summary: 'I designed the mobile app, website and admin dashboard for DataNexi. The challenge was to connect the person collecting data in the field with the team interpreting it.',
     statement: 'How does a response collected on a phone become an insight a team can use?',
     detail: {
-      variant: 'bento', brand: '#5842B4', duration: '20 weeks · 2023',
+      variant: 'bento', brand: '#6951D0', duration: '20 weeks · 2023',
       business: {
         problem: 'Analysts, researchers and business owners described spending time bringing scattered data together before they could begin answering questions.',
         opportunity: 'Connect data collection to project tracking so teams can review responses while fieldwork is still in progress.',
@@ -65,7 +65,7 @@ export const archive = [
     summary: 'I designed Tempo around the way fans follow a match, from predicting the result before kick-off to checking the score and discussing the game with other supporters.',
     statement: 'A live score tells fans what happened. What did everyone think would happen?',
     detail: {
-      variant: 'dark', brand: '#CA5324', duration: '14 weeks · 2021',
+      variant: 'dark', brand: '#ED5B1F', duration: '14 weeks · 2021',
       business: {
         problem: 'Fans interviewed for Tempo wanted somewhere to compare predictions and discuss matches. Many of the apps reviewed focused on score updates alone.',
         opportunity: 'Give supporters a place to make a prediction, see what other fans expect and follow the result together.',
@@ -92,7 +92,7 @@ export const archive = [
     summary: 'I designed a responsive website for Adebayo Adeleke, bringing his consulting services, writing and events on leadership and supply chain management into one place.',
     statement: 'How can readers move from an expert’s writing to the right consulting service?',
     detail: {
-      variant: 'split', brand: '#175F9E', duration: '6 weeks · 2022',
+      variant: 'split', brand: '#0345F5', duration: '6 weeks · 2022',
       business: {
         problem: 'Adeleke and his team needed a site that could serve readers exploring his ideas and prospective clients looking to book a consultation.',
         opportunity: 'Make services, events and publications easy to find from any device.',
