@@ -41,15 +41,15 @@ const SECTIONS = [
 
 const WITH_DESIGNS = [...SECTIONS, { id: 'designs', label: 'Product gallery' }]
 
-// One numbered chapter. Registers with the nav island so it shows "Project · Chapter".
-function Chapter({ id, n, title, kicker, project, children }) {
+// One chapter. Registers with the nav island so it shows "Project · Chapter".
+function Chapter({ id, title, kicker, project, children }) {
   const ref = useRef(null)
   useIslandSection(ref, { title: project, sub: title })
   return (
     <section ref={ref} id={id} tabIndex={-1} className={`cs-ch cs-ch--${id}`}>
       <div className="cs-ch__in">
         <header className="cs-ch__head">
-          <Reveal as="span" className="cs-ch__n"><b>{n}</b>{kicker}</Reveal>
+          <Reveal as="span" className="cs-ch__n">{kicker}</Reveal>
           <WordReveal as="h2" className="cs-ch__title" text={title} />
         </header>
         <div className="cs-ch__body">{children}</div>
@@ -76,7 +76,6 @@ export default function Project() {
   const images = designs[slug] || []
   const hasGallery = images.length > 0 || c?.gallery?.length > 0
   const items = hasGallery ? WITH_DESIGNS : SECTIONS
-  const num = (id) => pad2(items.findIndex((x) => x.id === id) + 1)
 
   return (
     <article className={`case cs cs--${templateFor(c?.variant)}`} ref={ref} key={p.slug} style={projectTheme(p)}>
@@ -133,7 +132,7 @@ export default function Project() {
 
       {c && (
         <div className="cs-main">
-          <Chapter id="problem" n={num('problem')} kicker="Project context" title={c.business.title || 'The challenge'} project={p.title}>
+          <Chapter id="problem" kicker="Project context" title={c.business.title || 'The challenge'} project={p.title}>
             <div className="cs-problem">
               <Reveal as="p" className="cs-lead">{c.business.problem}</Reveal>
               <motion.aside className="cs-opp" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: EASE }}>
@@ -154,7 +153,7 @@ export default function Project() {
             </div>}
           </Chapter>
 
-          <Chapter id="role" n={num('role')} kicker="Responsibilities" title="My contribution" project={p.title}>
+          <Chapter id="role" kicker="Responsibilities" title="My contribution" project={p.title}>
             <div className="cs-role">
               <div className="cs-role__card">
                 <span className="cs-tag">{c.role.title}</span>
@@ -171,7 +170,7 @@ export default function Project() {
             </div>
           </Chapter>
 
-          <Chapter id="problems" n={num('problems')} kicker="Constraints" title="Understanding the problem" project={p.title}>
+          <Chapter id="problems" kicker="Constraints" title="Understanding the problem" project={p.title}>
             <div className="cs-pu">
               <div className="cs-pu__col">
                 <p className="cs-pu__label"><Icon name="box" size={18} />Product problems</p>
@@ -193,7 +192,7 @@ export default function Project() {
             </motion.div>
           </Chapter>
 
-          <Chapter id="product" n={num('product')} kicker="Design decisions" title="Designing the experience" project={p.title}>
+          <Chapter id="product" kicker="Design decisions" title="Designing the experience" project={p.title}>
             <div className="cs-mockups">
               {c.mockups.map((m, i) => (
                 <div className="cs-example" key={i}>
@@ -217,7 +216,7 @@ export default function Project() {
             )}
           </Chapter>
 
-          <Chapter id="outcome" n={num('outcome')} kicker="Results and feedback" title="Outcomes & lessons" project={p.title}>
+          <Chapter id="outcome" kicker="Results and feedback" title="Outcomes & lessons" project={p.title}>
             <Reveal as="p" className="cs-lead cs-lead--out">{c.outcome.summary}</Reveal>
             {c.outcome.results && <Stagger className="cs-results" stagger={0.1}>
               {c.outcome.results.map((r) => (
@@ -229,7 +228,7 @@ export default function Project() {
             </Stagger>}
           </Chapter>
           {hasGallery && (
-            <Chapter id="designs" n={num('designs')} kicker="Selected screens" title="Product gallery" project={p.title}>
+            <Chapter id="designs" kicker="Selected screens" title="Product gallery" project={p.title}>
               {images.length > 0 && <DesignGallery images={images} />}
               {c.gallery?.map((m, i) => <Mockup key={i} slug={slug} m={m} />)}
             </Chapter>
