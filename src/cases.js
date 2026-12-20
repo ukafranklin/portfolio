@@ -272,7 +272,7 @@ export const cases = {
 
   routewatche: {
     variant: 'poster',
-    brand: '#F05A28',
+    brand: '#2E007F',
     duration: 'Apr 2022 – Aug 2023',
     business: {
       problem:
@@ -335,7 +335,7 @@ export const cases = {
 
   rembot: {
     variant: 'poster',
-    brand: '#66509E',
+    brand: '#28A3FF',
     duration: '11 weeks · 2024',
     business: {
       title: 'The care challenge',
