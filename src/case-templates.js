@@ -23,7 +23,7 @@ export const TEMPLATES = {
   poster: {
     name: 'Poster',
     look: 'Huge titles, alternating accent-colour blocks and bold square-edged cards.',
-    goodFor: 'Launches, campaigns and consumer apps. Used by Polkadot and RouteWatche.',
+    goodFor: 'Launches, campaigns and consumer apps. Used by RemBot and RouteWatche.',
   },
   ledger: {
     name: 'Ledger',

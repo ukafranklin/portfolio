@@ -660,7 +660,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--bento .cs-did li { padding: 14px 16px; border: 0; border-radius: 12px; background: #fff; margin-bottom: 6px; }
 .cs--bento .cs-did { border: 0; }
 
-/* 4. poster: bold colour blocks and huge titles (Polkadot) */
+/* 4. poster: bold colour blocks and huge titles (RemBot) */
 .cs--poster .cs-ch__title { font-size: clamp(48px, 7vw, 112px); letter-spacing: -.065em; }
 .cs--poster .cs-ch:nth-child(even) { background: var(--a); color: var(--a-ink); }
 .cs--poster .cs-ch:nth-child(even) .cs-ch__n { color: var(--a-ink); }

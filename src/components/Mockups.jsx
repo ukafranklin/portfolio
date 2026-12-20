@@ -69,11 +69,18 @@ const D = {
     kpis: [['Live journeys', '146', ''], ['On time', '93%', '+2%'], ['Open alerts', '2', ''], ['Avg. delay', '4 min', '−1']],
     rows: [['RW-2041', 'Lagos → Ibadan', 'On route', ''], ['RW-2038', 'Ikeja → Lekki', 'Alert raised', 'flag'], ['RW-2035', 'Abuja → Kaduna', 'Arrived', '']],
   },
-  polkadot: {
-    form: { title: 'Take part in the launch', steps: ['About you', 'Wallet', 'Confirm'], at: 0, fields: [['Email', 'ada@example.com'], ['How did you hear about us?', 'Social media'], ['New to Web3?', 'Yes, show me the basics'], ['Country', 'Nigeria']], check: 'Send me a reminder when it starts', cta: 'Continue' },
-    profile: { name: 'You’re in!', meta: 'Participation confirmed', badges: ['Step 3 of 3', 'Confirmed'], tabs: ['Status', 'Rewards', 'Help'], facts: [['Status', 'Confirmed'], ['Reward', 'Pending'], ['Wallet', '0x7f…a91c'], ['Joined', 'Today']], timeline: [['Now', 'Participation confirmed'], ['2 min ago', 'Wallet connected'], ['5 min ago', 'Read how it works'], ['Today', 'Arrived from social']] },
-    url: 'campaign.polkadot', brand: 'Polkadot', hero: 'Join the launch in three steps', sub: 'No jargon. No guesswork. Take part in a few minutes.',
-    steps: ['Read how it works', 'Connect a wallet', 'Take part'],
+  rembot: {
+    brand: 'RemBot',
+    daily: [
+      ['Today', 'Morning music', 'Family photos', 'Afternoon walk', 'View activity'],
+      ['Reminders', '10:00 · Breakfast', '13:00 · Lunch', '16:00 · Walk', 'Add reminder'],
+      ['Sound alerts', 'Sound detected', 'Today · 11:20', 'Living room', 'Review alert'],
+    ],
+    memories: [
+      ['Memories', 'Family photos', 'Favourite songs', 'Holiday photos', 'Add a memory'],
+      ['Add a memory', 'Choose a photo', 'Choose music', 'Name this memory', 'Save memory'],
+      ['Family photos', 'Summer holiday', 'Our garden', 'Sunday lunch', 'Share with RemBot'],
+    ],
   },
   slingshot: {
     form: { title: 'Buy SLING', steps: ['Eligibility', 'Amount', 'Confirm'], at: 1, fields: [['Wallet', '0x3b…e204'], ['You pay', '1,000 USDC'], ['You get', '12,500 SLING'], ['Price', '$0.08 per token']], check: 'I have read the sale terms', cta: 'Review purchase' },
@@ -257,21 +264,17 @@ function RegionsMock({ d }) {
 }
 
 function PhoneMock({ d, variant }) {
-  if (variant === 'steps') {
+  if (Array.isArray(d[variant])) {
     return (
       <div className="mk-phones">
-        {[0, 1, 2].map((s) => (
-          <motion.div key={s} {...rise(0.1 + s * 0.12)}>
+        {d[variant].map(([title, first, second, third, action], i) => (
+          <motion.div key={title} {...rise(0.1 + i * 0.12)}>
             <Phone>
-              <div className="mk-ph mk-ph--steps">
+              <div className="mk-ph mk-ph--list">
                 <b className="mk-ph__brand">{d.brand}</b>
-                <div className="mk-progress">{[0, 1, 2].map((j) => <i key={j} className={j <= s ? 'on' : ''} />)}</div>
-                <small>Step {s + 1} of 3</small>
-                <b className="mk-ph__h">{d.steps[s]}</b>
-                <div className="mk-lines"><i /><i /><i style={{ width: '60%' }} /></div>
-                {s === 1 && <div className="mk-wallets">{['Wallet A', 'Wallet B', 'Wallet C'].map((w) => <span key={w}>{w}</span>)}</div>}
-                {s === 2 && <div className="mk-done">✓</div>}
-                <span className="mk-btn wide">{s === 2 ? 'Done' : 'Continue'}</span>
+                <b className="mk-ph__h">{title}</b>
+                {[first, second, third].map(item => <span className="mk-ph__row" key={item}>{item}</span>)}
+                <span className="mk-btn wide">{action}</span>
               </div>
             </Phone>
           </motion.div>

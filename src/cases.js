@@ -320,65 +320,48 @@ export const cases = {
     ],
   },
 
-  polkadot: {
+  rembot: {
     variant: 'poster',
-    brand: '#E6007A',
-    duration: '2024',
+    brand: '#66509E',
+    duration: '11 weeks · 2024',
     business: {
-      problem:
-        'A Polkadot launch campaign had a few weeks to turn attention into participation. Unfamiliar terms, wallet setup and a long sequence of steps could discourage people from joining.',
-      opportunity: 'Turn social traffic into participants, including people who had never joined a Web3 campaign.',
+      title: 'The care challenge',
+      problem: 'Carers described how hard it could be to communicate during periods of agitation. A sound alert might draw attention to a change, but it couldn’t tell a carer how to start a conversation.',
+      opportunity: 'Use the same app to manage practical routines and bring familiar music and photographs into time spent together.',
       metrics: [
-        { label: 'Reach more prospective participants', dir: 'up' },
-        { label: 'Reduce drop-off after landing', dir: 'down' },
-        { label: 'Shorten the path to joining', dir: 'down' },
+        { label: 'Make reminders easy to check', dir: 'up' },
+        { label: 'Reduce distractions during care', dir: 'down' },
+        { label: 'Make familiar content easy to find', dir: 'up' },
       ],
     },
     role: {
-      title: 'UX designer (contract)',
-      summary: 'I designed the campaign site’s UX and UI with Omni Agency.',
+      title: 'Product designer',
+      summary: 'For my master’s project at NTU, I designed and prototyped the carer’s side of the RemBot experience.',
       did: [
-        'I audited similar campaign journeys to find where people drop off.',
-        'I cut and merged the steps to take part.',
-        'I rewrote the copy in plain language for newcomers.',
-        'I designed the site and supported the team through launch.',
+        'I mapped the relationship between a carer and a family member living with dementia using personas and journey maps.',
+        'I brought sound detection, reminders and activity tracking into a mobile prototype.',
+        'I refined the interface after testing with carers and healthcare professionals.',
       ],
-      with: ['Omni Agency team', 'Developers'],
     },
     problems: {
-      product: [
-        'The joining journey had too many separate steps.',
-        'Key terms assumed Web3 knowledge.',
-        'There was no clear sense of progress or completion.',
-      ],
-      user: [
-        'Newcomers left at the first unexplained term.',
-        'Regular users wanted the steps and reward, fast.',
-        'People were unsure whether they had finished.',
-      ],
-      leadsTo: 'Visitors could reach the landing page and still be unsure how to join or whether they had finished.',
-    },
-    outcome: {
-      summary: 'The campaign reported 620K users across the launch. My work covered the site and the steps from landing to confirmed participation.',
-      results: [
-        { value: '620K', label: 'Reported campaign users' },
-        { label: 'Fewer steps to take part' },
-        { label: 'Plain-language journey for newcomers' },
-      ],
-      shipped: ['Campaign site', 'Participation flow', 'Plain-language content'],
+      product: ['Sound monitoring raised questions about privacy.', 'Existing assistive tools offered limited support for emotional connection.'],
+      user: ['Carers needed to check reminders while looking after someone.', 'A familiar photo or song could help start a conversation, but only if it was easy to find.'],
+      leadsTo: 'The design had to make everyday tasks quick while keeping personal memories within reach.',
     },
     mockups: [
-      { kind: 'landing', caption: 'Campaign landing: one message, one path',
-        decision: 'Explain the campaign before asking people to join',
-        rationale: 'I reviewed similar campaign journeys for potential drop-off points. I replaced unfamiliar terms with plain language and combined steps so newcomers could understand the reward and how to take part.',
+      { kind: 'phone', variant: 'daily', caption: 'Daily activity, reminders and sound alerts',
+        decision: 'Make a quick check possible',
+        rationale: 'Carers and healthcare professionals tested the activity and reminder flows. Their feedback pointed to a need for fewer distractions. I simplified the views so a carer could focus on the next reminder or review a recent activity.',
       },
-      { kind: 'phone', variant: 'steps', caption: 'Mobile participation steps with progress',
-        decision: 'Make completion unmistakable',
-        rationale: 'I designed the mobile flow to show progress and confirm participation at the end. The agency team and I tested and refined the journey before launch.',
+      { kind: 'phone', variant: 'memories', caption: 'Choosing, adding and organising familiar media',
+        decision: 'Start with a familiar song or photograph',
+        rationale: 'Carers described how personal media could prompt memories and conversation. I revised the upload and management flows so they could add family photos and music and find them again for a shared activity.',
       },
-      { pair: [{ kind: 'form', caption: 'Plain-language sign-up' }, { kind: 'profile', caption: 'Participation confirmed' }] },
-      { kind: 'system', caption: 'Campaign components' },
     ],
+    outcome: {
+      summary: 'In testing, carers singled out reminders and sound detection as useful for daily routines. They also described how familiar photos and music helped start conversations. These observations came from prototype testing.',
+      results: [{ label: 'Tested mobile prototype' }, { label: 'Simplified reminder views' }, { label: 'Revised media uploads' }],
+    },
   },
 
   slingshot: {

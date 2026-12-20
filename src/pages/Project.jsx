@@ -68,7 +68,7 @@ export default function Project() {
   const next = projects[(pos + 1) % projects.length]
   const acc = ACC[p.accent] ? p.accent : 'lilac'
   const meta = [
-    [grouped ? 'Employer' : 'Client', p.client], ['Role', c?.role?.title || p.role], ['Timeline', c?.duration || p.year], ['Platform', project.platform], ['Type', project.kind],
+    [grouped ? 'Employer' : p.slug === 'rembot' ? 'University' : 'Client', p.client], ['Role', c?.role?.title || p.role], ['Timeline', c?.duration || p.year], ['Platform', project.platform], ['Type', project.kind],
   ].filter((m) => m[1])
   const items = c ? SECTIONS : []
   const num = (id) => pad2(items.findIndex((x) => x.id === id) + 1)
@@ -125,7 +125,7 @@ export default function Project() {
 
       {c && (
         <div className="cs-main">
-          <Chapter id="problem" n={num('problem')} kicker="Why this mattered" title="The business problem" project={p.title}>
+          <Chapter id="problem" n={num('problem')} kicker="Why this mattered" title={c.business.title || 'The business problem'} project={p.title}>
             <div className="cs-problem">
               <Reveal as="p" className="cs-lead">{c.business.problem}</Reveal>
               <motion.aside className="cs-opp" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.7, ease: EASE }}>
