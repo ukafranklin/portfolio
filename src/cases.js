@@ -153,12 +153,12 @@ export const cases = {
       ],
     },
     role: {
-      title: 'Lead product designer',
-      summary: 'I led the product design of the training management system at SeeNergy Digital, from first flows to final screens.',
+      title: 'Sole product designer',
+      summary: 'I was the project’s sole designer at SeeNergy Digital. I took the system from the first workflow maps through to the final interface and shared components.',
       did: [
         'I mapped how a course runs from planning to sign-off with training staff.',
-        'I designed the course, trainee and assessment workflows.',
-        'I defined the role-based views for instructors, training officers and admins.',
+        'I designed how training staff schedule sessions, assign trainees to groups and record assessments.',
+        'I designed separate views for instructors and training officers, plus tools for administrators to manage roles and permissions.',
         'I built the component set the whole system uses.',
       ],
       with: ['Training staff', 'Engineering', 'SeeNergy leadership'],
