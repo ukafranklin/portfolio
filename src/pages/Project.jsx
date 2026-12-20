@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { projects, getProject } from '../content.js'
+import { projects, getProject, rgrid } from '../content.js'
 import { getCase } from '../cases.js'
 import { templateFor } from '../case-templates.js'
 import { brandVars } from '../lib/brand.js'
@@ -64,11 +64,13 @@ export default function Project() {
   useIslandSection(ref, p ? { title: p.title, sub: p.kind } : null)
   if (!p) return <NotFound />
 
-  const pos = projects.indexOf(p)
+  const grouped = rgrid.sections.includes(p)
+  const project = grouped ? rgrid : p
+  const pos = projects.indexOf(project)
   const next = projects[(pos + 1) % projects.length]
   const acc = ACC[p.accent] ? p.accent : 'lilac'
   const meta = [
-    ['Client', p.client], ['Role', c?.role?.title || p.role], ['Timeline', c?.duration || p.year], ['Platform', p.platform], ['Type', p.kind],
+    [grouped ? 'Employer' : 'Client', p.client], ['Role', c?.role?.title || p.role], ['Timeline', c?.duration || p.year], ['Platform', project.platform], ['Type', project.kind],
   ].filter((m) => m[1])
   const items = c ? SECTIONS : []
   const num = (id) => pad2(items.findIndex((x) => x.id === id) + 1)
@@ -80,19 +82,33 @@ export default function Project() {
           <Link className="pill" to="/work">← All work</Link> <span>{pad2(pos + 1)}<i>/{pad2(projects.length)}</i></span>
         </motion.p>
         <div className="casehead__title">
-          <GiantTitle text={p.title} className="giant giant--case" />
-          {p.badge && (
+          <GiantTitle text={project.title} className="giant giant--case" />
+          {project.badge && (
             <motion.span className="pill pill--badge" initial={{ opacity: 0, scale: 0.5, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: 'spring', bounce: 0.5, delay: 0.7 }}>
-              <Icon name={p.badgeIcon} size={16} />{p.badge}
+              <Icon name={project.badgeIcon} size={16} />{project.badge}
             </motion.span>
           )}
         </div>
-        <Reveal as="p" className="pagehead__intro" delay={0.5}>{p.summary}</Reveal>
+        <Reveal as="p" className="pagehead__intro" delay={0.5}>{project.summary}</Reveal>
       </header>
 
       <Stagger as="dl" className="cs-meta" stagger={0.06} delay={0.55}>
         {meta.map(([k, v]) => <motion.div key={k} variants={riseChild(10)}><dt>{k}</dt><dd>{v}</dd></motion.div>)}
       </Stagger>
+
+      {grouped && (
+        <section className="cs-products" aria-label="R.grid products">
+          <nav aria-label="Explore R.grid">
+            {rgrid.sections.map(section => (
+              <Link key={section.slug} to={`/work/${section.slug}`} aria-current={p === section ? 'page' : undefined}>
+                {section.title}
+              </Link>
+            ))}
+          </nav>
+          <p>{p.summary}</p>
+          <a href="https://rgrid.tech/" target="_blank" rel="noopener noreferrer">Visit R.grid <Arrow /></a>
+        </section>
+      )}
 
       {c?.mockups?.[0] ? (
         <figure className="cs-visual">
@@ -207,6 +223,12 @@ export default function Project() {
             </Stagger>
           </Chapter>
         </div>
+      )}
+
+      {grouped && (
+        <Link className="cs-continue" to={p === rgrid.sections[0] ? '/work/trialengine' : '/work/inclusive'}>
+          {p === rgrid.sections[0] ? 'Continue with TrialEngine' : 'Explore Inclusive'} <Arrow size={22} />
+        </Link>
       )}
 
       <section className="next" style={accentVars(next.accent)}>

@@ -32,7 +32,7 @@ export const home = {
   // [[double brackets]] = yellow highlight chip
   heroTitle: ['Lead product designer', 'for [[clinical trials]], [[defence]]', '& other regulated industries.'],
   heroImages: ['hero-1.jpg', 'hero-2.jpg', 'hero-3.jpg', 'hero-4.jpg', 'hero-5.jpg', 'hero-6.jpg', 'hero-7.jpg', 'hero-8.jpg'],
-  featured: ['inclusive', 'trialengine', 'nigerian-navy-tms', 'food-security-index'],
+  featured: ['inclusive', 'nigerian-navy-tms', 'food-security-index'],
   projectsCta: 'View all projects',
   // photos that play like a flipbook behind "View all projects" while it's hovered
   viewAllImages: ['hero-4.jpg', 'inclusive-card.jpg', 'inclusive-g3.jpg', 'hero-7.jpg', 'hero-1.jpg', 'polkadot.jpg', 'hero-2.jpg', 'inclusive-g2.jpg', 'navy.jpg', 'trialengine-g2.jpg', 'about-studio.jpg', 'slingshot.jpg', 'hero-5.jpg', 'navy-g1.jpg', 'trialengine-g1.jpg', 'polkadot-g2.jpg', 'routewatche.jpg', 'inclusive-g1.jpg', 'slingshot-g1.jpg', 'polkadot-g1.jpg', 'hero-3.jpg', 'inclusive-g4.jpg', 'slingshot-g2.jpg', 'inclusive.jpg', 'hero-8.jpg', 'fsi.jpg', 'inclusive-hero.jpg', 'routewatche-g2.jpg', 'fsi-g2.jpg', 'fsi-g1.jpg', 'trialengine.jpg', 'routewatche-g1.jpg', 'hero-6.jpg', 'navy-g2.jpg'],
@@ -50,7 +50,7 @@ export const home = {
   clientsCardTitle: 'Teams I’ve designed for',
 }
 
-export const projects = [
+const studies = [
   {
     slug: 'inclusive', title: 'Inclusive', client: 'R.grid', kind: 'Clinical trial platform', year: '2025',
     category: 'Healthcare',
@@ -58,7 +58,7 @@ export const projects = [
     badge: 'Pre-trial', badgeIcon: 'calendar', icon: 'megaphone', accent: 'lilac', titleColor: '#8fd0d2',
     image: 'inclusive.jpg', hero: 'inclusive-hero.jpg', card: 'inclusive-card.jpg',
     gallery: ['inclusive-g1.jpg', 'inclusive-g2.jpg', 'inclusive-g3.jpg', 'inclusive-g4.jpg'],
-    summary: 'I lead design for Inclusive, where study teams find participants, assess sites and plan budgets before a clinical trial begins.',
+    summary: 'Before a trial begins, teams use Inclusive to find participants, assess sites and plan budgets. I brought those workflows into a shared design system.',
     statement: 'Before a trial starts, teams juggle participant sourcing, site feasibility, budgets and documents across a dozen tools. Inclusive puts them in one place.',
     brief: 'R.grid needed one platform for everything that happens before a clinical trial goes live: participant sourcing, site feasibility, financial planning and document management. Each area had grown its own patterns, so the product was hard to learn and slow to extend.',
     whatIDid: ['Led design across the Inclusive modules.', 'Redesigned site feasibility: map pins with zoom-level labels, classification in the table and a pin selection card.', 'Designed the organisation module and sign-up flow, and the internal admin panel for sales and recruitment.'],
@@ -76,7 +76,7 @@ export const projects = [
     badge: 'In-trial', badgeIcon: 'ribbon', icon: 'document', accent: 'yellow', titleColor: '#2f56d6',
     image: 'trialengine.jpg', hero: 'trialengine-g1.jpg', card: 'trialengine-g1.jpg',
     gallery: ['trialengine-g2.jpg', 'trialengine.jpg'],
-    summary: 'I design clinical operations and quality management workflows across seven regulated modules, including the tools quality teams use to investigate access to trial data.',
+    summary: 'TrialEngine supports live studies across seven regulated modules. I redesigned how quality teams investigate access to trial data.',
     statement: 'Once a trial is live, sites, sponsors and monitors work under audit rules and time pressure. Every screen has to be clear the first time.',
     brief: 'TrialEngine runs live clinical trials: data capture, the trial master file, consent, patient-reported outcomes, randomisation, quality management and finance. Each module has its own compliance rules and its own users, and they all need to feel like one product.',
     whatIDid: ['Designed across the TrialEngine modules, including QMS.', 'Redesigned the access control logs as a KPI dashboard with investigative filters.', 'Designed the site profile tools for physicians and staff, plus account, notification and help screens.'],
@@ -158,7 +158,7 @@ export const projects = [
 
 // image: photo shown behind the row on hover
 export const experience = [
-  { company: 'Research Grid', image: 'inclusive-hero.jpg', role: 'Design Team Lead', dates: 'Feb 2025 - Now', text: 'Redesigning an AI clinical trial platform across Inclusive and TrialEngine - 24+ regulated modules across different design systems.' },
+  { company: 'Research Grid', image: 'inclusive-hero.jpg', role: 'Design Team Lead', dates: 'Feb 2025 - Now', text: 'Redesigning existing modules, designing new ones and shaping the R.grid website. My work spans 24+ regulated modules across Inclusive and TrialEngine.' },
   { company: 'SeeNergy Digital', image: 'navy-g1.jpg', role: 'Lead Product Designer', dates: 'Sep 2023 - Feb 2025', text: 'Led design for public-sector and enterprise products: the Nigerian Navy training system, the Food Security Index and AgriTrade.' },
   { company: 'Omni Agency', image: 'polkadot.jpg', role: 'UX Designer · Contract', dates: 'Apr 2023 - Oct 2025', text: 'Campaign sites for Web3 launches: Polkadot’s campaign that drove 620K users, Slingshot’s $16M token sale and PIP’s 510K gamers.' },
   { company: 'DVerse', image: 'slingshot-g1.jpg', role: 'UX Designer · Contract', dates: 'Dec 2024 - Feb 2025', text: 'Web3 products like Skynet, SPARQ and BasedVC: wallets, tokens and dashboards made clear for non-technical users.' },
@@ -169,7 +169,7 @@ export const experience = [
 // label = text on the card's link (defaults to the project title).
 // name, label, kind, year, linked project slug, accent, icon, optional logo file in /public/img
 export const clients = [
-  { name: 'R.grid', label: 'Inclusive', kind: 'Clinical trial platforms', year: '2025', project: 'inclusive', accent: 'lilac', icon: 'megaphone', logo: 'logos/logo-01.png' },
+  { name: 'R.grid', label: 'R.grid', kind: 'Clinical trial platforms', year: '2025', project: 'inclusive', accent: 'lilac', icon: 'megaphone', logo: 'logos/logo-01.png' },
   { name: 'SeeNergy Digital', label: 'Food Security Index', kind: 'Public-sector dashboard', year: '2024', project: 'food-security-index', accent: 'pink', icon: 'picture', logo: 'logos/logo-02.png' },
   { name: 'Nigerian Navy', label: 'Training system', kind: 'Training management system', year: '2024', project: 'nigerian-navy-tms', accent: 'blue', icon: 'book', logo: 'logos/logo-03.png' },
   { name: 'DVerse', label: '', kind: 'Web3 products', year: '2024–25', project: '', accent: 'green', icon: 'laptop', logo: 'logos/logo-04.png' },
@@ -240,4 +240,20 @@ export const work = {
   intro: 'At Research Grid, I lead design across Inclusive and TrialEngine, spanning 24+ regulated modules.',
 }
 
-export const getProject = (slug) => projects.find((p) => p.slug === slug)
+// Keep the original deep links for each part of the same engagement.
+export const getProject = (slug) => studies.find((p) => p.slug === slug)
+export const rgrid = {
+  slug: 'inclusive',
+  image: getProject('inclusive').image,
+  accent: getProject('inclusive').accent,
+  client: 'Research Grid',
+  category: 'Healthcare',
+  platform: 'Web apps and website',
+  title: 'R.grid',
+  kind: 'Clinical trial software',
+  year: '2025 – present',
+  summary: 'As design team lead at Research Grid, I overhaul existing interfaces, design new modules for Inclusive and TrialEngine, and shape the company website.',
+  statement: 'One design system connects pre-trial planning in Inclusive with clinical operations in TrialEngine.',
+  sections: ['inclusive', 'trialengine'].map(getProject),
+}
+export const projects = [rgrid, ...studies.filter(study => !rgrid.sections.includes(study))]

@@ -894,3 +894,19 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
   .cs-pu__col, .cs-role__card, .cs-opp, .cs-leads { padding: 18px; }
   .cs-results, .cs-metrics__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
 }
+
+/* Two product chapters share the R.grid engagement and retain their own URLs. */
+.cs-products { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; margin: 28px var(--pad); }
+.cs-products nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.cs-products nav a { display: block; padding: 12px; color: #555; border-bottom: 3px solid transparent; }
+.cs-products nav a[aria-current] { color: var(--ink); border-color: var(--b); font-weight: 600; }
+.cs-products p { max-width: 62ch; font-size: 17px; line-height: 1.55; }
+.cs-products > a { text-decoration: underline; text-underline-offset: 4px; }
+.cs-continue { display: flex; gap: 12px; align-items: center; padding: 32px var(--pad); font: 600 clamp(20px, 2vw, 30px)/1.25 var(--f-round); }
+.cs-continue:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+  .cs-products { grid-template-columns: 1fr; gap: 16px; }
+  .cs-products nav a { flex: 1; text-align: center; }
+}
+.casehead__title { container-type: inline-size; min-width: 0; }
+.casehead .giant--case { font-size: min(15cqi, 14vw, 150px); }

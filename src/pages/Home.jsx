@@ -168,7 +168,7 @@ function ExpRows() {
 }
 
 export default function Home({ ready }) {
-  const featured = useMemo(() => home.featured.map(getProject).filter(Boolean), [])
+  const featured = useMemo(() => projects.filter(p => home.featured.includes(p.slug)), [])
   return (
     <>
       <section className="hero" aria-label="Introduction">
@@ -177,7 +177,7 @@ export default function Home({ ready }) {
       </section>
 
       <section className="tiles" aria-label="Selected work">
-        {featured.map((p, i) => <Tile key={p.slug} p={p} wide={i === 0 || i === 3} />)}
+        {featured.map((p, i) => <Tile key={p.slug} p={p} wide={i === 0} />)}
         <ViewAll />
       </section>
 

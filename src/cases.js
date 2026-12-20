@@ -32,7 +32,7 @@ export const cases = {
     },
     role: {
       title: 'Design team lead',
-      summary: 'I lead design across Inclusive. I set the direction for the pre-trial modules and own the shared patterns they are built on.',
+      summary: 'I lead the redesign of existing pre-trial workflows and design new modules. My work also covers the R.grid website UI.',
       did: [
         'I audited every table, filter, drawer and form across the modules and merged them into one shared set.',
         'I redesigned site feasibility: map pins with zoom-level labels, site classification in the table and a pin selection card.',
@@ -93,7 +93,7 @@ export const cases = {
     },
     role: {
       title: 'Design team lead',
-      summary: 'I design across the TrialEngine modules, including QMS, and keep them consistent with Inclusive.',
+      summary: 'I redesign existing modules and design new ones for clinical operations and quality management. I keep those workflows consistent with Inclusive.',
       did: [
         'I redesigned the access control logs as a KPI dashboard with investigative filters.',
         'I designed the site profile tools that bring physician and staff details together.',
