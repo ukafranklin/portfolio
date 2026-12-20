@@ -84,6 +84,23 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .isl__nav a { display: inline-block; font: 600 34px/1.15 var(--f-round); letter-spacing: -.05em; color: #8c8c8c; transition: color .2s, transform .25s var(--ease); }
 .isl__nav a:hover, .isl__nav a.is-current { color: #fff; }
 .isl__nav a:hover { transform: translateX(6px); }
+.isl__nav a.is-current { position: relative; transform: translateX(18px); }
+.isl__nav a.is-current::before { content: ''; position: absolute; left: -18px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.isl__roll { display: grid; height: 1.25em; line-height: 1.25; overflow: hidden; }
+.isl__roll span { grid-area: 1 / 1; }
+.isl__roll span + span { transform: translateY(100%); }
+.isl__menu-btn[aria-expanded=true] .isl__roll span,
+.isl__talk:is(:hover, :focus-visible) .isl__roll span { transform: translateY(-100%); }
+.isl__menu-btn[aria-expanded=true] .isl__roll span + span,
+.isl__talk:is(:hover, :focus-visible) .isl__roll span + span { transform: translateY(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .isl__roll span { transition: transform .5s var(--ease); }
+  .isl__talk .isl__roll span { transition-duration: .55s; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .isl__bar { transition: min-height .35s cubic-bezier(.2, 1.5, .4, 1); }
+  .isl__bar:hover { min-height: 56px; }
+}
 .isl__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 16px; padding: 12px 0; border-top: 1px solid #262626; font-size: 13px; color: #a3a3a3; }
 .isl__socials { display: flex; gap: 12px; margin-left: auto; }
 .isl__socials a:hover { color: #fff; }
@@ -317,7 +334,18 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .isl__ctx em { white-space: nowrap; min-width: 0; }
 .isl__label, .isl__id { min-width: 0; }
 .isl__talk { white-space: nowrap; flex: none; }
-@media (max-width: 700px) { .isl__ctx { max-width: calc(100vw - 150px); } }
+@media (min-width: 810px) {
+  .isl__ctx { max-width: 300px; }
+  .isl[data-expanded] .isl__ctx { max-width: 210px; }
+  /* Keep the dots stationary as the pointer crosses cards or leaves the grid. */
+  .isl[data-work] .isl__label { width: 176px; height: 38px; }
+  .isl[data-case] .isl__label { width: 210px; }
+  .isl[data-work] .isl__label-in { height: 38px; }
+  .isl[data-work] .isl__ctx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; line-height: 1.15; text-align: left; max-width: 100%; }
+  .isl[data-work] .isl__ctx em { font-size: 13px; }
+}
+.isl__ctx b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { .isl__ctx { max-width: calc(100vw - 180px); } }
 /* clients on tablet: card gets its own full-width row, tiles flow beneath it */
 @media (max-width: 1100px) {
   .clients__grid { grid-template-rows: minmax(300px, auto); }
