@@ -14,10 +14,7 @@ function Tile({ p, wide }) {
       <img src={img(p.image)} alt="" loading="lazy" decoding="async" />
       <div className="tile__cap">
         <div className="tile__sticky">
-          <span className="tile__meta">{p.kind} <i>▪</i> {p.year}</span>
           <h2 className="tile__title">{p.title}</h2>
-          <span className="tile__scope">{p.scope}</span>
-          <span className="tile__role">{p.role} · {p.client}</span>
           <span className="case-link">View case study <Arrow size={18} /></span>
         </div>
       </div>
