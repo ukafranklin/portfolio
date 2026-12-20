@@ -172,6 +172,42 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .call__time b { display: inline-flex; }
 .call__bars i { transform-origin: left center; }
 
+@media (min-width: 1101px) {
+  .contact { grid-template-columns: 1fr 1.34fr; padding-inline: 2.5vw; }
+  .contact__left { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+  .copy b { font-size: 18px; font-weight: 600; }
+  .copy { min-width: 266px; }
+}
+@media (min-width: 701px) {
+  .contact__grid { container-type: inline-size; }
+  .profile { overflow: hidden; justify-content: flex-end; padding: 20px; gap: 18px; }
+  .profile__avatar { width: min(90%, 184px); margin: auto auto 0; }
+  .profile__avatar::before { background: #ae9ee4; }
+  .profile .profile__avatar img { position: absolute; bottom: 3%; width: 112%; max-width: none; transition: translate .3s ease; }
+  .profile.is-on .profile__avatar img { translate: 0 12%; }
+  .profile__text b { font-size: 15px; }
+  .profile .round { width: 36px; height: 36px; bottom: 20px; right: 20px; }
+  .note__text { max-width: none; font-size: clamp(18px, 2.85cqw, 21px); font-weight: 500; line-height: 1.45; letter-spacing: -.015em; }
+  .note__time { font-size: 16px; color: var(--lilac); }
+  .call { position: relative; }
+  .call__row { align-items: flex-end; }
+  .call__time { padding-bottom: 20px; }
+  .call__step { gap: 5px; }
+  .call__step button { width: 40px; height: 40px; }
+  .call__step svg { width: 16px; height: 16px; }
+  .call .btn { height: 56px; padding-inline: 28px; font-weight: 500; }
+  .call__bars { position: absolute; bottom: 20px; left: 20px; }
+  .call__bars i { width: 31px; height: 6px; }
+  @container (width < 660px) {
+    .call__row { gap: 8px; }
+    .call .btn { padding-inline: 16px; }
+    .call__time b { font-size: 48px; }
+    .call__bars i { width: 24px; }
+    .profile { padding: 14px; }
+    .profile .round { right: 10px; }
+  }
+}
+
 /* --------------------------------------------------------------------------
    Footer
    -------------------------------------------------------------------------- */
