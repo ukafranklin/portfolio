@@ -5,7 +5,7 @@ export const archive = [
     category: 'Enterprise and public sector', platform: 'Mobile app, website and admin dashboard',
     accent: 'lilac', image: 'archive/datanexi-0.png',
     summary: 'I designed the mobile app, website and admin dashboard for DataNexi. The challenge was to connect the person collecting data in the field with the team interpreting it.',
-    statement: 'How does a response collected on a phone become an insight a team can use?',
+    statement: 'Collecting data in the field and following project progress in real time.',
     detail: {
       variant: 'bento', brand: '#6951D0', duration: '20 weeks · 2023',
       business: {
@@ -36,7 +36,7 @@ export const archive = [
     category: 'Enterprise and public sector', platform: 'Mobile apps, website and dashboards',
     accent: 'yellow', image: 'archive/motion365-0.jpg',
     summary: 'I designed the experience for businesses booking advertising on vehicles, drivers managing campaigns on the road and administrators overseeing the platform.',
-    statement: 'Once an ad leaves the depot, how does the advertiser know where it goes?',
+    statement: 'Tracking vehicle advertising campaigns from booking to the road.',
     detail: {
       variant: 'split', brand: '#574090', duration: '12 weeks · 2024',
       business: {
@@ -63,7 +63,7 @@ export const archive = [
     slug: 'tempo', title: 'Tempo', kind: 'Football community app', year: '2021',
     category: 'Apps and websites', platform: 'Mobile app', accent: 'pink', image: 'archive/tempo-0.png',
     summary: 'I designed Tempo around the way fans follow a match, from predicting the result before kick-off to checking the score and discussing the game with other supporters.',
-    statement: 'A live score tells fans what happened. What did everyone think would happen?',
+    statement: 'Following live scores and comparing predictions with other football fans.',
     detail: {
       variant: 'dark', brand: '#ED5B1F', duration: '14 weeks · 2021',
       business: {
@@ -90,7 +90,7 @@ export const archive = [
     slug: 'adebayo-adeleke', title: 'Adebayo Adeleke', kind: 'Consulting website', year: '2022',
     category: 'Apps and websites', platform: 'Responsive website', accent: 'blue', image: 'archive/adebayo-adeleke-0.png',
     summary: 'I designed a responsive website for Adebayo Adeleke, bringing his consulting services, writing and events on leadership and supply chain management into one place.',
-    statement: 'How can readers move from an expert’s writing to the right consulting service?',
+    statement: 'Connecting readers with consulting services, events and publications.',
     detail: {
       variant: 'split', brand: '#0345F5', duration: '6 weeks · 2022',
       business: {
