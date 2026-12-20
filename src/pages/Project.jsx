@@ -1,15 +1,15 @@
+import { projectTheme } from '../lib/projectTheme.js'
 import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { projects, getProject, rgrid } from '../content.js'
 import { getCase } from '../cases.js'
 import { templateFor } from '../case-templates.js'
-import { brandVars } from '../lib/brand.js'
 import { ChapterBar } from '../components/ChapterBar.jsx'
 import { Mockup } from '../components/Mockups.jsx'
 import { GiantTitle } from './Work.jsx'
 import NotFound from './NotFound.jsx'
-import { Reveal, WordReveal, Stagger, riseChild, Icon, Arrow, img, pad2, EASE, useIslandSection, accentVars, ACC } from '../lib/motion.jsx'
+import { Reveal, WordReveal, Stagger, riseChild, Icon, Arrow, img, pad2, EASE, useIslandSection } from '../lib/motion.jsx'
 
 function Parallax({ src, className, alt = '', strength = 0.12, eager }) {
   const ref = useRef(null)
@@ -66,7 +66,6 @@ export default function Project() {
   const project = grouped ? rgrid : p
   const pos = projects.indexOf(project)
   const next = projects[(pos + 1) % projects.length]
-  const acc = ACC[p.accent] ? p.accent : 'lilac'
   const meta = [
     [grouped ? 'Employer' : p.slug === 'rembot' ? 'University' : 'Client', p.client], ['Role', c?.role?.title || p.role], ['Timeline', c?.duration || p.year], ['Platform', project.platform], ['Type', project.kind],
   ].filter((m) => m[1])
@@ -74,7 +73,7 @@ export default function Project() {
   const num = (id) => pad2(items.findIndex((x) => x.id === id) + 1)
 
   return (
-    <article className={`case cs cs--${templateFor(c?.variant)}`} ref={ref} key={p.slug} style={{ ...accentVars(acc), ...brandVars(c?.brand) }}>
+    <article className={`case cs cs--${templateFor(c?.variant)}`} ref={ref} key={p.slug} style={projectTheme(p)}>
       <header className="pagehead casehead">
         <motion.p className="casehead__nav" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: EASE }}>
           <Link className="pill" to="/work">← All work</Link> <span>{pad2(pos + 1)}<i>/{pad2(projects.length)}</i></span>
@@ -229,7 +228,7 @@ export default function Project() {
         </Link>
       )}
 
-      <section className="next" style={accentVars(next.accent)}>
+      <section className="next" style={projectTheme(next)}>
         <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.9, ease: EASE }}>
           <Link to={`/work/${next.slug}`} className="next__card" data-cursor="view" data-cursor-label="Next">
             <motion.span className="next__text" initial="rest" whileHover="hover" animate="rest">
