@@ -274,8 +274,8 @@ export const cases = {
       ],
     },
     role: {
-      title: 'Senior product designer',
-      summary: 'I designed RouteWatche end to end, from first wireframes to the app store launch.',
+      title: 'Sole product designer',
+      summary: 'As the sole designer, I worked with the founders and developers from the first wireframes through the iOS and Android launch.',
       did: [
         'I wireframed the tracking and alert journeys and tested them with early users.',
         'I designed the iOS and Android apps and the live tracking dashboard.',
@@ -308,8 +308,8 @@ export const cases = {
     },
     mockups: [
       { kind: 'phone', caption: 'Driver app: live route, status and one-tap alert',
-        decision: 'Keep help one tap away',
-        rationale: 'I tested the tracking and alert wireframes with early users. Drivers have little time to read, so I kept the route and current status together and made the alert available in one tap.',
+        decision: 'Separate urgent alerts from detailed reports',
+        rationale: 'A driver may need help before they can explain what happened. I gave the SOS alert its own path, with confirmation that the message went to an emergency contact. A separate report lets drivers record the type of incident, its location and what happened.',
       },
       { kind: 'dashboard', caption: 'Operations dashboard: all live journeys',
         decision: 'Follow many journeys at once',
