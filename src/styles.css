@@ -377,11 +377,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-metrics__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap); }
 .cs-metric { display: grid; gap: 14px; align-content: start; padding: 20px 20px 22px; border-radius: var(--r); border: 1px solid var(--line); }
 .cs-metric > span:last-child { font-size: 16px; font-weight: 500; line-height: 1.35; }
-.cs-metric__v { font: 600 clamp(40px, 4vw, 60px)/1 var(--f-round); letter-spacing: -.06em; }
-.cs-metric__v span { font: inherit; }
-.cs-metric.has-value { background: var(--a); color: var(--a-ink); border-color: transparent; }
 .cs-dir { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--a-soft); color: var(--a-ink); }
-.cs-metric.has-value .cs-dir { background: rgba(255,255,255,.55); }
 
 /* 02 my role */
 .cs-role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--gap) clamp(24px, 4vw, 64px); align-items: start; }
@@ -424,7 +420,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap); }
 .cs-result { display: grid; gap: 14px; align-content: start; padding: 20px 20px 24px; border-radius: var(--r); background: var(--grey); }
 .cs-result > span:last-child { font-size: 16px; font-weight: 500; line-height: 1.35; }
-.cs-result.has-value { background: var(--a); color: var(--a-ink); }
+.cs-result.has-value { background: var(--b); color: var(--b-on); }
 .cs-result__v { font: 600 clamp(44px, 4.4vw, 68px)/1 var(--f-round); letter-spacing: -.06em; }
 .cs-result__v span { font: inherit; }
 .cs-check { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--a); color: var(--a-ink); font-weight: 700; }
@@ -658,7 +654,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--bento .cs-ch--product .cs-ch__head, .cs--bento .cs-ch--product .cs-ch__body, .cs--bento .cs-ch--problems .cs-ch__head, .cs--bento .cs-ch--problems .cs-ch__body { grid-column: 1 / -1; }
 .cs--bento .cs-problem, .cs--bento .cs-role { grid-template-columns: 1fr; }
 .cs--bento .cs-metric, .cs--bento .cs-result { background: #fff; border: 0; }
-.cs--bento .cs-metric.has-value, .cs--bento .cs-result.has-value { background: var(--a); }
+.cs--bento .cs-result.has-value { background: var(--a); }
 .cs--bento .cs-pu__col { background: #fff; }
 .cs--bento .cs-pu li { background: #f6f6f4; }
 .cs--bento .cs-did li { padding: 14px 16px; border: 0; border-radius: 12px; background: #fff; margin-bottom: 6px; }
@@ -687,7 +683,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--ledger .cs-ch__n b { background: none; color: var(--ink); font: 400 40px/1 var(--f-mono); padding: 0; }
 .cs--ledger .cs-ch__body { grid-column: 2; }
 .cs--ledger .cs-metric, .cs--ledger .cs-result, .cs--ledger .cs-opp, .cs--ledger .cs-leads, .cs--ledger .cs-pu__col, .cs--ledger .cs-pu li, .cs--ledger .cs-role__card, .cs--ledger .cs-tag, .cs--ledger .cs-shipped li { border-radius: 0; }
-.cs--ledger .cs-metric__v, .cs--ledger .cs-result__v { font-family: var(--f-mono); font-weight: 500; letter-spacing: -.04em; }
+.cs--ledger .cs-result__v { font-family: var(--f-mono); font-weight: 500; letter-spacing: -.04em; }
 .cs--ledger .cs-metrics__grid, .cs--ledger .cs-results { gap: 0; border: 1px solid var(--ink); }
 .cs--ledger .cs-metric, .cs--ledger .cs-result { border: 0; border-right: 1px solid var(--ink); }
 .cs--ledger .cs-pu__col { background: none; border: 1px solid var(--ink); }
@@ -755,7 +751,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 /* mockup sizing: let content decide height; fixed heights only where needed */
 .mk-browser__body { aspect-ratio: auto; }
 .mk--map .mk-browser__body { height: clamp(360px, 38vw, 520px); }
-.mk--landing .mk-browser__body, .mk--sale .mk-browser__body { height: clamp(380px, 36vw, 500px); }
+.mk--landing .mk-browser__body, .mk--sale .mk-browser__body { display: grid; min-height: clamp(380px, 36vw, 500px); }
 .mk-main { padding-bottom: 18px; }
 .mk-feed__row { grid-template-columns: minmax(70px, 110px) 1fr 1.4fr auto; }
 .mk-feed__row > span:first-child { font-family: var(--f-body); font-size: 11px; }
@@ -771,8 +767,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs { --b: var(--a-ink); --b-on: #fff; }
 .cs-cover { background: var(--b); }
 .cs-ch__n b { background: var(--b); color: var(--b-on); }
-.cs-metric.has-value, .cs-result.has-value { background: var(--b); color: var(--b-on); }
-.cs-metric.has-value .cs-dir { background: rgba(255,255,255,.22); color: var(--b-on); }
 .cs-role__card { background: var(--a); }
 .cs-leads .cs-tag, .cs-opp .cs-tag { background: var(--b); color: var(--b-on); }
 .mk-bars i { background: var(--a); }
@@ -792,10 +786,10 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--poster .cs-ch:nth-child(even) .cs-did li p { color: var(--b-on); }
 /* dark: brand glow and brand-coloured highlights that stay readable on black */
 .cs--dark .cs-main { background: radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--b) 45%, transparent), transparent 60%), #0e0e0e; }
-.cs--dark .cs-metric.has-value, .cs--dark .cs-result.has-value { background: var(--a); color: var(--a-ink); }
+.cs--dark .cs-result.has-value { background: var(--a); color: var(--a-ink); }
 .cs--dark .cs-ch__n b { background: var(--a); color: var(--a-ink); }
 /* bento + ledger: brand on value tiles */
-.cs--bento .cs-metric.has-value, .cs--bento .cs-result.has-value { background: var(--b); color: var(--b-on); }
+.cs--bento .cs-result.has-value { background: var(--b); color: var(--b-on); }
 .cs--ledger .cs-main { border-top-color: var(--b); }
 .cs--ledger .cs-ch__n b { background: none; color: var(--b); }
 .cs--split .cs-ch__head .cs-ch__title { color: var(--ink); }

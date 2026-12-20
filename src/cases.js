@@ -9,7 +9,7 @@
 //          text colours from it, so each case study is a colour variation of its template.
 // variant  picks the page template. Five are available (see src/case-templates.js):
 //            split | dark | bento | poster | ledger
-// metrics  dir: 'up' | 'down'. Add `value` only for numbers you can stand behind.
+// metrics  dir: 'up' | 'down'. These are goals. Report numbers in outcome.results only.
 // mockups  coded, illustrative recreations with dummy data (kind: map | dashboard | table | phone |
 //          landing | sale | records | regions | form | profile | system). Wrap two in
 //          { pair: [a, b] } to show them side by side. To use a real screenshot instead, add
@@ -25,9 +25,9 @@ export const cases = {
         'Before a clinical trial can start, a study team has to find participants, choose sites, plan the budget and prepare documents. At most sponsors that work is spread across spreadsheets, email and separate tools. Inclusive exists to bring it into one product, but each of its modules had grown its own way of working, which made it slow to sell, slow to learn and slow to extend.',
       opportunity: 'Make Inclusive feel like one product, so study teams adopt more of it and R.grid can ship new modules faster.',
       metrics: [
-        { label: 'Time to shortlist trial sites', dir: 'down' },
-        { label: 'Modules adopted per client', dir: 'up' },
-        { label: 'Design and build time per new module', dir: 'down' },
+        { label: 'Shorten the time to shortlist sites', dir: 'down' },
+        { label: 'Help clients adopt more modules', dir: 'up' },
+        { label: 'Reduce build time for new modules', dir: 'down' },
       ],
     },
     role: {
@@ -86,9 +86,9 @@ export const cases = {
         'TrialEngine runs live clinical trials across seven regulated modules. Sponsors buy it on the promise of being inspection-ready, but quality teams struggled to answer audit questions quickly, and site staff faced a different layout in every module.',
       opportunity: 'Give reviewers a direct path from a quality indicator to the underlying activity record.',
       metrics: [
-        { label: 'Time to answer an audit question', dir: 'down' },
-        { label: 'Data-entry queries raised at sites', dir: 'down' },
-        { label: 'Modules on shared components', dir: 'up' },
+        { label: 'Answer audit questions faster', dir: 'down' },
+        { label: 'Reduce data entry queries at sites', dir: 'down' },
+        { label: 'Share components across modules', dir: 'up' },
       ],
     },
     role: {
@@ -147,9 +147,9 @@ export const cases = {
         'The Nigerian Navy trains personnel across many courses, but plans, attendance and results were kept in separate records. Leadership had no reliable, current view of who was trained, who was on track and who needed attention.',
       opportunity: 'Give the Navy one training system, so readiness can be reported with confidence and instructors spend less time on paperwork.',
       metrics: [
-        { label: 'Time spent on training admin', dir: 'down' },
-        { label: 'Accuracy of assessment records', dir: 'up' },
-        { label: 'Time to produce a progress report', dir: 'down' },
+        { label: 'Reduce training administration', dir: 'down' },
+        { label: 'Improve assessment accuracy', dir: 'up' },
+        { label: 'Produce progress reports faster', dir: 'down' },
       ],
     },
     role: {
@@ -208,9 +208,9 @@ export const cases = {
         'Government analysts track food security indicators across regions, but the data lived in spreadsheets and static reports. Decision makers got answers late, and reports were out of date soon after they were shared.',
       opportunity: 'A live index that shows what changed and where, so resources reach the right regions sooner.',
       metrics: [
-        { label: 'Time to answer a regional question', dir: 'down' },
-        { label: 'Reports built by hand each week', dir: 'down' },
-        { label: 'Decision makers using the data directly', dir: 'up' },
+        { label: 'Answer regional questions faster', dir: 'down' },
+        { label: 'Reduce manual reporting', dir: 'down' },
+        { label: 'Give decision makers direct access to data', dir: 'up' },
       ],
     },
     role: {
@@ -268,9 +268,9 @@ export const cases = {
         'RouteWatche needed to launch a real-time safety and logistics product that both drivers and operations teams would trust. Drivers needed immediate access to help while operators monitored many journeys.',
       opportunity: 'Launch on iOS, Android and web with an experience simple enough to win early users and keep them.',
       metrics: [
-        { label: 'Early-user retention', dir: 'up' },
-        { label: 'Time to raise an alert', dir: 'down' },
-        { label: 'Launch on both app stores', dir: 'up' },
+        { label: 'Retain early users', dir: 'up' },
+        { label: 'Reduce the time to raise an alert', dir: 'down' },
+        { label: 'Launch on iOS and Android', dir: 'up' },
       ],
     },
     role: {
@@ -329,9 +329,9 @@ export const cases = {
         'A Polkadot launch campaign had a few weeks to turn attention into participation. Unfamiliar terms, wallet setup and a long sequence of steps could discourage people from joining.',
       opportunity: 'Turn social traffic into participants, including people who had never joined a Web3 campaign.',
       metrics: [
-        { label: 'Users reached by the campaign', dir: 'up' },
-        { label: 'Drop-off between landing and joining', dir: 'down' },
-        { label: 'Steps to take part', dir: 'down' },
+        { label: 'Reach more prospective participants', dir: 'up' },
+        { label: 'Reduce drop-off after landing', dir: 'down' },
+        { label: 'Shorten the path to joining', dir: 'down' },
       ],
     },
     role: {
@@ -359,7 +359,7 @@ export const cases = {
       leadsTo: 'Visitors could reach the landing page and still be unsure how to join or whether they had finished.',
     },
     outcome: {
-      summary: 'The campaign reported 620K users. My contribution was the website and participation flow. The figure covers the whole campaign.',
+      summary: 'The campaign reported 620K users across the launch. My work covered the site and the steps from landing to confirmed participation.',
       results: [
         { value: '620K', label: 'Reported campaign users' },
         { label: 'Fewer steps to take part' },
@@ -390,9 +390,9 @@ export const cases = {
         'Slingshot needed to raise funds through a token sale. Buyers commit real money, so any doubt about the product, the numbers or the steps costs the sale directly.',
       opportunity: 'A sale page that earns trust quickly and makes buying simple on launch day.',
       metrics: [
-        { label: 'Reported token sale proceeds', dir: 'up' },
-        { label: 'Buyer questions before purchase', dir: 'down' },
-        { label: 'Failed or abandoned purchases', dir: 'down' },
+        { label: 'Support the fundraising goal', dir: 'up' },
+        { label: 'Resolve questions before purchase', dir: 'down' },
+        { label: 'Reduce abandoned purchases', dir: 'down' },
       ],
     },
     role: {
@@ -420,7 +420,7 @@ export const cases = {
       leadsTo: 'Inconsistent information could leave buyers unsure about the terms or whether their purchase succeeded.',
     },
     outcome: {
-      summary: 'Slingshot reported $16M raised in the token sale. I designed the purchase journey with Omni Agency. The total reflects the sale as a whole.',
+      summary: 'Slingshot’s token sale raised a reported $16M. The website supported the sale by carrying the same terms from the overview through to purchase.',
       results: [
         { value: '$16M', label: 'Reported token sale proceeds' },
         { label: 'One consistent source for every figure' },

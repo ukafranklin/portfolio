@@ -5,7 +5,7 @@ import { EASE, img } from '../lib/motion.jsx'
 // Coded product mockups: illustrative recreations with dummy data.
 // Colours come from the page accent (--a, --a-ink, --a-soft) so each project stays on its own palette.
 
-const rise = (d = 0) => ({ initial: { opacity: 0, y: 14 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.3 }, transition: { duration: 0.6, ease: EASE, delay: d } })
+const rise = (d = 0) => ({ initial: { opacity: 0.7, y: 8 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.05, margin: '100px 0px' }, transition: { duration: 0.32, ease: EASE, delay: Math.min(d, 0.08) } })
 const grow = (d = 0, axis = 'scaleX') => ({ initial: { [axis]: 0 }, whileInView: { [axis]: 1 }, viewport: { once: true, amount: 0.3 }, transition: { duration: 0.9, ease: EASE, delay: d } })
 
 function Browser({ url = 'app', children }) {

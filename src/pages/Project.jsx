@@ -54,8 +54,6 @@ function Chapter({ id, n, title, kicker, project, children }) {
   )
 }
 
-const Dir = ({ dir }) => <span className={`cs-dir is-${dir}`} aria-label={dir === 'up' ? 'Increase' : 'Decrease'}>{dir === 'up' ? '↑' : '↓'}</span>
-
 export default function Project() {
   const { slug } = useParams()
   const p = getProject(slug)
@@ -140,7 +138,7 @@ export default function Project() {
               <Stagger className="cs-metrics__grid" stagger={0.08}>
                 {c.business.metrics.map((m) => (
                   <motion.div key={m.label} className="cs-metric" variants={riseChild()}>
-                    <Dir dir={m.dir} />
+                    <span className="cs-dir" aria-hidden="true">{m.dir === 'up' ? '↑' : '↓'}</span>
                     <span>{m.label}</span>
                   </motion.div>
                 ))}
