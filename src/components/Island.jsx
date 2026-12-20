@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'motion/react'
+import { motion, AnimatePresence, animate, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { site } from '../content.js'
 import { useIsland, useBrief, img, Arrow, SPRING_SOFT } from '../lib/motion.jsx'
 
 const NAV = [
-  { to: '/', label: 'Home', color: '#cdbbff' },
-  { to: '/work', label: 'Works', color: '#ffe36e' },
-  { to: '/about', label: 'About', color: '#ffb3d1' },
+  { to: '/', label: 'Home', color: '#cdbbff', width: 74 },
+  { to: '/work', label: 'Works', color: '#ffe36e', width: 82 },
+  { to: '/about', label: 'About', color: '#ffb3d1', width: 78 },
 ]
 
 const swap = {
@@ -17,15 +17,107 @@ const swap = {
   transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
 }
 
+// Keep both layers mounted. One spring drives width, dot shrink and label reveal.
+function QuickLink({ item, current, expanded, delay, highlighted, onHighlight }) {
+  const label = useRef(null)
+  const progress = useMotionValue(0)
+  const measured = useMotionValue(0)
+  const reduce = useReducedMotion()
+  const compact = current ? 21 : 17
+  const width = useTransform(() => compact + (measured.get() - compact) * progress.get())
+  const dot = useTransform(progress, [0, 1 / 2.6], [1, 0])
+  const scale = useTransform(dot, v => v * (current ? 11 / 7 : 1))
+  const opacity = useTransform(progress, [0.28, 0.78], [0, 1])
+  const textScale = useTransform(progress, [0, 1], [0.86, 1])
+
+  useEffect(() => {
+    const measure = () => measured.set(label.current.offsetWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(label.current)
+    return () => observer.disconnect()
+  }, [measured])
+
+  useEffect(() => {
+    const target = expanded ? 1 : 0
+    if (reduce) {
+      progress.jump(target)
+      return
+    }
+    const animation = animate(progress, target, {
+      type: 'spring', stiffness: 240, damping: 15, delay, restDelta: 0.001,
+    })
+    return () => animation.stop()
+  }, [expanded, delay, progress, reduce])
+
+  return (
+    <motion.div className="isl__link-wrap" style={{ width }}>
+      <Link to={item.to} className="isl__link" aria-current={current ? 'page' : undefined}
+        aria-label={item.label} onPointerEnter={onHighlight} onFocus={onHighlight}>
+        {expanded && highlighted && <motion.span layoutId="isl-pill" className="isl__pill"
+          transition={{ type: 'spring', stiffness: 400, damping: 25 }} />}
+        <motion.i aria-hidden="true" className="isl__dot" style={{ background: item.color, opacity: dot, scale }} />
+        <motion.span ref={label} className="isl__link-text" style={{ minWidth: item.width, opacity, scale: textScale }}>
+          {item.label}
+        </motion.span>
+      </Link>
+    </motion.div>
+  )
+}
+
 export default function Island({ ready }) {
   const { section, hover, status, setStatus } = useIsland()
   const { openBrief } = useBrief()
   const [open, setOpen] = useState(false)
-  const [hot, setHot] = useState(false)
-  const [links, setLinks] = useState(false) // dots expanded into links
+  const [expanded, setExpanded] = useState(false)
+  const [reverse, setReverse] = useState(false)
   const [hovLink, setHovLink] = useState(null)
+  const timer = useRef(null)
+  const sample = useRef(null)
   const ref = useRef(null)
   const loc = useLocation()
+  const active = loc.pathname.startsWith('/work/') ? '/work' : loc.pathname
+
+  function cancelDelay() {
+    clearTimeout(timer.current)
+    timer.current = null
+  }
+
+  function collapse() {
+    cancelDelay()
+    setExpanded(false)
+    setReverse(false)
+    setHovLink(null)
+  }
+
+  function watchDots(e) {
+    if (expanded || e.pointerType !== 'mouse') return
+    const last = sample.current
+    sample.current = { x: e.clientX, time: e.timeStamp }
+    // A quick pass across the island should not open the links.
+    if (last && Math.abs(e.clientX - last.x) / Math.max(1, e.timeStamp - last.time) > 0.35) cancelDelay()
+    if (timer.current !== null) return
+    const rect = ref.current.getBoundingClientRect()
+    const fromRight = e.clientX > rect.left + rect.width / 2
+    timer.current = setTimeout(() => {
+      timer.current = null
+      setReverse(fromRight)
+      setExpanded(true)
+    }, 110)
+  }
+
+  function leaveIsland() {
+    cancelDelay()
+    timer.current = setTimeout(() => {
+      timer.current = null
+      if (!ref.current?.querySelector('.isl__link:focus-visible')) collapse()
+    }, 110)
+  }
+
+  useEffect(() => {
+    collapse()
+    return cancelDelay
+  }, [loc.pathname])
 
   // "Updated" status for a moment after the page appears, then the name
   useEffect(() => {
@@ -60,15 +152,15 @@ export default function Island({ ready }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: ready ? 1 : 0 }}
       transition={{ duration: 0.35, ease: 'easeOut' }}
-      onMouseEnter={() => setHot(true)}
-      onMouseLeave={() => { setHot(false); setLinks(false); setHovLink(null) }}
+      onPointerEnter={cancelDelay}
+      onPointerLeave={leaveIsland}
     >
       <motion.div layout className="isl__shell" transition={SPRING_SOFT} style={{ borderRadius: open ? 24 : 16 }}>
         <motion.div layout="position" className={`isl__bar${ready ? ' is-ready' : ''}`}>
           <button className="isl__id" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="isl-menu" data-cursor="hover">
             <motion.span
               className="isl__avatar"
-              animate={{ backgroundColor: hovLink ? NAV.find((l) => l.to === hovLink).color : '#cdbbff' }}
+              animate={{ backgroundColor: expanded && hovLink ? NAV.find((l) => l.to === hovLink).color : '#cdbbff' }}
               whileHover={{ scale: 1.2, rotate: -12 }}
               transition={{ type: 'spring', stiffness: 400, damping: 15 }}
             ><img src={img('avatar.png')} alt="" /></motion.span>
@@ -78,28 +170,25 @@ export default function Island({ ready }) {
               </AnimatePresence>
             </span>
           </button>
-          <motion.nav layout className={`isl__links${links ? ' is-open' : ''}`} aria-label="Quick links" onMouseEnter={() => setLinks(true)} onFocus={() => setLinks(true)} transition={SPRING_SOFT}>
-            {NAV.map((l, i) => (
-              <motion.div layout key={l.to} className="isl__link-wrap" transition={SPRING_SOFT}>
-                <Link
-                  to={l.to}
-                  className={`isl__link${loc.pathname === l.to ? ' is-current' : ''}`}
-                  onMouseEnter={() => setHovLink(l.to)}
-                  tabIndex={links ? 0 : -1}
-                  aria-label={l.label}
-                >
-                  {links && hovLink === l.to && <motion.span layoutId="isl-pill" className="isl__pill" transition={SPRING_SOFT} />}
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    {links ? (
-                      <motion.span key="t" className="isl__link-text" initial={{ opacity: 0, scale: 0.6, filter: 'blur(4px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 0.6, filter: 'blur(4px)' }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1], delay: i * 0.03 }}>{l.label}</motion.span>
-                    ) : (
-                      <motion.i key="d" className="isl__dot" style={{ background: l.color }} initial={{ scale: 0 }} animate={{ scale: 1, y: hot ? [0, -4, 0] : 0 }} exit={{ scale: 0 }} transition={{ scale: { type: 'spring', stiffness: 500, damping: 25 }, y: { duration: 0.5, delay: i * 0.07 } }} />
-                    )}
-                  </AnimatePresence>
-                </Link>
-              </motion.div>
+          <nav className="isl__links" aria-label="Quick links"
+            onPointerEnter={watchDots} onPointerMove={watchDots}
+            onPointerLeave={() => { cancelDelay(); sample.current = null; setHovLink(null) }}
+            onFocus={e => {
+              if (e.target.matches(':focus-visible')) {
+                cancelDelay()
+                setExpanded(true)
+              }
+            }}
+            onBlur={e => {
+              if (!e.currentTarget.contains(e.relatedTarget) && !ref.current.matches(':hover')) collapse()
+            }}>
+            {NAV.map((item, i) => (
+              <QuickLink key={item.to} item={item} current={active === item.to}
+                expanded={expanded} highlighted={(hovLink || active) === item.to}
+                delay={(reverse ? NAV.length - i - 1 : i) * 0.018}
+                onHighlight={() => setHovLink(item.to)} />
             ))}
-          </motion.nav>
+          </nav>
           <motion.button className="isl__talk" onClick={() => openBrief()} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }} data-cursor="hover">
             <i className="live" />Let’s talk
           </motion.button>

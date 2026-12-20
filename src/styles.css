@@ -73,10 +73,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .isl__ctx em { font-style: normal; font-size: 15px; color: #9c9c9c; overflow: hidden; text-overflow: ellipsis; }
 .isl__upd { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; }
 .isl__check { width: 16px; height: 16px; border-radius: 50%; background: var(--live); display: grid; place-items: center; font-size: 10px; font-style: normal; color: #fff; }
-.isl__dots { display: flex; gap: 5px; padding: 0 2px; }
-.isl__dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--lilac); display: block; }
-.isl__dots i:nth-child(2) { background: var(--yellow); }
-.isl__dots i:nth-child(3) { background: var(--pink); }
 .isl__talk { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px 0 14px; border-radius: 99px; background: #fff; color: var(--ink); font: 500 14px/1 var(--f-body); }
 .isl__menu-btn { display: none; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 14px; border-radius: 99px; background: #262626; font: 500 14px/1 var(--f-body); color: #fff; }
 .burger { display: grid; gap: 4px; }
@@ -243,10 +239,8 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 	.tile__sticky { position: static; }
 }
 @media (max-width: 700px) {
-	.isl__talk, .isl__dots, .isl__links { display: none; }
 	.isl__ctx { max-width: 46vw; }
 	.isl__ctx em { display: none; }
-	.isl__menu-btn { display: inline-flex; }
 	.hero { min-height: 0; padding-top: 58vw; display: block; }
 	.zoom { height: 56vw; }
 	.tile__cap { inset: auto var(--pad) 24px; }
@@ -261,14 +255,18 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .hero__title .hl { pointer-events: auto; }
 
 /* Island quick links (the three dots expand into Home / Works / About) */
-.isl__links { display: flex; align-items: center; gap: 0; padding: 0 2px; }
-.isl__link-wrap { display: flex; }
-.isl__link { position: relative; display: grid; place-items: center; min-width: 12px; height: 36px; border-radius: 99px; color: #9c9c9c; font: 500 15px/1 var(--f-body); }
-.isl__links.is-open .isl__link { padding: 0 14px; }
-.isl__link.is-current, .isl__link:hover { color: #fff; }
-.isl__link-text { position: relative; z-index: 1; white-space: nowrap; }
+.isl__links { display: flex; align-items: center; flex: none; }
+.isl__link-wrap { flex: none; }
+.isl__link { position: relative; display: flex; align-items: center; justify-content: center; height: 36px; overflow: hidden; border-radius: 99px; color: #9c9c9c; font: 500 15px/1 var(--f-body); letter-spacing: -.012em; }
+.isl__link[aria-current], .isl__link:hover, .isl__link:focus-visible { color: #fff; }
+.isl__links:has(.isl__link:hover) .isl__link:not(:hover) { color: #9c9c9c; }
+.isl__link-text { position: relative; text-align: center; flex: none; padding: 0 14px; white-space: nowrap; }
 .isl__pill { position: absolute; inset: 0; border-radius: 99px; background: #262626; }
-.isl__dot { display: block; width: 7px; height: 7px; border-radius: 50%; }
+.isl__dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; }
+@media (max-width: 809px) {
+  .isl__links, .isl__talk { display: none; }
+  .isl__menu-btn { display: inline-flex; }
+}
 
 /* View all: photos behind the words */
 .viewall { position: relative; overflow: hidden; isolation: isolate; }
