@@ -1,3 +1,4 @@
+import { projectTheme } from '../lib/projectTheme.js'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, LayoutGroup, useReducedMotion } from 'motion/react'
@@ -37,7 +38,7 @@ const filters = ['All work', ...categories].map(label => ({
 function Card({ p }) {
   const hover = useIslandHover({ title: p.title, sub: `${p.client} · ${p.kind}` })
   return (
-    <Link to={`/work/${p.slug}`} className="card" data-cursor="view" data-cursor-label="View case" {...hover}>
+    <Link to={`/work/${p.slug}`} style={projectTheme(p)} className="card" data-cursor="view" data-cursor-label="View case" {...hover}>
       <span className="card__media"><img src={img(p.image)} alt="" loading="lazy" decoding="async" /></span>
       <div className="card__details">
         <div>

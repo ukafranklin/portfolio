@@ -117,7 +117,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .tile:hover img { transform: scale(1.04); }
 .tile__cap { position: absolute; inset: clamp(20px, 3vw, 48px) var(--pad); z-index: 1; }
 .tile__sticky { position: sticky; top: calc(50vh - 58px); display: grid; justify-items: start; gap: 8px; max-width: 390px; color: white; }
-.tile .case-link { margin-top: 10px; padding: 0 14px; min-height: 40px; background: white; border-radius: 99px; color: var(--ink); }
+.tile .case-link { margin-top: 10px; padding: 0 14px; min-height: 40px; background: var(--a); border-radius: 99px; color: var(--a-ink); }
 .tile__title { font: 900 clamp(44px, 4.45vw, 64px)/.9 var(--f-cond); text-transform: uppercase; transition: letter-spacing .6s var(--ease); }
 .tile:hover .tile__title { letter-spacing: .02em; }
 .viewall__text { display: inline-flex; align-items: center; gap: 14px; }

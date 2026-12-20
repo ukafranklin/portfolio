@@ -1,16 +1,17 @@
+import { projectTheme } from '../lib/projectTheme.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { home, projects, experience, clients, getProject } from '../content.js'
 import { ZoomStrip, HeroTitle } from '../components/Hero.jsx'
 import StatementCursors from '../components/Cursors.jsx'
-import { Stagger, riseChild, Reveal, WordReveal, Icon, Arrow, img, pad2, useIsland, useIslandActions, useIslandSection, EASE, ACC, accentVars } from '../lib/motion.jsx'
+import { Stagger, riseChild, Reveal, WordReveal, Icon, Arrow, img, pad2, useIsland, useIslandActions, useIslandSection, EASE } from '../lib/motion.jsx'
 
 function Tile({ p, wide }) {
   const ref = useRef(null)
   useIslandSection(ref, { title: p.title, sub: p.kind })
   return (
-    <Link ref={ref} to={`/work/${p.slug}`} className={`tile${wide ? ' tile--wide' : ''}`} data-cursor="view" data-cursor-label="View case">
+    <Link ref={ref} style={projectTheme(p)} to={`/work/${p.slug}`} className={`tile${wide ? ' tile--wide' : ''}`} data-cursor="view" data-cursor-label="View case">
       <img src={img(p.image)} alt="" loading="lazy" decoding="async" />
       <div className="tile__cap">
         <div className="tile__sticky">
@@ -33,6 +34,7 @@ function Clients() {
   const { setHover } = useIslandActions()
   const c = clients[active]
   const proj = c.project ? getProject(c.project) : null
+  const theme = projectTheme(c)
   const pick = (i) => {
     setActive(i)
     const x = clients[i]
@@ -45,7 +47,7 @@ function Clients() {
         <Reveal as="p" className="head__note" delay={0.2}>{home.clientsNote}</Reveal>
       </header>
       <Stagger className="clients__grid" stagger={0.045} onMouseLeave={() => setHover(null)}>
-        <motion.div className="ccard" variants={riseChild()} animate={{ backgroundColor: ACC[c.accent].bg, color: ACC[c.accent].ink }} transition={{ duration: 0.45, ease: EASE }} aria-live="polite">
+        <motion.div className="ccard" variants={riseChild()} animate={{ backgroundColor: theme['--a'], color: theme['--a-ink'] }} transition={{ duration: 0.45, ease: EASE }} aria-live="polite">
           <p className="ccard__title">{home.clientsCardTitle}</p>
           <div className="ccard__logo">
             <AnimatePresence mode="popLayout" initial={false}>
@@ -60,7 +62,7 @@ function Clients() {
                 <div className="ccard__row"><b>{c.name}</b><Icon name={c.icon} size={26} /></div>
                 <div className="ccard__row">
                   <span>{[c.kind, c.year].filter(Boolean).join(', ')}</span>
-                  {proj && <Link className="pill pill--accent" to={`/work/${proj.slug}`} style={accentVars(c.accent)}>See {c.label || proj.title} <Arrow /></Link>}
+                  {proj && <Link className="pill pill--accent" to={`/work/${proj.slug}`} style={theme}>See {c.label || proj.title} <Arrow /></Link>}
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -75,7 +77,7 @@ function Clients() {
               <Tag
                 {...(xp ? { to: `/work/${xp.slug}` } : { type: 'button' })}
                 className={`logo${on ? ' is-active' : ''}`}
-                style={accentVars(x.accent)}
+                style={projectTheme(x)}
                 onMouseEnter={() => pick(i)}
                 onFocus={() => pick(i)}
                 onClick={xp ? undefined : () => pick(i)}
