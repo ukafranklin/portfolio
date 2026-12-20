@@ -1002,3 +1002,12 @@ html:has(.chapter-sheet[open]) { overflow: hidden; }
   .chapter-trigger svg { margin-left: auto; }
   .cbar__prog { bottom: 6px; }
 }
+
+/* Only replace the printed action when the custom pointer can show it. */
+@media (min-width: 810px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-cursor :is(.tile, .card):not(:focus-visible) .case-link { display: none; }
+}
+@media (any-pointer: coarse) {
+  html.has-cursor :is(.tile, .card):not(:focus-visible) .case-link { display: inline-flex; }
+}
+.cursor--view .cursor__blob b { max-width: 60px; white-space: normal; text-align: center; line-height: 1.15; text-wrap: balance; }

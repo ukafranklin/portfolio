@@ -38,7 +38,7 @@ const filters = ['All work', ...categories].map(label => ({
 function Card({ p }) {
   const hover = useIslandHover({ title: p.title, sub: `${p.client} · ${p.kind}` })
   return (
-    <Link to={`/work/${p.slug}`} style={projectTheme(p)} className="card" data-cursor="view" data-cursor-label="View case" {...hover}>
+    <Link to={`/work/${p.slug}`} style={projectTheme(p)} className="card" data-cursor="view" data-cursor-label="View case study" {...hover}>
       <span className="card__media"><img src={img(p.image)} alt="" loading="lazy" decoding="async" /></span>
       <div className="card__details">
         <div>
