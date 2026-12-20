@@ -31,8 +31,10 @@ const COLS = 6
 const ROWS = 36
 
 export function createFabric(canvas) {
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true, powerPreference: 'high-performance', desynchronized: true })
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' })
   if (!gl) return null
+  // Present complete frames on white, including the first frame after a resize.
+  gl.clearColor(1, 1, 1, 1)
   const sh = (type, src) => {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s)
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s))
@@ -88,11 +90,12 @@ export function createFabric(canvas) {
     W = w; H = h
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr)
     gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.clear(gl.COLOR_BUFFER_BIT)
   }
 
   // items: [{ i (texture index), x, y, w, h, zoom }]
   function draw(items, bend, wave, time) {
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.clear(gl.COLOR_BUFFER_BIT)
     gl.uniform2f(U.u_res, W, H); gl.uniform1f(U.u_bend, bend); gl.uniform1f(U.u_wave, wave); gl.uniform1f(U.u_time, time)
     gl.uniform1i(U.u_tex, 0); gl.activeTexture(gl.TEXTURE0)
     for (const it of items) {
