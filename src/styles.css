@@ -405,8 +405,20 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-hero { aspect-ratio: 1392 / 600; margin-top: 0; }
 .cs-visual { margin: 0; }
 .cs-visual > figcaption { margin: 10px var(--pad) 0; color: #555; font-size: 14px; line-height: 1.45; }
-.cs-cover { margin: 0 var(--pad); padding: clamp(16px, 2vw, 32px); border-radius: var(--r); background: var(--a); }
-.cs-cover .mk { max-width: 1100px; margin: 0 auto; }
+.cs-cover { margin: 0 var(--pad); padding: clamp(20px, 2.5vw, 40px) 0; border-radius: var(--r); background: var(--a); }
+/* Keep the opening visual aligned with the metadata table. */
+.cs-cover .mk { width: 100%; }
+.cs-cover .mk__viewport:not([tabindex]) .mk__img {
+  aspect-ratio: 2.2;
+  object-fit: cover;
+}
+.cs-cover .mk--map .mk-browser__body { height: clamp(340px, 33vw, 460px); }
+@container screen-view (max-width: 1000px) {
+  .cs-cover .mk--map .mk-browser__body { height: auto; }
+}
+@media (max-width: 700px) {
+  .cs-cover .mk__viewport:not([tabindex]) .mk__img { aspect-ratio: 16 / 10; }
+}
 
 .cs-main { display: grid; padding: clamp(16px, 2vw, 32px) 0 clamp(24px, 3vw, 48px); }
 .cs-ch { padding: clamp(32px, 3.5vw, 60px) var(--pad); scroll-margin-top: 90px; }
@@ -472,7 +484,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-result__v { font: 600 clamp(44px, 4.4vw, 68px)/1 var(--f-round); letter-spacing: -.06em; }
 .cs-result__v span { font: inherit; }
 .cs-check { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--a); color: var(--a-ink); font-weight: 700; }
-.cs .next { margin-top: 0; padding-top: clamp(16px, 2vw, 32px); }
+.cs .next { margin-top: 0; padding-block: clamp(36px, 5vw, 80px); }
 
 /* ---------------- mockups ---------------- */
 .mk { margin: 0; display: grid; gap: 12px; min-width: 0; container: mockup / inline-size; }
@@ -481,7 +493,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .mk__tools { display: none; }
 @container mockup (max-width: 1000px) {
   .mk__tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font: 500 14px/1.4 var(--f-body); }
-  .cs-cover .mk__tools { color: var(--b-on); }
+  .cs-cover .mk__tools { color: var(--b-on); padding-inline: 12px; }
   .mk__tools button { border-radius: 99px; padding: 0 16px; min-height: 44px; background: var(--white); color: var(--ink); border: 1px solid var(--line); }
   .mk__viewport { overflow-x: auto; overscroll-behavior-x: contain; }
   .mk__viewport:focus-visible { outline: 2px solid currentColor; }
@@ -774,7 +786,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
   .cs-meta > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cs-pu { grid-template-columns: 1fr; }
   .cs-funnel { display: none; }
-  .cs-cover { padding: 12px; }
+  .cs-cover { padding-block: 16px; }
   .cs--dark .cs-main { margin-left: 0; margin-right: 0; border-radius: 0; }
   .cs--bento .cs-main { padding-left: 0; padding-right: 0; }
   .cs--bento .cs-ch { border-radius: 0; }
@@ -1014,7 +1026,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--poster .cs-ch--product .mk__frame { background: var(--a); }
 .cs--ledger .cs-ch__head { margin-bottom: 0; }
 .cs .next__statement { text-wrap: pretty; }
-.next__text { min-width: 0; }
+.next__text { min-width: 0; padding: clamp(20px, 2.2vw, 32px); }
 .next__meta { flex-wrap: wrap; }
 .next__title { font-size: clamp(32px, 4.5vw, 68px); line-height: 1.02; text-wrap: balance; }
 @media (860px < width <= 1100px) {
@@ -1034,7 +1046,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 }
 @media (max-width: 640px) {
   .next__text { min-height: clamp(252px, 740px - 125vw, 340px); }
-  .next__text { padding: 16px 12px 20px; gap: 12px; }
+  .next__text { padding: 20px 16px; gap: 12px; }
   .next__badge { display: none; }
   .cs .next__statement { text-wrap: wrap; }
 }
