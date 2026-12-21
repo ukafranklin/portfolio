@@ -31,11 +31,13 @@ function Section({ label, className, id, children }) {
 
 function Clients() {
   const [active, setActive] = useState(0)
+  const [previewing, setPreviewing] = useState(false)
   const { setHover } = useIslandActions()
   const c = clients[active]
   const proj = c.project ? getProject(c.project) : null
   const theme = projectTheme(c)
   const pick = (i) => {
+    setPreviewing(true)
     setActive(i)
     const x = clients[i]
     setHover({ title: x.name, sub: [x.kind, x.year].filter(Boolean).join(' · ') })
@@ -77,6 +79,8 @@ function Clients() {
               <Tag
                 {...(xp ? { to: `/work/${xp.slug}` } : { type: 'button' })}
                 className={`logo${on ? ' is-active' : ''}`}
+                onMouseLeave={() => setPreviewing(false)}
+                onBlur={() => setPreviewing(false)}
                 style={projectTheme(x)}
                 onMouseEnter={() => pick(i)}
                 onFocus={() => pick(i)}
@@ -84,11 +88,11 @@ function Clients() {
                 aria-pressed={xp ? undefined : on}
               >
                 <AnimatePresence>
-                  {on && xp && (
+                  {previewing && on && xp && (
                     <motion.span className="logo__view" initial={{ opacity: 0, scale: 0.6, y: 6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ type: 'spring', bounce: 0.45, duration: 0.45 }}>View case</motion.span>
                   )}
                 </AnimatePresence>
-                <motion.span className="logo__word" animate={{ y: on && xp ? 10 : 0, opacity: on && xp ? 0.75 : 1 }} transition={{ duration: 0.3, ease: EASE }}>
+                <motion.span className="logo__word" animate={{ y: previewing && on && xp ? 10 : 0, opacity: previewing && on && xp ? 0.75 : 1 }} transition={{ duration: 0.3, ease: EASE }}>
                   {x.logo ? <img className="logo__img" src={img(x.logo)} alt={x.name} loading="lazy" /> : x.name}
                 </motion.span>
               </Tag>
