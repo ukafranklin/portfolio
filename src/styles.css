@@ -67,6 +67,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .isl__avatar img { width: 100%; height: 100%; object-fit: cover; }
 .isl__label { position: relative; display: block; overflow: hidden; height: 28px; }
 .isl__label-in { display: flex; align-items: center; height: 28px; white-space: nowrap; }
+.isl__label-in > button { min-width: 0; }
 .isl__name { font: 700 23px/1 var(--f-round); letter-spacing: -.055em; }
 .isl__ctx { display: flex; gap: 6px; align-items: baseline; max-width: 300px; }
 .isl__ctx b { font-weight: 600; font-size: 15px; }

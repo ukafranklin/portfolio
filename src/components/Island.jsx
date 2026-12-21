@@ -138,6 +138,11 @@ export default function Island({ ready }) {
   }, [open])
 
   const ctx = hover || section
+  const menuToggle = {
+    onClick: () => setOpen((o) => !o),
+    'aria-expanded': open,
+    'aria-controls': 'isl-menu',
+  }
   let label
   if (open) label = { key: 'name', node: <b className="isl__name">{site.shortName}</b> }
   else if (ctx) label = { key: 'c' + ctx.title + ctx.sub, node: <span className="isl__ctx" title={[ctx.title, ctx.sub].filter(Boolean).join(' · ')}><b>{ctx.title}</b>{ctx.sub && <em>{ctx.sub}</em>}</span> }
@@ -160,19 +165,27 @@ export default function Island({ ready }) {
     >
       <motion.div layout className="isl__shell" transition={SPRING_SOFT} style={{ borderRadius: open ? 24 : 16 }}>
         <motion.div layout="position" className={`isl__bar${ready ? ' is-ready' : ''}`}>
-          <button className="isl__id" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="isl-menu" data-cursor="hover">
-            <motion.span
+          <div className="isl__id" data-cursor="hover">
+            <motion.button
               className="isl__avatar"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              {...menuToggle}
               animate={{ backgroundColor: expanded && hovLink ? NAV.find((l) => l.to === hovLink).color : '#cdbbff' }}
               whileHover={{ scale: 1.2, rotate: -12 }}
               transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-            ><img src={img('avatar.png')} alt="" /></motion.span>
+            ><img src={img('avatar.png')} alt="" /></motion.button>
             <span className="isl__label">
               <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span key={label.key} className="isl__label-in" {...swap}>{label.node}</motion.span>
+                <motion.span key={label.key} className="isl__label-in" {...swap}>
+                  {label.key === 'name' ? (
+                    <Link to="/" aria-label={`${site.shortName} — Home`} onClick={() => setOpen(false)}>{label.node}</Link>
+                  ) : (
+                    <button {...menuToggle}>{label.node}</button>
+                  )}
+                </motion.span>
               </AnimatePresence>
             </span>
-          </button>
+          </div>
           <nav className="isl__links" aria-label="Quick links"
             onPointerEnter={watchDots} onPointerMove={watchDots}
             onPointerLeave={() => { cancelDelay(); sample.current = null; setHovLink(null) }}
