@@ -1,50 +1,53 @@
 import { useRef, useState } from 'react'
-import { Arrow, img, pad2 } from '../lib/motion.jsx'
+import { pad2, useIslandSection } from '../lib/motion.jsx'
+import { MockupArt } from './Mockups.jsx'
 
-export function DesignGallery({ images, single = false }) {
-  const dialog = useRef(null)
+export function DesignGallery({ slides, slug, project }) {
+  const section = useRef(null)
+  const track = useRef(null)
   const [index, setIndex] = useState(0)
-  const [zoom, setZoom] = useState(false)
-  const current = images[index]
-  const select = i => {
-    setZoom(false)
-    setIndex((i + images.length) % images.length)
-    dialog.current.querySelector('.design-view')?.scrollTo(0, 0)
+  useIslandSection(section, { title: project, sub: 'Product gallery' })
+  const last = slides.length - 1
+  const current = slides[index]
+
+  function goTo(i) {
+    const el = track.current
+    el.scrollTo({ left: Math.max(0, Math.min(i, last)) * el.clientWidth })
   }
-  const open = i => {
-    select(i)
-    dialog.current.showModal()
+
+  function onKeyDown(event) {
+    const keys = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: last }
+    if (!Object.hasOwn(keys, event.key)) return
+    event.preventDefault()
+    goTo(keys[event.key])
   }
+
   return (
-    <>
-      {single ? <button className="pill design-jump" onClick={() => open(0)}>View design <Arrow size={16} /></button> : (
-        <div className="design-grid">
-          {images.map(({ image, width, height, caption }, i) => (
-            <button key={image} onClick={() => open(i)} aria-label={`Enlarge ${caption}`}>
-              <img src={img(image)} width={width} height={height} loading="lazy" alt="" />
-              <span>{caption} <Arrow size={16} /></span>
-            </button>
-          ))}
-        </div>
-      )}
-      <dialog ref={dialog} className="design-dialog" data-lenis-prevent="" aria-label="Design viewer"
-        onKeyDown={e => {
-          if (e.key === 'ArrowLeft') select(index - 1)
-          if (e.key === 'ArrowRight') select(index + 1)
+    <section id="designs" ref={section} tabIndex={-1} className="cs-ch design-gallery"
+      aria-labelledby="gallery-title" aria-roledescription="carousel">
+      <header>
+        <h2 id="gallery-title" className="cs-ch__title">Product gallery</h2>
+        {last > 0 && <div className="design-nav">
+          <span>{pad2(index + 1)} / {pad2(slides.length)}</span>
+          <button aria-label="Previous design" disabled={!index} onClick={() => goTo(index - 1)}>←</button>
+          <button aria-label="Next design" disabled={index === last} onClick={() => goTo(index + 1)}>→</button>
+        </div>}
+      </header>
+      <div className="design-track" ref={track} tabIndex={last ? 0 : undefined}
+        role="group" aria-label="Product screens" onKeyDown={onKeyDown}
+        onScroll={e => {
+          const el = e.currentTarget
+          setIndex(Math.min(last, Math.max(0, Math.round(el.scrollLeft / el.clientWidth))))
         }}>
-        <div className="design-controls">
-          <button onClick={() => dialog.current.close()}>Close ×</button>
-          <button onClick={() => setZoom(!zoom)}>{zoom ? 'Fit image' : 'Zoom in'}</button>
-        </div>
-        <div className="design-view" tabIndex={0}>
-          <img className={zoom ? 'is-zoomed' : ''} src={img(current.image)} alt={current.caption} loading="lazy" />
-        </div>
-        <div className="design-controls">
-          {images.length > 1 && <button aria-label="Previous design" onClick={() => select(index - 1)}>←</button>}
-          <span aria-live="polite">{pad2(index + 1)} / {pad2(images.length)} · {current.caption}</span>
-          {images.length > 1 && <button aria-label="Next design" onClick={() => select(index + 1)}>→</button>}
-        </div>
-      </dialog>
-    </>
+        {slides.map((m, i) => (
+          <div key={m.image || i} className="design-slide" aria-hidden={i !== index}>
+            <MockupArt m={m} slug={slug} />
+          </div>
+        ))}
+      </div>
+      <p aria-live="polite" aria-atomic="true">
+        {current.caption}{!current.image && ' · Illustrative recreation with dummy data'}
+      </p>
+    </section>
   )
 }

@@ -469,10 +469,18 @@ export function Mockup({ slug, m }) {
   return <Screen slug={slug} m={m} />
 }
 
-function Screen({ slug, m }) {
-  const [expanded, setExpanded] = useState(false)
+export function MockupArt({ slug, m }) {
   const d = pick(slug)
   const C = KINDS[m.kind]
+  return (
+    <div className="mk__stage">
+      {m.image ? <img className="mk__img" src={img(m.image)} alt={m.alt || m.caption || ''} width={m.width} height={m.height} loading="lazy" /> : C ? <C d={d} variant={m.variant} /> : null}
+    </div>
+  )
+}
+
+function Screen({ slug, m }) {
+  const [expanded, setExpanded] = useState(false)
   return (
     <figure className={`mk mk--${m.kind || 'artwork'}`}>
       <div className="mk__frame">
@@ -487,9 +495,7 @@ function Screen({ slug, m }) {
         </div>
         <div className="mk__viewport" tabIndex={expanded ? 0 : undefined}
           role={expanded ? 'region' : undefined} aria-label={expanded ? m.caption || 'Product preview' : undefined}>
-          <div className="mk__stage">
-            {m.image ? <img className="mk__img" src={img(m.image)} alt={m.alt || m.caption || ''} loading="lazy" /> : C ? <C d={d} variant={m.variant} /> : null}
-          </div>
+          <MockupArt slug={slug} m={m} />
         </div>
       </div>
       {m.caption && <figcaption>{m.caption}{!m.image && <span>Illustrative recreation with dummy data</span>}</figcaption>}
