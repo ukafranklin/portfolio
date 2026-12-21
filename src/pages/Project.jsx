@@ -120,9 +120,6 @@ export default function Project() {
       {c?.mockups?.[0] ? (
         <figure className="cs-visual">
           <Mockup slug={p.slug} m={c.mockups[0].image ? { image: p.image, kind: 'artwork', alt: p.title + ' project artwork' } : { ...c.mockups[0], caption: null }} />
-          <figcaption>
-            {c.mockups[0].image ? 'Original project artwork and design mockups.' : 'Illustrative interface recreation with dummy data.'}
-          </figcaption>
         </figure>
       ) : (
         <Parallax src={p.hero} className="bigimg cs-hero" alt={p.title} eager />

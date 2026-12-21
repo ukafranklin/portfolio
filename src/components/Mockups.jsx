@@ -498,7 +498,7 @@ function Screen({ slug, m }) {
           <MockupArt slug={slug} m={m} />
         </div>
       </div>
-      {m.caption && <figcaption>{m.caption}{!m.image && <span>Illustrative recreation with dummy data</span>}</figcaption>}
+      {m.caption && <figcaption>{m.caption}</figcaption>}
     </figure>
   )
 }
