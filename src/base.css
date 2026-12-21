@@ -602,7 +602,7 @@ ul, ol { padding: 0; list-style: none; }
 .kpi.is-in .kpi__bar i, .no-js .kpi__bar i { width: var(--w); }
 
 .next { padding: clamp(72px, 9vw, 120px) var(--pad) 0; }
-.next__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); background: var(--a); color: var(--a-ink); border-radius: var(--r); padding: 4px; }
+.next__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); background: var(--a); color: var(--a-ink); border-radius: var(--r); padding: clamp(16px, 2.25vw, 36px); }
 .next__text { display: flex; flex-direction: column; gap: 14px; padding: 16px 18px 18px; }
 .next__top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
 .next__top i { font-style: normal; opacity: .5; }
@@ -685,7 +685,7 @@ body.locked { overflow: hidden; }
 
 @media (max-width: 860px) {
 	.next__card { grid-template-columns: minmax(0, 1fr); }
-	.next__text { min-height: 260px; }
+	.next__text { min-height: 260px; padding: 24px 0 0; }
 	.next__media { order: -1; }
 	.head { flex-direction: column; align-items: flex-start; gap: 8px; }
 	.head__note { text-align: left; }
