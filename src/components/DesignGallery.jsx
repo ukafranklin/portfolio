@@ -46,7 +46,7 @@ export function DesignGallery({ slides, slug, project }) {
         ))}
       </div>
       <p aria-live="polite" aria-atomic="true">
-        {current.caption}{!current.image && ' · Illustrative recreation with dummy data'}
+        {current.caption}
       </p>
     </section>
   )

@@ -404,7 +404,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-meta dd { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.35; }
 .cs-hero { aspect-ratio: 1392 / 600; border-radius: 0; }
 .cs-visual, .cs-hero { margin: clamp(20px, 2.25vw, 36px) 0 0; }
-.cs-visual > figcaption { margin: 10px var(--pad) 0; color: #555; font-size: 14px; line-height: 1.45; }
 .cs-visual .mk__img, .cs-visual .mk-browser { border-radius: 0; border: 0; box-shadow: none; }
 .cs-visual .mk__viewport:not([tabindex]) .mk__img {
   aspect-ratio: 2.2;
@@ -498,7 +497,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
   .mk__viewport[tabindex] .mk__stage { width: 1100px; zoom: 1.2; }
 }
 .mk figcaption { font: 400 12px/1.4 var(--f-mono); color: var(--muted); }
-.mk figcaption span { display: block; margin-top: 4px; }
 .mk__img { width: 100%; border-radius: 12px; display: block; }
 .mk-browser { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 24px 60px -20px rgba(14,14,14,.25); border: 1px solid rgba(14,14,14,.08); font-family: var(--f-body); color: #1a1a1a; }
 .mk-browser__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #f4f4f2; border-bottom: 1px solid #e9e9e6; }
@@ -937,7 +935,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
   .cs-lead, .cs-role__sum, .cs-opp p, .cs-leads p { font-size: 19px; line-height: 1.45; }
   .cs-lead--out { font-size: 22px; }
   .cs-meta dd { overflow-wrap: anywhere; }
-  .cs-visual > figcaption, .mk figcaption { font: 400 14px/1.5 var(--f-body); }
+  .mk figcaption { font: 400 14px/1.5 var(--f-body); }
   .cs-pu__col, .cs-role__card, .cs-opp, .cs-leads { padding: 18px; }
   .cs-leads { justify-items: start; text-align: left; }
   .cs-results, .cs-metrics__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
@@ -1008,7 +1006,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .mk__tools button { display: inline-flex; align-items: center; gap: 6px; }
 .mk:not(.mk--phone) .mk__tools button[aria-pressed="false"]::after { content: ''; position: absolute; inset: 0; z-index: 1; cursor: zoom-in; }
 .mk figcaption { font: 500 15px/1.45 var(--f-body); color: inherit; }
-.mk figcaption span { font-size: 14px; font-weight: 400; opacity: .8; }
 .cs--split .cs-ch__head { align-self: start; }
 .cs--dark .cs-ch { border-bottom-color: rgba(255,255,255,.24); }
 .cs--dark .cs-main .mk__frame { background: color-mix(in srgb, var(--b) 28%, #242424); border: 1px solid #ffffff26; }
