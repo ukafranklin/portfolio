@@ -402,8 +402,8 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-meta > div { background: var(--white); padding: 14px 16px 16px; display: grid; gap: 6px; align-content: start; }
 .cs-meta dt { font: 400 11px/1.4 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .cs-meta dd { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.35; }
-.cs-hero { aspect-ratio: 1392 / 600; margin: 0; border-radius: 0; }
-.cs-visual { margin: 0; }
+.cs-hero { aspect-ratio: 1392 / 600; border-radius: 0; }
+.cs-visual, .cs-hero { margin: clamp(20px, 2.25vw, 36px) 0 0; }
 .cs-visual > figcaption { margin: 10px var(--pad) 0; color: #555; font-size: 14px; line-height: 1.45; }
 .cs-visual .mk__img, .cs-visual .mk-browser { border-radius: 0; border: 0; box-shadow: none; }
 .cs-visual .mk__viewport:not([tabindex]) .mk__img {
@@ -482,7 +482,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-result__v { font: 600 clamp(44px, 4.4vw, 68px)/1 var(--f-round); letter-spacing: -.06em; }
 .cs-result__v span { font: inherit; }
 .cs-check { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--a); color: var(--a-ink); font-weight: 700; }
-.cs .next { margin-top: 0; padding-block: clamp(36px, 5vw, 80px); }
+.cs .next { margin-top: 0; padding-block: 0; }
 
 /* ---------------- mockups ---------------- */
 .mk { margin: 0; display: grid; gap: 12px; min-width: 0; container: mockup / inline-size; }
