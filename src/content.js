@@ -189,36 +189,24 @@ export const clients = [
 ]
 
 export const about = {
-  heroTitle: 'A product designer for software where mistakes are expensive.',
-  heroIntro: 'I’m Franklin, a lead product designer in Manchester. For 5+ years I’ve designed data-heavy tools for clinical trials, defence, the public sector and Web3.',
+  heroTitle: 'I design for high-stakes work.',
+  heroIntro: 'I’m Franklin, a lead product designer based in Manchester with 8+ years of experience. I design software for clinical trials, defence, the public sector and Web3.',
   stats: [
-    { label: 'Designing since', value: '5+', unit: 'yrs', icon: 'pin', accent: 'lilac', foot: 'Franklin Uka, Lead Product Designer' },
+    { label: 'Design experience', value: '8+', unit: 'yrs', icon: 'pin', accent: 'lilac', foot: 'Franklin Uka, Lead Product Designer' },
     { label: 'Teams I’ve designed for', value: '12', icon: 'tag', accent: 'yellow', names: ['R.grid', 'SeeNergy', 'Omni', 'DVerse', 'RouteWatche'] },
     { label: 'Industries', value: '5', icon: 'trophy', accent: 'pink', tags: ['Clinical trials', 'Defence', 'Public sector', 'Web3', 'Logistics'] },
   ],
   image: 'about-studio.jpg',
   imageCaption: 'Where the work happens',
-  // {1} {2} {3} = small inline images
-  statement: 'Most of my work is for teams with complex, regulated products: a clinical trial platform {1}, a naval training system {2}, a national food-security dashboard {3}. They arrive with good data and screens that haven’t caught up yet.',
-  statementImages: ['inclusive-hero.jpg', 'navy.jpg', 'fsi.jpg'],
-  statementSide: 'I start with the one decision people need to make, then design everything around it: the flows, the tables, the dashboards and the system that keeps them consistent.',
+  statement: 'My work helps teams assess trial sites, track naval training and compare food security across Nigeria.',
   servicesTitle: 'What I do',
   servicesNote: 'One designer from the first workshop\nto the last handoff.',
   services: [
-    { title: 'Product design', text: 'End-to-end flows for complex tools, from the first map to shipped screens.', accent: 'yellow', icon: 'palette', items: [['Flows and journeys', 'map'], ['Wireframes', 'ruler'], ['High-fidelity UI', 'sparkles']], project: 'inclusive' },
-    { title: 'Design systems', text: 'Components, tokens and rules a team can build with long after the handoff.', accent: 'pink', icon: 'bricks', items: [['Components', 'bricks'], ['Tokens', 'palette'], ['Documentation', 'book']], project: 'trialengine' },
-    { title: 'Data and dashboards', text: 'Tables, filters and charts that turn dense data into clear decisions.', accent: 'blue', icon: 'laptop', items: [['Dashboards', 'laptop'], ['Data tables', 'notebook'], ['Charts', 'picture']], project: 'food-security-index' },
-    { title: 'Research and workshops', text: 'Time with the people who use the product, so the design fixes the real problem.', accent: 'lilac', icon: 'ear', items: [['Interviews', 'speech'], ['Workshops', 'people'], ['Usability tests', 'pencil']], project: 'nigerian-navy-tms' },
+    { title: 'Product design', text: 'End-to-end flows for complex tools, from the first map to shipped screens.', accent: 'yellow', photo: 'services/product.jpg', items: [['Flows and journeys', 'map'], ['Wireframes', 'ruler'], ['High-fidelity UI', 'sparkles']], project: 'inclusive' },
+    { title: 'Design systems', text: 'Components, tokens and rules a team can build with long after the handoff.', accent: 'pink', photo: 'services/systems.jpg', items: [['Components', 'bricks'], ['Tokens', 'palette'], ['Documentation', 'book']], project: 'trialengine' },
+    { title: 'Data and dashboards', text: 'Tables, filters and charts that turn dense data into clear decisions.', accent: 'blue', photo: 'services/data.jpg', items: [['Dashboards', 'laptop'], ['Data tables', 'notebook'], ['Charts', 'picture']], project: 'food-security-index' },
+    { title: 'Research and workshops', text: 'Time with the people who use the product, so the design fixes the real problem.', accent: 'lilac', photo: 'services/research.jpg', items: [['Interviews', 'speech'], ['Workshops', 'people'], ['Usability tests', 'pencil']], project: 'nigerian-navy-tms' },
   ],
-  processTitle: 'How I work',
-  processNote: 'From the first call to shipped, tested screens.',
-  process: [
-    { title: 'Listen', duration: '1 week', icon: 'ear', accent: 'lilac', items: [['Kick-off call', 'calendar'], ['User interviews', 'people'], ['One problem statement', 'writing']], text: 'A call with you and time with your users. We leave with one sentence the product has to get right.' },
-    { title: 'Map', duration: '1–2 weeks', icon: 'ruler', accent: 'yellow', items: [['Flows', 'map'], ['Wireframes', 'ruler'], ['Team review', 'speech']], text: 'The flows and screens on paper first, reviewed with product and engineering before any polish.' },
-    { title: 'Design', duration: '2–4 weeks', icon: 'sparkles', accent: 'blue', items: [['Interface', 'sparkles'], ['Components', 'bricks'], ['Prototype', 'laptop']], text: 'High-fidelity screens built from shared components, tested with real users as we go.' },
-    { title: 'Ship', duration: 'Ongoing', icon: 'sprout', accent: 'pink', items: [['Handoff', 'document'], ['Build reviews', 'hammer'], ['Iterate', 'sprout']], text: 'Specs developers can build from, reviews during the build and changes based on what we learn.' },
-  ],
-  processCta: 'Plan a start',
   resultsTitle: 'Results',
   resultsNote: 'Selected results from projects I worked on.',
   results: [

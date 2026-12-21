@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react'
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import { about, getProject } from '../content.js'
 import Accordion from '../components/Accordion.jsx'
-import { Reveal, Stagger, riseChild, WordReveal, CountUp, Icon, Arrow, img, icon, pad2, EASE, useBrief, useIslandSection, accentVars, ACC } from '../lib/motion.jsx'
+import { Reveal, Stagger, riseChild, WordReveal, CountUp, Icon, Arrow, img, icon, pad2, useBrief, useIslandSection, accentVars } from '../lib/motion.jsx'
 
 function Section({ label, className, children }) {
   const ref = useRef(null)
@@ -24,92 +24,6 @@ function BigImage() {
       <motion.img src={img(about.image)} alt="" style={reduce ? undefined : { scale }} loading="lazy" />
       <figcaption className="pill pill--white">{about.imageCaption}</figcaption>
     </motion.figure>
-  )
-}
-
-/* Statement: each word brightens as the paragraph scrolls through the screen */
-function ScrollWord({ children, progress, range }) {
-  const reduce = useReducedMotion()
-  const op = useTransform(progress, range, [0.72, 1])
-  return <motion.span style={{ opacity: reduce ? 1 : op }}>{children}</motion.span>
-}
-function Statement() {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
-  const words = about.statement.split(' ')
-  return (
-    <section className="statement" style={accentVars('lilac')} ref={ref}>
-      <p className="statement__text">
-        {words.map((w, i) => {
-          const range = [i / words.length, Math.min(1, (i + 2) / words.length)]
-          const m = w.match(/^\{(\d)\}(.*)$/)
-          if (m) {
-            return (
-              <span key={i}>
-                <motion.span className="inline-img" initial={{ scale: 0, rotate: -12 }} whileInView={{ scale: 1, rotate: 0 }} viewport={{ once: true, amount: 1 }} transition={{ type: 'spring', bounce: 0.5, duration: 0.6 }}>
-                  <img src={img(about.statementImages[+m[1] - 1])} alt="" />
-                </motion.span>
-                <ScrollWord progress={scrollYProgress} range={range}>{m[2]}</ScrollWord>{' '}
-              </span>
-            )
-          }
-          return <span key={i}><ScrollWord progress={scrollYProgress} range={range}>{w}</ScrollWord>{' '}</span>
-        })}
-      </p>
-      <Reveal as="p" className="statement__side" delay={0.2}>{about.statementSide}</Reveal>
-    </section>
-  )
-}
-
-function Steps() {
-  const reduce = useReducedMotion()
-  const ref = useRef(null)
-  const [active, setActive] = useState(0)
-  const { openBrief } = useBrief()
-  const steps = about.process
-  const s = steps[active]
-  useIslandSection(ref, { title: `${s.title}, ${s.duration}`, sub: `Step ${active + 1} of ${steps.length}` })
-
-  return (
-    <div className="steps" ref={ref}>
-      <Stagger className="steps__cols" stagger={0.08}>
-        {steps.map((st, i) => {
-          const on = i === active
-          return (
-            <motion.button key={st.title} className={`step${on ? ' is-active' : ''}`} style={accentVars(st.accent)} variants={riseChild()} whileHover={{ y: -3 }} onClick={() => setActive(i)} aria-pressed={on}>
-              <span className="step__top">
-                <span className="step__dur">{st.duration}</span>
-                <motion.img className="step__icon" src={icon(st.icon)} alt="" animate={on && !reduce ? { rotate: [-8, 4, -8], scale: 1.1 } : { rotate: 0, scale: 1 }} transition={on && !reduce ? { duration: 2.4, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 }} />
-                <span className="step__name"><small>{pad2(i + 1)}</small>{st.title}</span>
-              </span>
-              <span className="step__list">
-                {st.items.map(([t, ic], j) => (
-                  <span className="step__item" key={t}>
-                    <Icon name={ic} size={18} />{t}
-                    <motion.i className="check" animate={{ backgroundColor: on ? ACC[st.accent].ink : ACC[st.accent].soft }} transition={{ delay: on ? 0.15 + j * 0.18 : 0, duration: 0.3 }}>
-                      <motion.svg viewBox="0 0 12 12" width="10" height="10"><motion.path d="M2.5 6.3 5 8.6 9.6 3.6" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" initial={false} animate={{ pathLength: on ? 1 : 0 }} transition={{ delay: on ? 0.2 + j * 0.18 : 0, duration: 0.35 }} /></motion.svg>
-                    </motion.i>
-                  </span>
-                ))}
-              </span>
-            </motion.button>
-          )
-        })}
-      </Stagger>
-      <Reveal className="steps__bar" y={12}>
-        <motion.span className="steps__num" animate={{ backgroundColor: ACC[s.accent].bg, color: ACC[s.accent].ink }}>
-          <AnimatePresence mode="popLayout" initial={false}><motion.span key={active} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }}>{pad2(active + 1)}</motion.span></AnimatePresence>
-        </motion.span>
-        <span className="steps__copy" aria-live="polite" aria-atomic="true">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: reduce ? 0 : 0.15 }}>
-              <b>{s.title}</b><span>{s.text}</span>
-            </motion.span>
-          </AnimatePresence>
-        </span>
-        <motion.button className="btn btn--white" onClick={() => openBrief()} whileHover={{ scale: 1.04 }}>{about.processCta}</motion.button>
-      </Reveal>
-    </div>
   )
 }
 
@@ -135,7 +49,7 @@ export default function About() {
       </Stagger>
 
       <BigImage />
-      <Statement />
+      <Reveal as="p" className="about-statement">{about.statement}</Reveal>
 
       <Section label={{ title: about.servicesTitle, sub: `${about.services.length} services` }} className="section">
         <header className="head">
@@ -147,9 +61,9 @@ export default function About() {
             const p = getProject(s.project)
             return (
               <motion.article key={s.title} className="service" style={accentVars(s.accent)} variants={riseChild()}>
-                <motion.div className="service__art" whileHover={{ rotate: -8, scale: 1.08 }} transition={{ type: 'spring', stiffness: 260, damping: 12 }}>
-                  <motion.img className="service__icon" src={icon(s.icon)} alt="" animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} />
-                </motion.div>
+                <div className="service__art">
+                  <img src={img(s.photo)} alt="" loading="lazy" decoding="async" />
+                </div>
                 <div className="service__body">
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
@@ -166,14 +80,6 @@ export default function About() {
           })}
         </Stagger>
       </Section>
-
-      <section className="section">
-        <header className="head">
-          <WordReveal as="h2" className="h2" text={about.processTitle} />
-          <Reveal as="p" className="head__note" delay={0.2}>{about.processNote}</Reveal>
-        </header>
-        <Steps />
-      </section>
 
       <Section label={{ title: about.resultsTitle, sub: about.resultsNote }} className="section">
         <header className="head">
