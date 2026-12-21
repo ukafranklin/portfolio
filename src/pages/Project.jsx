@@ -74,7 +74,9 @@ export default function Project() {
     [grouped ? 'Employer' : p.slug === 'rembot' ? 'University' : 'Client', p.client], ['Role', c?.role?.title || p.role], ['Timeline', c?.duration || p.year], ['Platform', project.platform], ['Type', project.kind],
   ].filter((m) => m[1])
   const images = designs[slug] || []
-  const hasGallery = images.length > 0 || c?.gallery?.length > 0
+  const slides = [...images, ...(c?.gallery || []).flatMap(m => m.pair || [m])]
+  if (!slides.length && c?.mockups?.[0]?.image) slides.push(...c.mockups.filter(m => m.image))
+  const hasGallery = slides.length > 0
   const items = hasGallery ? WITH_DESIGNS : SECTIONS
 
   return (
@@ -82,9 +84,9 @@ export default function Project() {
       <header className="pagehead casehead">
         <motion.div className="casehead__nav" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: EASE }}>
           <Link className="pill" to="/work">← All work</Link> <span>{pad2(pos + 1)}<i>/{pad2(projects.length)}</i></span>
-          {hasGallery ? (
+          {hasGallery && (
             <a className="pill design-jump" href="#designs" onClick={e => goToChapter(e, 'designs')}>View designs ↓</a>
-          ) : c?.mockups?.[0]?.image && <DesignGallery single images={[c.mockups[0]]} />}
+          )}
         </motion.div>
         <div className="casehead__title">
           <GiantTitle text={project.title} className="giant giant--case" />
@@ -227,12 +229,7 @@ export default function Project() {
               ))}
             </Stagger>}
           </Chapter>
-          {hasGallery && (
-            <Chapter id="designs" kicker="Selected screens" title="Product gallery" project={p.title}>
-              {images.length > 0 && <DesignGallery images={images} />}
-              {c.gallery?.map((m, i) => <Mockup key={i} slug={slug} m={m} />)}
-            </Chapter>
-          )}
+          {hasGallery && <DesignGallery slides={slides} slug={slug} project={p.title} />}
         </div>
       )}
 
