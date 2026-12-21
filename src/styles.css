@@ -938,6 +938,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
   .cs-meta dd { overflow-wrap: anywhere; }
   .cs-visual > figcaption, .mk figcaption { font: 400 14px/1.5 var(--f-body); }
   .cs-pu__col, .cs-role__card, .cs-opp, .cs-leads { padding: 18px; }
+  .cs-leads { justify-items: start; text-align: left; }
   .cs-results, .cs-metrics__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
 }
 
