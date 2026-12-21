@@ -14,7 +14,7 @@ export function GiantTitle({ text, sup, className = 'giant' }) {
           {word.split('').map((letter, i) => (
             <span key={i} className="giant__mask">
               <motion.span
-                initial={reduce ? false : { y: '105%' }}
+                initial={reduce ? false : { y: '130%' }}
                 animate={{ y: '0%' }}
                 transition={{ duration: 0.48, ease: EASE, delay: Math.min(index * 0.08 + i * 0.02, 0.18) }}
               >

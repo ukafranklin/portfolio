@@ -493,14 +493,6 @@ ul, ol { padding: 0; list-style: none; }
 .bigimg figcaption { position: absolute; left: 10px; bottom: 10px; }
 .bigimg--case { aspect-ratio: 1392 / 783; }
 
-.about-statement {
-	margin: clamp(52px, 7vw, 104px) auto 0;
-	padding-inline: var(--pad);
-	max-width: 38ch;
-	font: 500 clamp(22px, 2.55vw, 38px)/1.22 var(--f-body);
-	letter-spacing: -.035em; text-align: center; text-wrap: balance;
-}
-
 .services { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .service { display: grid; grid-template-columns: .9fr 1.1fr; background: var(--a); color: var(--a-ink); border-radius: var(--r); padding: 4px; min-height: 330px; }
 .service__art { position: relative; margin-right: 16px; overflow: hidden; border-radius: 9px; }
@@ -529,16 +521,11 @@ ul, ol { padding: 0; list-style: none; }
 .result__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .result__link .round { background: var(--grey); }
 
-.faq { display: grid; grid-template-columns: 1fr 1.7fr; gap: var(--gap); align-items: stretch; }
-.faq__intro { background: var(--a); color: var(--a-ink); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-.faq__icon { width: 64px; height: 64px; }
-.faq__intro p { margin-top: auto; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.3; }
 
 /* Accordion (FAQ + case-study story) */
 .accordion { display: grid; gap: 6px; align-content: start; }
 .acc { background: var(--grey); border-radius: var(--r); transition: background .3s; }
 .acc[open] { background: var(--a, var(--blue)); color: var(--a-ink, var(--blue-ink)); }
-.faq .acc[open] { --a: var(--blue); --a-ink: var(--blue-ink); }
 .acc summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; font-size: 16px; font-weight: 500; }
 .acc summary::-webkit-details-marker { display: none; }
 .acc summary .ico { width: 20px; height: 20px; }
@@ -707,8 +694,6 @@ body.locked { overflow: hidden; }
 	.stats { grid-template-columns: 1fr; }
 	.stat { min-height: 0; }
 	.services { grid-template-columns: 1fr; }
-	.faq { grid-template-columns: 1fr; }
-	.faq__intro p { margin-top: 0; }
 	.caseintro { grid-template-columns: 1fr; }
 	.casebody { grid-template-columns: 1fr; }
 	.casebody__side { position: static; }
