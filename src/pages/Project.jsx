@@ -96,7 +96,6 @@ export default function Project() {
             </motion.span>
           )}
         </div>
-        <Reveal as="p" className="pagehead__intro" delay={0.5}>{project.summary}</Reveal>
       </header>
 
       <Stagger as="dl" className="cs-meta" stagger={0.06} delay={0.55}>
@@ -158,7 +157,6 @@ export default function Project() {
           <Chapter id="role" kicker="Responsibilities" title="My contribution" project={p.title}>
             <div className="cs-role">
               <div className="cs-role__card">
-                <span className="cs-tag">{c.role.title}</span>
                 <Reveal as="p" className="cs-role__sum">{c.role.summary}</Reveal>
                 {c.role.with?.length > 0 && (
                   <p className="cs-with"><span>Partnered with</span>{c.role.with.map((w) => <i key={w}>{w}</i>)}</p>

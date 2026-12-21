@@ -442,7 +442,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 /* 02 my role */
 .cs-role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--gap) clamp(24px, 4vw, 64px); align-items: start; }
 .cs-role__card { display: grid; gap: 18px; padding: 24px 24px 28px; border-radius: var(--r); background: var(--a); color: var(--a-ink); }
-.cs-role__card .cs-tag { background: var(--ink); color: #fff; }
 .cs-role__sum { margin: 0; font: 600 clamp(20px, 1.8vw, 26px)/1.25 var(--f-round); letter-spacing: -.035em; }
 .cs-with { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; }
 .cs-with span { margin-right: 4px; opacity: .75; }
@@ -930,7 +929,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 
 
 @media (max-width: 860px) {
-  .casehead .pagehead__intro, .cs-pu li, .cs-did li p, .cs-shipped li { font-size: 16px; line-height: 1.55; }
+  .cs-pu li, .cs-did li p, .cs-shipped li { font-size: 16px; line-height: 1.55; }
   .cs-did li { grid-template-columns: 24px 1fr; gap: 8px; }
   .cs .cs-ch__title { font-size: clamp(25px, 4vw, 30px); line-height: 1.14; }
   .cs-lead, .cs-role__sum, .cs-opp p, .cs-leads p { font-size: 19px; line-height: 1.45; }
@@ -959,6 +958,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 }
 .casehead__title { container-type: inline-size; min-width: 0; }
 .casehead .giant--case { font-size: clamp(34px, 7.5cqi, 76px); }
+@media (min-width: 861px) { .casehead .giant--case { font-size: clamp(34px, 5.25cqi, 76px); } }
 
 /* Case study gallery */
 .casehead__nav .pill.design-jump { margin-left: auto; background: var(--a); color: var(--a-ink); min-height: 44px; }
