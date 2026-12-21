@@ -583,8 +583,8 @@ ul, ol { padding: 0; list-style: none; }
 /* --------------------------------------------------------------------------
    Case study
    -------------------------------------------------------------------------- */
-.casehead { grid-template-columns: minmax(0, 1fr); }
-.casehead__nav { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: clamp(16px, 2vw, 32px); }
+.casehead { grid-template-columns: minmax(0, 1fr); padding-block: 68px clamp(18px, 1.6vw, 28px); row-gap: clamp(12px, 1.2vw, 20px); }
+.casehead__nav { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 14px; }
 .casehead__nav .pill:hover { background: #e9e9e9; }
 .casehead__nav i { font-style: normal; color: #a6a6a6; }
 .casehead__title { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
@@ -748,7 +748,7 @@ body.locked { overflow: hidden; }
 	.palette__head { grid-column: 1 / -1; }
 	.footer__inner { flex-direction: column; }
 	.footer__cards { width: 100%; }
-	.footer__card { flex: 1; }
+	.footer__card { flex: 1; min-width: 0; padding-inline: clamp(10px, 4vw, 22px); }
 }
 
 @media (max-width: 700px) {

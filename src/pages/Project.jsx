@@ -39,6 +39,7 @@ const SECTIONS = [
   { id: 'outcome', label: 'Outcomes' },
 ]
 
+const WITH_INLINE_DESIGN = [...SECTIONS.slice(0, -1), { id: 'designs', label: 'Product design' }, SECTIONS.at(-1)]
 const WITH_DESIGNS = [...SECTIONS, { id: 'designs', label: 'Product gallery' }]
 
 // One chapter. Registers with the nav island so it shows "Project · Chapter".
@@ -75,16 +76,16 @@ export default function Project() {
   ].filter((m) => m[1])
   const images = designs[slug] || []
   const slides = [...images, ...(c?.gallery || []).flatMap(m => m.pair || [m])]
-  if (!slides.length && c?.mockups?.[0]?.image) slides.push(...c.mockups.filter(m => m.image))
+  const inlineDesign = !slides.length && c?.mockups?.[0]?.image
   const hasGallery = slides.length > 0
-  const items = hasGallery ? WITH_DESIGNS : SECTIONS
+  const items = hasGallery ? WITH_DESIGNS : inlineDesign ? WITH_INLINE_DESIGN : SECTIONS
 
   return (
     <article className={`case cs cs--${templateFor(c?.variant)}`} ref={ref} key={p.slug} style={projectTheme(p)}>
       <header className="pagehead casehead">
         <motion.div className="casehead__nav" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease: EASE }}>
           <Link className="pill" to="/work">← All work</Link> <span>{pad2(pos + 1)}<i>/{pad2(projects.length)}</i></span>
-          {hasGallery && (
+          {(hasGallery || inlineDesign) && (
             <a className="pill design-jump" href="#designs" onClick={e => goToChapter(e, 'designs')}>View designs ↓</a>
           )}
         </motion.div>
@@ -202,7 +203,9 @@ export default function Project() {
                       <p>{m.rationale}</p>
                     </div>
                   )}
-                  {(!m.image || m.image !== p.image) && <Mockup slug={p.slug} m={m} />}
+                  {inlineDesign && i === 0 ? (
+                    <div id="designs" tabIndex={-1}><Mockup slug={p.slug} m={m} /></div>
+                  ) : <Mockup slug={p.slug} m={m} />}
                 </div>
               ))}
             </div>
@@ -238,7 +241,7 @@ export default function Project() {
       )}
 
       <section className="next" style={projectTheme(next)}>
-        <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.9, ease: EASE }}>
+        <motion.div initial={{ y: 16 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: '120px' }} transition={{ duration: 0.4, ease: EASE }}>
           <Link to={`/work/${next.slug}`} className="next__card" data-cursor="view" data-cursor-label="Next">
             <motion.span className="next__text" initial="rest" whileHover="hover" animate="rest">
               <span className="next__top"><span>Next project</span><span className="pill pill--white">{pad2(((pos + 1) % projects.length) + 1)}<i>/{pad2(projects.length)}</i></span></span>

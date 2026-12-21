@@ -416,7 +416,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs-hero { aspect-ratio: 1392 / 600; margin-top: 0; }
 .cs-visual { margin: 0; }
 .cs-visual > figcaption { margin: 10px var(--pad) 0; color: #555; font-size: 14px; line-height: 1.45; }
-.cs-cover { margin: 0 var(--pad); padding: clamp(20px, 4vw, 64px); border-radius: var(--r); background: var(--a); }
+.cs-cover { margin: 0 var(--pad); padding: clamp(16px, 2vw, 32px); border-radius: var(--r); background: var(--a); }
 .cs-cover .mk { max-width: 1100px; margin: 0 auto; }
 
 .cs-main { display: grid; padding: clamp(16px, 2vw, 32px) 0 clamp(24px, 3vw, 48px); }
@@ -760,8 +760,13 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cbar__prog i { display: block; height: 100%; background: var(--a); transform-origin: left; }
 
 /* ---------------- responsive ---------------- */
+@media (640px < width <= 1000px) {
+  .cs-meta { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cs-meta > div { grid-column: span 2; }
+  .cs-meta > div:nth-child(n+4) { grid-column: span 3; }
+}
 @media (max-width: 1000px) {
-  .cs-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-meta > div { padding: 10px 12px; gap: 4px; }
   .cs-problem, .cs-role { grid-template-columns: 1fr; }
   .cs--split .cs-ch__in, .cs--bento .cs-ch__in, .cs--ledger .cs-ch__in { grid-template-columns: 1fr; }
   .cs--split .cs-ch__head { position: static; }
@@ -776,15 +781,15 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
   .mk-list, .mk-drawer { display: none; }
 }
 @media (max-width: 640px) {
-  .cs-meta { grid-template-columns: 1fr 1fr; }
+  .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs-meta > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .cs-pu { grid-template-columns: 1fr; }
   .cs-funnel { display: none; }
-  .cs-cover { margin: 0 var(--gap); padding: 12px; }
+  .cs-cover { padding: 12px; }
   .cs--dark .cs-main { margin-left: 0; margin-right: 0; border-radius: 0; }
   .cs--bento .cs-main { padding-left: 0; padding-right: 0; }
   .cs--bento .cs-ch { border-radius: 0; }
-  .cs--ledger .cs-main { margin: 0 var(--gap); }
+  .cs--ledger .cs-main { margin: 0 var(--pad); }
   .cs--ledger .cs-metric, .cs--ledger .cs-result { border-right: 0; border-bottom: 1px solid var(--ink); }
   .cbar a { padding: 9px 12px; }
   .cbar__n { display: none; }
@@ -942,17 +947,17 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 }
 
 /* Two product chapters share the R.grid engagement and retain their own URLs. */
-.cs-products { display: grid; grid-template-columns: 1fr auto; gap: 18px 24px; align-items: center; margin: 28px var(--pad); }
+.cs-products { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; align-items: center; margin: 16px var(--pad); }
 .cs-products nav { grid-column: 1 / -1; justify-self: start; display: flex; padding: 4px; gap: 4px; background: #eee; border-radius: 99px; }
 .cs-products nav a { padding: 12px 22px; color: #454545; font-weight: 600; border-radius: inherit; text-align: center; }
 .cs-products nav a:hover { background: white; }
 .cs-products nav a[aria-current] { background: var(--ink); color: white; }
-.cs-products p { max-width: 62ch; font-size: 17px; line-height: 1.55; }
+.cs-products p { max-width: 78ch; font-size: 17px; line-height: 1.55; }
 .cs-products > a { text-decoration: underline; text-underline-offset: 4px; }
 .cs-continue { display: flex; gap: 12px; align-items: center; padding: 32px var(--pad); font: 600 clamp(20px, 2vw, 30px)/1.25 var(--f-round); }
 .cs-continue:hover { text-decoration: underline; }
 @media (max-width: 900px) {
-  .cs-products { grid-template-columns: 1fr; gap: 16px; }
+  .cs-products { grid-template-columns: 1fr; gap: 10px; }
   .cs-products nav { justify-self: stretch; }
   .cs-products nav a { flex: 1; padding-inline: 6px; }
 }
@@ -985,7 +990,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 @media (max-width: 680px) {
   .design-nav span { display: none; }
   .design-gallery .cs-ch__title { font-size: clamp(20px, 6vw, 28px); }
-  .casehead__nav { flex-wrap: wrap; }
+  .casehead__nav { flex-wrap: wrap; gap: 6px; }
   .casehead__nav .pill { padding-inline: 10px; font-size: 14px; }
 }
 
@@ -1019,7 +1024,7 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .cs--poster .cs-main .cs-ch--product :is(.cs-ch__n, .cs-sub, .mk figcaption) { color: var(--a-ink); opacity: 1; }
 .cs--poster .cs-main .cs-ch--product .cs-shipped li { color: var(--a-ink); border-color: var(--a-ink); }
 .cs--poster .cs-ch--product .mk__frame { background: var(--a); }
-.cs--ledger .cs-ch__head { margin-bottom: 28px; }
+.cs--ledger .cs-ch__head { margin-bottom: 0; }
 .cs .next__statement { max-width: 36ch; text-wrap: pretty; }
 .next__text { min-width: 0; }
 .next__meta { flex-wrap: wrap; }
