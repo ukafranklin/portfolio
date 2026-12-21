@@ -2,8 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import { about, getProject } from '../content.js'
-import Accordion from '../components/Accordion.jsx'
-import { Reveal, Stagger, riseChild, WordReveal, CountUp, Icon, Arrow, img, icon, pad2, useBrief, useIslandSection, accentVars } from '../lib/motion.jsx'
+import { Reveal, Stagger, riseChild, WordReveal, CountUp, Icon, Arrow, img, pad2, useBrief, useIslandSection, accentVars } from '../lib/motion.jsx'
 
 function Section({ label, className, children }) {
   const ref = useRef(null)
@@ -49,7 +48,6 @@ export default function About() {
       </Stagger>
 
       <BigImage />
-      <Reveal as="p" className="about-statement">{about.statement}</Reveal>
 
       <Section label={{ title: about.servicesTitle, sub: `${about.services.length} services` }} className="section">
         <header className="head">
@@ -58,7 +56,7 @@ export default function About() {
         </header>
         <Stagger className="services" stagger={0.1}>
           {about.services.map((s) => {
-            const p = getProject(s.project)
+            const p = s.project && getProject(s.project)
             return (
               <motion.article key={s.title} className="service" style={accentVars(s.accent)} variants={riseChild()}>
                 <div className="service__art">
@@ -70,7 +68,7 @@ export default function About() {
                   <div className="service__panel">
                     <ul>{s.items.map(([t, ic]) => <li key={t}><Icon name={ic} size={18} />{t}</li>)}</ul>
                     <div className="service__btns">
-                      <motion.button className="pill pill--solid" onClick={() => openBrief(s.title)} whileHover={{ y: -2 }}>Ask about {s.title.toLowerCase()}</motion.button>
+                      <motion.button className="pill pill--solid" onClick={() => openBrief(s.title)} whileHover={{ y: -2 }}>Ask about {s.title === 'MVP builds' ? s.title : s.title.toLowerCase()}</motion.button>
                       {p && <Link className="pill pill--soft" to={`/work/${p.slug}`}>See {p.title} <Arrow /></Link>}
                     </div>
                   </div>
@@ -105,18 +103,6 @@ export default function About() {
           })}
         </Stagger>
       </Section>
-
-      <section className="section">
-        <header className="head"><WordReveal as="h2" className="h2" text={about.faqTitle} /></header>
-        <div className="faq">
-          <Reveal className="faq__intro" style={accentVars('blue')}>
-            <motion.img className="faq__icon" src={icon('thinking')} alt="" animate={{ rotate: [0, -10, 0, 8, 0] }} transition={{ duration: 5, repeat: Infinity }} />
-            <p>{about.faqIntro.split('\n').map((l, i) => <span key={i}>{l}<br /></span>)}</p>
-            <motion.button className="pill pill--solid" onClick={() => openBrief()} whileHover={{ y: -2 }}>{about.faqCta}</motion.button>
-          </Reveal>
-          <Reveal delay={0.1}><Accordion items={about.faqs} island="Questions" /></Reveal>
-        </div>
-      </section>
     </>
   )
 }

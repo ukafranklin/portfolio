@@ -9,12 +9,12 @@ body.locked { overflow: hidden; }
 ::selection { background: var(--lilac); color: var(--lilac-ink); }
 
 /* Word / letter masks */
-.wr-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.wr-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .22em; margin-bottom: -.22em; }
 .wr-word { display: inline-block; will-change: transform; }
 .giant__word { display: inline-block; white-space: nowrap; vertical-align: top; }
 .giant--case .giant__word:not(:last-child) { margin-right: .18em; }
 .giant.giant--case { line-height: 1; }
-.giant__mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; }
+.giant__mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .22em; margin-bottom: -.22em; }
 .giant__mask > span { display: inline-block; }
 .roll { position: relative; display: inline-flex; overflow: hidden; vertical-align: top; line-height: 1; padding: .06em 0; }
 
@@ -234,7 +234,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 .about__title { display: block; }
 .bigimg { will-change: clip-path; }
 .bigimg img { will-change: transform; }
-.faq__intro { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; background: var(--a); color: var(--a-ink); border-radius: var(--r); padding: 18px; height: 100%; }
 
 /* Accordion */
 .acc-list { display: grid; gap: 6px; align-content: start; }
@@ -957,7 +956,6 @@ html.has-cursor input, html.has-cursor textarea { cursor: text; }
 /* Case study gallery */
 .casehead__nav .pill.design-jump { margin-left: auto; background: var(--a); color: var(--a-ink); min-height: 44px; }
 .casehead__nav .design-jump:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
-.giant--case .giant__mask { padding-bottom: .22em; margin-bottom: -.22em; }
 .cs .cs-main .design-gallery { min-width: 0; padding-inline: 0; margin-inline: 0; border: none; border-radius: 0; background: transparent; color: inherit; }
 .design-gallery > header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 var(--pad) 24px; }
 .design-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }

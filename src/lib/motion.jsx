@@ -75,7 +75,7 @@ export function WordReveal({ text, as = 'span', className, delay = 0, stagger = 
           <span className="wr-mask" aria-hidden="true">
             <motion.span
               className="wr-word"
-              initial={reduce ? false : { y: '110%', rotate: 4 }}
+              initial={reduce ? false : { y: '135%', rotate: 4 }}
               animate={go ? { y: '0%', rotate: 0 } : undefined}
               transition={{ duration: 0.4, ease: EASE, delay: Math.min(0.16, delay + i * stagger) }}
             >
