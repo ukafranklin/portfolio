@@ -91,11 +91,6 @@ export default function Project() {
         </motion.div>
         <div className="casehead__title">
           <GiantTitle text={project.title} className="giant giant--case" />
-          {project.badge && (
-            <motion.span className="pill pill--badge" initial={{ opacity: 0, scale: 0.5, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: 'spring', bounce: 0.5, delay: 0.7 }}>
-              <Icon name={project.badgeIcon} size={16} />{project.badge}
-            </motion.span>
-          )}
         </div>
       </header>
 

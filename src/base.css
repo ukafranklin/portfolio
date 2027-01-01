@@ -100,7 +100,6 @@ ul, ol { padding: 0; list-style: none; }
 }
 .pill .ico { width: 16px; height: 16px; }
 .pill--white { background: #fff; color: var(--ink); }
-.pill--badge { background: var(--a, var(--lilac)); color: var(--a-ink, var(--lilac-ink)); }
 .pill--accent { background: var(--a-soft); color: var(--a-ink); font-size: 14px; }
 .pill--accent:hover, .pill--soft:hover { filter: brightness(.96); }
 .pill--solid { background: var(--a-ink, var(--ink)); color: #fff; min-height: 32px; padding: 7px 14px; }
@@ -549,7 +548,6 @@ ul, ol { padding: 0; list-style: none; }
 .casehead__nav .pill:hover { background: #e9e9e9; }
 .casehead__nav i { font-style: normal; color: #a6a6a6; }
 .casehead__title { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.casehead__title .pill { margin-top: .6em; }
 
 .caseintro { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--gap); margin: var(--gap) var(--pad) 0; }
 .caseintro__panel { background: var(--a); color: var(--a-ink); border-radius: var(--r); padding: 4px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
